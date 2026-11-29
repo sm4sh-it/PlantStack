@@ -29,11 +29,11 @@ Connect **PlantStack** with **Home Assistant** to display upcoming plant care ta
 
 ## 1. What Works Today (Capabilities & Limits)
 
-- **PlantStack → Home Assistant (`GET /api/plants/status`):** ✅ Supported — Read overdue plants & due days (including weather & winter dormancy adjustments).
-- **PlantStack → Home Assistant (`GET /api/plants`, `GET /api/plants/<id>`):** ✅ Supported — Read full plant list, frost warnings, or single plant details.
-- **Home Assistant → PlantStack (`POST /api/plants/<id>/action`):** ✅ Supported — Log watering, fertilizing, pest/fungus care, pruning, repotting, or +2 day snooze.
-- **Home Assistant → PlantStack (`POST /api/plants/batch-action`):** ✅ Supported — Water multiple plants at once.
-- **Home Assistant → PlantStack (Live soil moisture `%` in PlantStack UI):** ❌ Not yet implemented — Not stored in the database schema yet.
+- **PlantStack → Home Assistant (`GET /api/plants/status`):** ✅ Supported. Read overdue plants & due days (including weather & winter dormancy adjustments).
+- **PlantStack → Home Assistant (`GET /api/plants`, `GET /api/plants/<id>`):** ✅ Supported. Read full plant list, frost warnings, or single plant details.
+- **Home Assistant → PlantStack (`POST /api/plants/<id>/action`):** ✅ Supported. Log watering, fertilizing, pest/fungus care, pruning, repotting, or +2 day snooze.
+- **Home Assistant → PlantStack (`POST /api/plants/batch-action`):** ✅ Supported. Water multiple plants at once.
+- **Home Assistant → PlantStack (Live soil moisture `%` in PlantStack UI):** ❌ Not yet implemented (not stored in the database schema yet).
 
 > **Tip:** Even though PlantStack does not yet display live soil moisture percentages on its own UI cards, you can already use a Zigbee soil moisture sensor in Home Assistant to **automatically mark a plant as watered in PlantStack** whenever moisture rises sharply after watering (see [Recipe 6.3](#63-smart-workaround-auto-watering-detection-via-zigbee-soil-moisture-sensor)).
 
@@ -49,11 +49,11 @@ If you run PlantStack without a password on your trusted private home network, n
 ### Option B: Protected Mode (`PLANTSTACK_API_SECRET` set)
 PlantStack separates **read-only status access** from **full/write access**:
 
-1. **Read-Only Status Token (`PLANTSTACK_STATUS_TOKEN`)** — *Recommended for status sensors*
+1. **Read-Only Status Token (`PLANTSTACK_STATUS_TOKEN`)** (*recommended for status sensors*)
    - Strictly scoped to `GET /api/plants/status`.
    - Accepted via `X-API-Key: <token>`, `Authorization: Bearer <token>`, or `?token=<token>`.
    - **Cannot** read `/api/plants` or trigger `POST` care actions.
-2. **Master API Secret (`PLANTSTACK_API_SECRET`)** — *Required for write actions & full plant list*
+2. **Master API Secret (`PLANTSTACK_API_SECRET`)** (*required for write actions & full plant list*)
    - Required for `POST /api/plants/<id>/action`, `POST /api/plants/batch-action`, `GET /api/plants`, and `GET /api/plants/<id>`.
    - Must be sent as an HTTP header (`X-API-Key: <secret>` or `Authorization: Bearer <secret>`). Passing `PLANTSTACK_API_SECRET` in `?token=` URL query parameters is **not** accepted.
 
@@ -70,9 +70,9 @@ plantstack_api_secret: "your_plantstack_api_secret"
 
 To target a specific plant from Home Assistant, you need its UUID (`id`). You can get it directly in the PlantStack UI or via the API:
 
-- **Option 1 — In the Plant Details Card:** Open any plant on the dashboard and click the `ID: ...` chip in the bottom-left footer to copy its UUID with one click.
-- **Option 2 — Full Overview & Export in Settings:** Open **Settings → Smart Home & Plant IDs** to view all active plant IDs in one list, copy individual IDs, or export them as **CSV** or **JSON**.
-- **Option 3 — Via `curl` / Terminal:**
+- **Option 1 (Plant Details Card):** Open any plant on the dashboard and click the `ID: ...` chip in the bottom-left footer to copy its UUID with one click.
+- **Option 2 (Full Overview & Export in Settings):** Open **Settings → Smart Home & Plant IDs** to view all active plant IDs in one list, copy individual IDs, or export them as **CSV** or **JSON**.
+- **Option 3 (Via `curl` / Terminal):**
 
 ```bash
 # Protected Mode:
@@ -201,13 +201,13 @@ rest_command:
 ```
 
 **Supported values for `action` on `/api/plants/<id>/action`:**
-- `"water"` — Logs a watering (`lastWatered = now`, increments `wateredCount`, creates `WATER` event)
-- `"fertilize"` — Logs fertilizing (`lastFertilized = now`, creates `FERTILIZE` event)
-- `"bug"` — Logs pest treatment (`lastBug = now`, creates `BUG` event)
-- `"fungus"` — Logs fungus treatment (`lastFungus = now`, creates `FUNGUS` event)
-- `"prune"` — Logs pruning (`lastPruned = now`, creates `PRUNE` event)
-- `"repot"` — Logs repotting (`lastRepotted = now`, creates `REPOT` event)
-- `"snooze"` — Postpones watering by **+2 days** without altering historical events
+- `"water"`: Logs a watering (`lastWatered = now`, increments `wateredCount`, creates `WATER` event)
+- `"fertilize"`: Logs fertilizing (`lastFertilized = now`, creates `FERTILIZE` event)
+- `"bug"`: Logs pest treatment (`lastBug = now`, creates `BUG` event)
+- `"fungus"`: Logs fungus treatment (`lastFungus = now`, creates `FUNGUS` event)
+- `"prune"`: Logs pruning (`lastPruned = now`, creates `PRUNE` event)
+- `"repot"`: Logs repotting (`lastRepotted = now`, creates `REPOT` event)
+- `"snooze"`: Postpones watering by **+2 days** without altering historical events
 
 ### 5.2 Dashboard Buttons (Water, Snooze, Fertilize)
 
@@ -327,7 +327,7 @@ action:
       entity_id: sensor.plantstack_overdue_plants
 ```
 
-You can pair this with a second automation that sends a phone alert whenever `sensor.monstera_soil_moisture` drops below `25 %` — giving you sensor-driven alerts while PlantStack keeps your care timeline and stats accurate.
+You can pair this with a second automation that sends a phone alert whenever `sensor.monstera_soil_moisture` drops below `25 %`. That way Home Assistant handles the sensor alerts while PlantStack keeps your care history and stats up to date.
 
 ### 6.4 Frost Warning Alert for Balcony & Outdoor Plants
 
@@ -351,7 +351,7 @@ action:
 ## 7. Troubleshooting & FAQ
 
 - **`401 Unauthorized` on `POST /api/plants/<id>/action` or `GET /api/plants`:**
-  Make sure you are using `PLANTSTACK_API_SECRET` (not `PLANTSTACK_STATUS_TOKEN`) and sending it as `X-API-Key` or `Authorization: Bearer` header — not in `?token=`.
+  Make sure you are using `PLANTSTACK_API_SECRET` (not `PLANTSTACK_STATUS_TOKEN`) and sending it as `X-API-Key` or `Authorization: Bearer` header, not in `?token=`.
 - **`429 Too Many Requests` (`Retry-After: 60`):**
   PlantStack rate-limits repeated failed authentication attempts (20 per minute per key). Fix the token in `secrets.yaml`, wait 60 seconds, and reload Home Assistant.
 - **`403 CSRF check failed`:**

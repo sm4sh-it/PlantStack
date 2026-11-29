@@ -29,11 +29,11 @@ Verbinde **PlantStack** mit **Home Assistant**, um fällige Pflanzenpflege auf d
 
 ## 1. Was heute schon geht (Funktionsumfang & Grenzen)
 
-- **PlantStack → Home Assistant (`GET /api/plants/status`):** ✅ Verfügbar — Fällige Pflanzen & Resttage auslesen (inkl. Wetter- & Winterruhe-Anpassung).
-- **PlantStack → Home Assistant (`GET /api/plants`, `GET /api/plants/<id>`):** ✅ Verfügbar — Alle Pflanzen, Frostwarnungen oder Einzel-Details auslesen.
-- **Home Assistant → PlantStack (`POST /api/plants/<id>/action`):** ✅ Verfügbar — Gießen, Düngen, Schädlings-/Pilzschutz, Schneiden, Umtopfen oder +2-Tage-Schlummern melden.
-- **Home Assistant → PlantStack (`POST /api/plants/batch-action`):** ✅ Verfügbar — Mehrere Pflanzen auf einmal als gegossen markieren.
-- **Home Assistant → PlantStack (Live-Bodenfeuchtigkeit `%` in PlantStack anzeigen):** ❌ Noch nicht eingebaut — Aktuell nicht im Datenbank-Schema vorhanden.
+- **PlantStack → Home Assistant (`GET /api/plants/status`):** ✅ Verfügbar. Fällige Pflanzen & Resttage auslesen (inkl. Wetter- & Winterruhe-Anpassung).
+- **PlantStack → Home Assistant (`GET /api/plants`, `GET /api/plants/<id>`):** ✅ Verfügbar. Alle Pflanzen, Frostwarnungen oder Einzel-Details auslesen.
+- **Home Assistant → PlantStack (`POST /api/plants/<id>/action`):** ✅ Verfügbar. Gießen, Düngen, Schädlings-/Pilzschutz, Schneiden, Umtopfen oder +2-Tage-Schlummern melden.
+- **Home Assistant → PlantStack (`POST /api/plants/batch-action`):** ✅ Verfügbar. Mehrere Pflanzen auf einmal als gegossen markieren.
+- **Home Assistant → PlantStack (Live-Bodenfeuchtigkeit `%` in PlantStack anzeigen):** ❌ Noch nicht eingebaut (aktuell nicht im Datenbank-Schema vorhanden).
 
 > **Tipp:** Auch wenn PlantStack noch keine Live-Sensorwerte (`%`) direkt auf seinen Pflanzenkarten anzeigt, kannst du einen Zigbee-Bodenfeuchtigkeitssensor heute schon clever nutzen: Home Assistant erkennt den Feuchtigkeitsanstieg beim Gießen und meldet den Gießvorgang automatisch an PlantStack (siehe [Rezept 6.3](#63-smarter-workaround-auto-gießerkennung-per-zigbee-bodenfeuchtigkeitssensor)).
 
@@ -49,11 +49,11 @@ Wenn PlantStack ohne Passwort in deinem privaten Heimnetz läuft, ist keine Auth
 ### Variante B: Protected Mode (`PLANTSTACK_API_SECRET` gesetzt)
 PlantStack trennt **reinen Lesezugriff für Status-Widgets** von **Schreib- und Vollzugriff**:
 
-1. **Read-Only Status-Token (`PLANTSTACK_STATUS_TOKEN`)** – *Empfohlen für Status-Sensoren*
+1. **Read-Only Status-Token (`PLANTSTACK_STATUS_TOKEN`)** (*empfohlen für Status-Sensoren*)
    - Strikt beschränkt auf `GET /api/plants/status`.
    - Akzeptiert per Header `X-API-Key: <token>`, `Authorization: Bearer <token>` oder Query-Parameter `?token=<token>`.
    - Kann **keine** Pflanzen gießen und **nicht** `/api/plants` abrufen.
-2. **Master-API-Secret (`PLANTSTACK_API_SECRET`)** – *Nötig für Gieß-Befehle & vollständige Pflanzenliste*
+2. **Master-API-Secret (`PLANTSTACK_API_SECRET`)** (*nötig für Gieß-Befehle & vollständige Pflanzenliste*)
    - Erforderlich für `POST /api/plants/<id>/action`, `POST /api/plants/batch-action`, `GET /api/plants` und `GET /api/plants/<id>`.
    - Muss als HTTP-Header gesendet werden (`X-API-Key: <secret>` oder `Authorization: Bearer <secret>`). Das Anhängen als `?token=` in der URL wird für das Master-Secret **nicht** akzeptiert.
 
@@ -70,9 +70,9 @@ plantstack_api_secret: "dein_plantstack_api_secret"
 
 Um in Home Assistant gezielt eine bestimmte Pflanze anzusprechen, benötigst du ihre UUID (`id`). Du findest sie direkt in der PlantStack-Oberfläche oder per API:
 
-- **Option 1 – Auf der Pflanzen-Detailkarte:** Öffne auf dem Dashboard eine beliebige Pflanze und klicke unten links im Footer auf den Chip `ID: ...`, um die UUID mit einem Klick zu kopieren.
-- **Option 2 – Gesamtliste & Export in den Einstellungen:** Öffne **Einstellungen → Smart Home & Pflanzen-IDs**, um alle aktiven Pflanzen-IDs auf einen Blick zu sehen, einzeln zu kopieren oder als **CSV** bzw. **JSON** herunterzuladen.
-- **Option 3 – Per `curl` / Terminal:**
+- **Option 1 (Pflanzen-Detailkarte):** Öffne auf dem Dashboard eine beliebige Pflanze und klicke unten links im Footer auf den Chip `ID: ...`, um die UUID mit einem Klick zu kopieren.
+- **Option 2 (Gesamtliste & Export in den Einstellungen):** Öffne **Einstellungen → Smart Home & Pflanzen-IDs**, um alle aktiven Pflanzen-IDs auf einen Blick zu sehen, einzeln zu kopieren oder als **CSV** bzw. **JSON** herunterzuladen.
+- **Option 3 (Per `curl` / Terminal):**
 
 ```bash
 # Im Protected Mode:
@@ -201,13 +201,13 @@ rest_command:
 ```
 
 **Unterstützte Werte für `action` bei `/api/plants/<id>/action`:**
-- `"water"` – Gießen erfassen (`lastWatered = jetzt`, erhöht `wateredCount`, schreibt `WATER`-Event)
-- `"fertilize"` – Düngen erfassen (`lastFertilized = jetzt`, schreibt `FERTILIZE`-Event)
-- `"bug"` – Schädlingsbekämpfung erfassen (`lastBug = jetzt`, schreibt `BUG`-Event)
-- `"fungus"` – Pilzschutz erfassen (`lastFungus = jetzt`, schreibt `FUNGUS`-Event)
-- `"prune"` – Rückschnitt erfassen (`lastPruned = jetzt`, schreibt `PRUNE`-Event)
-- `"repot"` – Umtopfen erfassen (`lastRepotted = jetzt`, schreibt `REPOT`-Event)
-- `"snooze"` – Gießen um **+2 Tage** verschieben, ohne die Pflege-Historie zu verfälschen
+- `"water"`: Gießen erfassen (`lastWatered = jetzt`, erhöht `wateredCount`, schreibt `WATER`-Event)
+- `"fertilize"`: Düngen erfassen (`lastFertilized = jetzt`, schreibt `FERTILIZE`-Event)
+- `"bug"`: Schädlingsbekämpfung erfassen (`lastBug = jetzt`, schreibt `BUG`-Event)
+- `"fungus"`: Pilzschutz erfassen (`lastFungus = jetzt`, schreibt `FUNGUS`-Event)
+- `"prune"`: Rückschnitt erfassen (`lastPruned = jetzt`, schreibt `PRUNE`-Event)
+- `"repot"`: Umtopfen erfassen (`lastRepotted = jetzt`, schreibt `REPOT`-Event)
+- `"snooze"`: Gießen um **+2 Tage** verschieben, ohne die Pflege-Historie zu verfälschen
 
 ### 5.2 Dashboard-Buttons (Gießen, Schlummern, Düngen)
 
@@ -276,7 +276,7 @@ action:
 
 ### 6.2 Physischer Zigbee-Taster oder NFC-Tag an der Gießkanne
 
-Klebe einen NFC-Tag an die Gießkanne oder lege einen Zigbee-Schalter ans Pflanzenregal – ein Klick markiert **alle aktuell fälligen Pflanzen** auf einmal als gegossen:
+Klebe einen NFC-Tag an die Gießkanne oder lege einen Zigbee-Schalter ans Pflanzenregal. Ein Klick markiert **alle aktuell fälligen Pflanzen** auf einmal als gegossen:
 
 ```yaml
 alias: "PlantStack: Zigbee-Taster gießt alle fälligen Pflanzen"
@@ -327,7 +327,7 @@ action:
       entity_id: sensor.plantstack_overdue_plants
 ```
 
-Zusätzlich kannst du in Home Assistant eine zweite Automation anlegen, die dir bei `below: 25` eine Warnung aufs Handy schickt – so übernimmt Home Assistant die Live-Sensorik und PlantStack bleibt deine zentrale Pflege-Historie.
+Zusätzlich kannst du in Home Assistant eine zweite Automation anlegen, die dir bei `below: 25` eine Warnung aufs Handy schickt. So übernimmt Home Assistant die Live-Sensorik und PlantStack bleibt deine zentrale Pflege-Historie.
 
 ### 6.4 Frostwarnung für Balkon- & Außenpflanzen
 
@@ -351,7 +351,7 @@ action:
 ## 7. Fehlerbehebung & FAQ
 
 - **`401 Unauthorized` bei `POST /api/plants/<id>/action` oder `GET /api/plants`:**
-  Prüfe, ob du wirklich `PLANTSTACK_API_SECRET` (und **nicht** `PLANTSTACK_STATUS_TOKEN`) verwendest und ihn als Header `X-API-Key` oder `Authorization: Bearer` sendest – nicht als `?token=` in der URL.
+  Prüfe, ob du wirklich `PLANTSTACK_API_SECRET` (und **nicht** `PLANTSTACK_STATUS_TOKEN`) verwendest und ihn als Header `X-API-Key` oder `Authorization: Bearer` sendest, nicht als `?token=` in der URL.
 - **`429 Too Many Requests` (`Retry-After: 60`):**
   Nach zu vielen fehlgeschlagenen Auth-Versuchen (20 pro Minute) blockiert PlantStack kurzzeitig. Korrigiere das Secret in der `secrets.yaml`, warte 60 Sekunden und lade Home Assistant neu.
 - **`403 CSRF check failed`:**

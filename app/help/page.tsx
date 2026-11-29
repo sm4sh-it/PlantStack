@@ -227,7 +227,7 @@ export default async function HelpPage() {
             </h3>
             <p>
               {isDe
-                ? "PlantStack sortiert fällige Pflanzen nach vorn: Überfällig (< 0 Tage), Heute fällig (0 Tage), Bald fällig (1–2 Tage) und Im Plan. Steht mindestens eine Pflanze an, erscheint oben ein schlankes Banner für \"Alle fälligen gießen\" – jeder Klick lässt sich sofort über das Toast-Banner rückgängig machen."
+                ? "PlantStack sortiert fällige Pflanzen nach vorn: Überfällig (< 0 Tage), Heute fällig (0 Tage), Bald fällig (1–2 Tage) und Im Plan. Steht mindestens eine Pflanze an, erscheint oben ein schlankes Banner für \"Alle fälligen gießen\". Jeder Klick lässt sich sofort über das Toast-Banner rückgängig machen."
                 : "PlantStack surfaces urgent plants first: Overdue (< 0d), Due today (0d), Due soon (1–2d), and In schedule. When plants are due, a banner lets you water all due plants at once, and every tap can be reverted immediately via the undo toast."}
             </p>
           </div>
@@ -290,7 +290,7 @@ export default async function HelpPage() {
             <p>
               {isDe
                 ? "Im Open LAN Mode (PLANTSTACK_API_SECRET=\"\") läuft PlantStack ohne Login im Heimnetz. Mit gesetztem PLANTSTACK_API_SECRET sind Web-UI, Bilder (/api/images/*) und Schreib-APIs geschützt. Für schreibgeschützte Widgets empfiehlt sich zusätzlich PLANTSTACK_STATUS_TOKEN."
-                : "In Open LAN Mode (PLANTSTACK_API_SECRET=\"\") access is frictionless on your private network. Setting PLANTSTACK_API_SECRET protects the UI, media (/api/images/*), and write APIs. Add PLANTSTACK_STATUS_TOKEN for a dedicated read-only status widget token."}
+                : "In Open LAN Mode (PLANTSTACK_API_SECRET=\"\") no login is required on your private network. Setting PLANTSTACK_API_SECRET protects the UI, media (/api/images/*), and write APIs. Add PLANTSTACK_STATUS_TOKEN for a dedicated read-only status widget token."}
             </p>
           </div>
         </div>

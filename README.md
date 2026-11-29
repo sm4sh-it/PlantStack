@@ -22,7 +22,7 @@
 
 ## 🌿 Overview
 
-**PlantStack** is a self-hosted web companion designed to keep your indoor jungle and balcony garden thriving without unnecessary complexity or cloud lock-in. It sorts your collection automatically by urgency, keeps track of routine and long-term care events, records photo timelines, and seamlessly integrates with your home automation.
+**PlantStack** is a self-hosted plant care tracker for indoor and balcony plants with no cloud dependency. It sorts your collection by urgency, logs routine and long-term care events, keeps growth photo timelines, and connects with Home Assistant.
 
 ---
 
@@ -64,27 +64,27 @@
 ## ✨ Key Features
 
 ### 🎨 Botanical Modernism & Ergonomics
-- **OLED-Optimized Dark & Light Modes:** Borderless, soft-tint visual hierarchy (*Anti-Outline Standard*) eliminating distracting white contours.
+- **OLED-Optimized Dark & Light Modes:** Borderless, soft-tint visual hierarchy (*Anti-Outline Standard*) without bright border contours.
 - **Progressive Web App (PWA):** Installable on iOS & Android with standalone fullscreen display and custom app icons.
-- **5-Point Mobile Dock:** Seamless thumb-zone navigation between Dashboard, Statistics, Quick-Add `+`, Archive, and Settings.
-- **One-Handed Care:** Enlarged 44px touch targets designed for comfortable operation directly at the flowerpot.
-- **Configurable Grid & Compact List View:** Switch seamlessly between 1–6 column photo cards and a high-density list view with dynamic due care pills and `/` keyboard search.
+- **5-Point Mobile Dock:** Thumb-zone navigation between Dashboard, Statistics, Quick-Add `+`, Archive, and Settings.
+- **One-Handed Care:** Enlarged 44px touch targets built for comfortable one-handed use right next to the flowerpot.
+- **Configurable Grid & Compact List View:** Switch between 1–6 column photo cards and a compact list view with due care pills and `/` keyboard search.
 
 ### 🪴 Complete Care Tracking & Long-Term Retention
 - **4-in-1 Routine Tracking:** Water 💧, Fertilizer ✨, Pest Combat 🐛, and Fungus Protection 🛡️.
-- **1-Click Pruning & Repotting:** Dedicated actions for pruning (✂️) and repotting (🪴) with dual-storage architecture, ensuring long-term milestones are never displaced by frequent watering logs.
-- **4-Tier Gentle Urgency:** Instant visual clarity (*Overdue*, *Due Today*, *Due Soon*, *In Schedule*).
+- **1-Click Pruning & Repotting:** Dedicated actions for pruning (✂️) and repotting (🪴) with dual-storage architecture, so long-term milestones stay separate from frequent watering logs.
+- **4-Tier Gentle Urgency:** Clear status tiers (*Overdue*, *Due Today*, *Due Soon*, *In Schedule*).
 - **Batch Watering:** Water all currently due plants with a single tap.
-- **Snooze (+2 Days):** Postpone care when soil is still moist without falsifying historical care intervals.
-- **Instant Undo:** Non-intrusive toast notifications to revert accidental taps immediately.
+- **Snooze (+2 Days):** Postpone care when soil is still moist without altering historical care intervals.
+- **Instant Undo:** Toast notifications let you revert accidental taps right away.
 
 ### 📷 Growth Photo Diary & Historical Logs
-- **Multi-Photo Timeline:** Document leaf unfurlings, repottings, and seasonal growth with high-res photos, timestamps, and notes.
-- **Collapsible Care History:** Transparent chronological event log tracking every historical action.
+- **Multi-Photo Timeline:** Document new leaves, repottings, and seasonal growth with photos, timestamps, and notes.
+- **Collapsible Care History:** Chronological event log tracking every recorded care action.
 
-### 🌦️ Local Weather & Intelligent Winter Dormancy
-- **Open-Meteo Weather Sync:** Automatically tracks precipitation, heat tiers, and issues outdoor frost warnings.
-- **Winter Dormancy Mode:** Automatically extends watering intervals by 50% and safely pauses fertilizer from November to February to prevent overwatering and root rot.
+### 🌦️ Local Weather & Seasonal Watering Adjustment
+- **Open-Meteo Weather Sync:** Tracks local precipitation and temperature tiers, adjusts outdoor watering intervals, and issues frost warnings below 2 °C.
+- **Seasonal Watering Slider:** Configurable 0–100% interval adjustment (25% steps) for Winter (Nov–Feb), Extended (Oct–Mar), or Always, with optional fertilizer pause.
 
 ### 🔍 Botanical Intelligence (Open Plantbook)
 - **Zero-CLS Autocomplete:** Fast lookup for scientific names, natural origin, sunlight requirements, soil humidity, and watering intervals via [open.plantbook.io](https://open.plantbook.io).
@@ -142,14 +142,14 @@ Access the web dashboard at `http://<your-server-ip>:9666`.
 
 ## 🏡 Home Assistant & Smart Home Integration
 
-PlantStack integrates cleanly with **Home Assistant**, MagicMirror, and ESPHome / e-ink displays in both directions:
+PlantStack works with **Home Assistant**, MagicMirror, and ESPHome / e-ink displays in both directions:
 
 - **PlantStack → Home Assistant (Read):** Poll due & overdue plants (`GET /api/plants/status`), full plant details & frost warnings (`GET /api/plants`, `GET /api/plants/<id>`).
 - **Home Assistant → PlantStack (Write):** Trigger care actions (`water`, `fertilize`, `bug`, `fungus`, `prune`, `repot`, `snooze`) from dashboard buttons, physical Zigbee buttons, NFC tags, or Zigbee soil moisture automations (`POST /api/plants/<id>/action` and `POST /api/plants/batch-action`).
 
 > 📖 **Step-by-Step Guides & Copy-Paste YAML Examples:**
-> - **[Home Assistant Integration Guide (English)](docs/home-assistant.md)** — REST sensors, `rest_command`, dashboard cards, Zigbee button & soil sensor recipes
-> - **[Home Assistant Integrations-Anleitung (Deutsch)](docs/home-assistant.de.md)** — Deutsche Schritt-für-Schritt-Anleitung mit Inhaltsverzeichnis & Praxisbeispielen
+> - **[Home Assistant Integration Guide (English)](docs/home-assistant.md)**: REST sensors, `rest_command`, dashboard cards, Zigbee button & soil sensor recipes
+> - **[Home Assistant Integrations-Anleitung (Deutsch)](docs/home-assistant.de.md)**: Deutsche Schritt-für-Schritt-Anleitung mit Inhaltsverzeichnis & Praxisbeispielen
 
 ### Quick API & Auth Reference
 If Protected Mode (`PLANTSTACK_API_SECRET`) is enabled, authenticate via:
@@ -166,8 +166,8 @@ If Protected Mode (`PLANTSTACK_API_SECRET`) is enabled, authenticate via:
 
 ### Access Control
 - **Open LAN Mode (Explicit Opt-In):** Docker Compose requires `PLANTSTACK_API_SECRET` to be explicitly declared in `.env` (or environment) to avoid accidental open deployments. Setting `PLANTSTACK_API_SECRET=""` explicitly keeps zero-login access on your private home network; Docker binds `0.0.0.0:9666` by default via `${PLANTSTACK_BIND_ADDR:-0.0.0.0}:9666:3000`.
-- **Reverse Proxy Lockdown:** If deploying behind Nginx, Caddy, or Traefik on the same machine, set `PLANTSTACK_BIND_ADDR=127.0.0.1` in `.env`. Configure `PLANTSTACK_TRUST_PROXY=true` and/or `PLANTSTACK_PUBLIC_ORIGIN=https://your-domain` when terminating TLS — `PLANTSTACK_TRUST_PROXY=true` also controls whether `X-Forwarded-For` / `X-Real-IP` headers are trusted for IP-based rate-limiting (ignored by default to prevent spoofing).
-- **Protected Mode:** Set `PLANTSTACK_API_SECRET="your_strong_password"`. Visiting the UI displays an elegant botanical lockscreen and issues a signed, rotating 30-day session cookie (`v1.`, compatible with both plain local HTTP and reverse-proxy HTTPS). Protected media under `/api/images/*` also requires authentication. **Migration note:** Upgrading from older unsigned session cookies requires a one-time browser re-login.
+- **Reverse Proxy Lockdown:** If deploying behind Nginx, Caddy, or Traefik on the same machine, set `PLANTSTACK_BIND_ADDR=127.0.0.1` in `.env`. Configure `PLANTSTACK_TRUST_PROXY=true` and/or `PLANTSTACK_PUBLIC_ORIGIN=https://your-domain` when terminating TLS; `PLANTSTACK_TRUST_PROXY=true` also controls whether `X-Forwarded-For` / `X-Real-IP` headers are trusted for IP-based rate-limiting (ignored by default to prevent spoofing).
+- **Protected Mode:** Set `PLANTSTACK_API_SECRET="your_strong_password"`. Visiting the UI displays a botanical lockscreen and issues a signed, rotating 30-day session cookie (`v1.`, compatible with both plain local HTTP and reverse-proxy HTTPS). Protected media under `/api/images/*` also requires authentication. **Migration note:** Upgrading from older unsigned session cookies requires a one-time browser re-login.
 
 ### 🐳 Least-Privilege Runtime & SQLite Volume Self-Healing
 Early Docker setups often suffer from `attempt to write a readonly database` when upgrading from older root-owned volumes (`0644`/`0755`).
@@ -182,16 +182,14 @@ Early Docker setups often suffer from `attempt to write a readonly database` whe
 
 ---
 
-## 🤖 Vibe Coded with Gemini & Rigorously Audited
+## 🤖 Vibe Coded with Gemini & Audited
 
-PlantStack is proudly **vibe-coded in pair-programming with Google Gemini (via the Antigravity CLI)** — embracing rapid iteration, modern React 19 / Next.js 15 paradigms, and high feature velocity.
+PlantStack is built in pair-programming with Google Gemini via the Antigravity CLI on Next.js 15 and React 19.
 
-However, rapid AI prototyping never comes at the expense of software quality or safety:
-- 🛡️ **Comprehensive Security Audits:** Every major milestone undergoes structured security reviews (CWE audits covering OWASP Top 10 vulnerabilities).
-- 🔒 **Defense-in-Depth:** Features strict binary magic-byte verification for image uploads, zip-bomb & path-traversal mitigation for backups, CSRF protection, and configurable single-secret access gates.
-- 🐳 **Production-Grade Resilience:** Engineered with a self-healing container permission architecture specifically tested against real-world self-hosting environments (Synology NAS, Unraid, Portainer).
-
-*Proof that modern AI pair-programming and solid engineering discipline make an unbeatable team.*
+Every major milestone goes through structured security reviews (CWE / OWASP Top 10) and container testing:
+- 🛡️ **Security Audits:** Regular code and dependency checks covering upload handling, backups, auth, and CSRF.
+- 🔒 **Defense-in-Depth:** Binary magic-byte checks for image uploads, zip-bomb & path-traversal checks for backups, CSRF protection, and optional single-secret access gates.
+- 🐳 **Self-Healing Container Runtime:** Tested against real self-hosting setups including Synology NAS, Unraid, and Portainer.
 
 ---
 
@@ -220,4 +218,4 @@ npm run dev
 ## 📄 License
 
 This project is licensed under the **PolyForm Noncommercial License 1.0.0** ([LICENSE](LICENSE)).  
-It permits free use, modification, and sharing for personal and non-commercial purposes, ensuring PlantStack remains open for enthusiasts and self-hosters while preventing unauthorized commercial exploitation.
+It allows free use, modification, and sharing for personal and non-commercial purposes.
