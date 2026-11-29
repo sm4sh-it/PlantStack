@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.9.4] - 2026-11-29
+### Added
+- **Integrated Help & User Guide (`app/help/page.tsx`, `components/Navbar.tsx`, `app/layout.tsx`, `components/OnboardingModal.tsx`)**: Added a dedicated bilingual (`/help`, EN/DE) handbook ordered by the first-time setup flow (Settings & Weather → Adding Plants → Daily Care, Shortcuts & Diary → Backups & Security → Home Assistant & API), linked via a header `?` utility button, the footer, and the onboarding welcome modal.
+- **Home Assistant Integration Guides (`docs/home-assistant.md`, `docs/home-assistant.de.md`)**: Created comprehensive English and German step-by-step guides with tables of contents, REST sensor/command YAML snippets, dashboard cards, Zigbee button / NFC tag / soil-moisture auto-watering recipes, and troubleshooting, embedded directly into `/help#home-assistant` and packaged in the Docker runner (`Dockerfile`).
+- **One-Click Plant UUIDs & Smart Home Export (`components/PlantDetailsModal.tsx`, `app/settings/page.tsx`, `lib/clipboard.ts`)**: Replaced the redundant active indicator in the plant details footer with a subtle copyable `ID: <uuid>` chip, and added a collapsible *Smart Home & Plant IDs* section in Settings (placed before *Backup & Restore*) with per-plant copy buttons plus client-side CSV and JSON exports.
+
+### Changed & Improved
+- **Prominent Home Assistant Docs (`README.md`)**: Highlighted bidirectional Home Assistant support under Key Features and moved the *Home Assistant & Smart Home Integration* section directly below *Quick Start (Docker Compose)* with links to both guides.
+
 ## [3.9.3] - 2026-11-28
 ### Added
 - **Bidirectional Alphabetical Sorting (`app/page.tsx`, `lib/i18n.ts`)**: Upgraded alphabetical sort to toggle between `A-Z` (`ArrowDownAZ`) and `Z-A` (`ArrowDownZA`) on repeated clicks with locale-aware sorting (`localeCompare`).

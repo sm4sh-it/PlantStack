@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Save, Plus, Trash2, Loader2, Settings as SettingsIcon, Check, Edit2, X, CheckCircle2, Database, Download, Upload, Snowflake, LogOut, ShieldCheck, Image as ImageIcon } from "lucide-react";
+import Link from "next/link";
+import { Save, Plus, Trash2, Loader2, Settings as SettingsIcon, Check, Edit2, X, CheckCircle2, Database, Download, Upload, Snowflake, LogOut, ShieldCheck, Image as ImageIcon, Home, ChevronDown, Copy, HelpCircle } from "lucide-react";
 import ConfirmModal from "@/components/ConfirmModal";
 import { t } from "@/lib/i18n";
 import { SEASONAL_FACTOR_STEPS, SeasonalScope } from "@/lib/seasonal";
+import { copyToClipboard } from "@/lib/clipboard";
 
 type Location = { id: string; name: string };
+type PlantIdRow = { id: string; name: string; location: string };
 
 export default function SettingsPage() {
   const [locations, setLocations] = useState<Location[]>([]);
@@ -52,6 +55,13 @@ export default function SettingsPage() {
   const [editLocId, setEditLocId] = useState<string | null>(null);
   const [editLocName, setEditLocName] = useState("");
 
+  // Smart Home & Plant IDs state (lazy-loaded when expanded)
+  const [smartHomeOpen, setSmartHomeOpen] = useState(false);
+  const [plantIdRows, setPlantIdRows] = useState<PlantIdRow[] | null>(null);
+  const [loadingPlantIds, setLoadingPlantIds] = useState(false);
+  const [plantIdsError, setPlantIdsError] = useState<string | null>(null);
+  const [copiedPlantId, setCopiedPlantId] = useState<string | null>(null);
+
   // UI feedback state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [confirmModal, setConfirmModal] = useState<{
@@ -70,6 +80,81 @@ export default function SettingsPage() {
     setTimeout(() => {
       setToastMessage(prev => (prev === msg ? null : prev));
     }, 4000);
+  };
+
+  const loadPlantIds = async () => {
+    setLoadingPlantIds(true);
+    setPlantIdsError(null);
+    try {
+      const res = await fetch("/api/plants");
+      if (!res.ok) throw new Error("Failed");
+      const data = await res.json();
+      const rows: PlantIdRow[] = Array.isArray(data)
+        ? data
+            .map((p: any) => ({
+              id: String(p.id),
+              name: String(p.name || ""),
+              location: String(p.location?.name || (lang === "de" ? "Ohne Raum" : "Unassigned")),
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+        : [];
+      setPlantIdRows(rows);
+    } catch {
+      setPlantIdsError(
+        lang === "de"
+          ? "Pflanzen-IDs konnten nicht geladen werden."
+          : "Could not load plant IDs."
+      );
+    } finally {
+      setLoadingPlantIds(false);
+    }
+  };
+
+  const handleToggleSmartHome = () => {
+    const next = !smartHomeOpen;
+    setSmartHomeOpen(next);
+    if (next && plantIdRows === null && !loadingPlantIds) {
+      loadPlantIds();
+    }
+  };
+
+  const handleCopyPlantId = async (id: string) => {
+    const ok = await copyToClipboard(id);
+    if (ok) {
+      setCopiedPlantId(id);
+      setTimeout(() => setCopiedPlantId((prev) => (prev === id ? null : prev)), 2000);
+    }
+  };
+
+  const triggerTextDownload = (content: string, filename: string, mimeType: string) => {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportPlantIdsCsv = () => {
+    if (!plantIdRows) return;
+    const escapeCell = (val: string) => `"${val.replace(/"/g, '""')}"`;
+    const lines = [
+      ["Name", "Location", "ID"].map(escapeCell).join(","),
+      ...plantIdRows.map((row) => [row.name, row.location, row.id].map(escapeCell).join(",")),
+    ];
+    triggerTextDownload(`\uFEFF${lines.join("\n")}`, "plantstack-plant-ids.csv", "text/csv;charset=utf-8");
+  };
+
+  const handleExportPlantIdsJson = () => {
+    if (!plantIdRows) return;
+    triggerTextDownload(
+      JSON.stringify(plantIdRows, null, 2),
+      "plantstack-plant-ids.json",
+      "application/json;charset=utf-8"
+    );
   };
 
   useEffect(() => {
@@ -703,6 +788,132 @@ export default function SettingsPage() {
               ))
             )}
           </div>
+        </section>
+
+        {/* Smart Home & Plant IDs (before Backup & Restore) */}
+        <section className="bg-surface p-6 md:p-8 rounded-2xl md:rounded-3xl card-elevation border border-border-hairline">
+          <button
+            type="button"
+            onClick={handleToggleSmartHome}
+            aria-expanded={smartHomeOpen}
+            className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+          >
+            <div>
+              <div className="flex items-center gap-2.5 mb-1 text-brand">
+                <Home size={22} aria-hidden="true" />
+                <h2 className="text-xl font-bold text-foreground">
+                  {lang === "de" ? "Smart Home & Pflanzen-IDs" : "Smart Home & Plant IDs"}
+                </h2>
+              </div>
+              <p className="text-xs text-text-muted">
+                {lang === "de"
+                  ? "Alle Pflanzen-UUIDs für Home Assistant kopieren oder als CSV/JSON exportieren."
+                  : "Copy plant UUIDs for Home Assistant or export the full list as CSV/JSON."}
+              </p>
+            </div>
+            <ChevronDown
+              size={20}
+              aria-hidden="true"
+              className={`shrink-0 text-text-muted group-hover:text-foreground transition-transform duration-200 ${
+                smartHomeOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {smartHomeOpen && (
+            <div className="mt-6 pt-5 border-t border-border-hairline space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleExportPlantIdsCsv}
+                    disabled={!plantIdRows || plantIdRows.length === 0}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-surface-subtle hover:bg-surface-hover border border-border-hairline text-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    <span>CSV Export</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportPlantIdsJson}
+                    disabled={!plantIdRows || plantIdRows.length === 0}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-surface-subtle hover:bg-surface-hover border border-border-hairline text-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    <span>JSON Export</span>
+                  </button>
+                </div>
+
+                <Link
+                  href="/help#home-assistant"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
+                >
+                  <HelpCircle size={14} aria-hidden="true" />
+                  <span>
+                    {lang === "de" ? "Home Assistant Anleitung öffnen" : "Open Home Assistant Guide"}
+                  </span>
+                </Link>
+              </div>
+
+              {loadingPlantIds && (
+                <div className="py-6 flex items-center justify-center gap-2 text-xs text-text-muted">
+                  <Loader2 size={16} className="animate-spin text-brand" />
+                  <span>{lang === "de" ? "Lade Pflanzen-IDs..." : "Loading plant IDs..."}</span>
+                </div>
+              )}
+
+              {plantIdsError && (
+                <p className="text-xs font-semibold text-urgency-overdue" role="alert">
+                  {plantIdsError}
+                </p>
+              )}
+
+              {!loadingPlantIds && plantIdRows && plantIdRows.length === 0 && (
+                <p className="text-xs text-text-muted italic py-2">
+                  {lang === "de" ? "Noch keine aktiven Pflanzen vorhanden." : "No active plants yet."}
+                </p>
+              )}
+
+              {!loadingPlantIds && plantIdRows && plantIdRows.length > 0 && (
+                <div className="max-h-72 overflow-y-auto divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface-subtle">
+                  {plantIdRows.map((row) => (
+                    <div
+                      key={row.id}
+                      className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-foreground truncate">{row.name}</span>
+                          <span className="text-[11px] text-text-muted">• {row.location}</span>
+                        </div>
+                        <p className="font-mono text-[11px] text-text-secondary truncate mt-0.5">
+                          {row.id}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyPlantId(row.id)}
+                        className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surface-hover border border-border-hairline text-[11px] font-semibold text-foreground transition-colors cursor-pointer"
+                        title={lang === "de" ? "ID kopieren" : "Copy ID"}
+                      >
+                        {copiedPlantId === row.id ? (
+                          <>
+                            <Check size={12} className="text-brand" aria-hidden="true" />
+                            <span className="text-brand">{lang === "de" ? "Kopiert" : "Copied"}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={12} aria-hidden="true" />
+                            <span>{lang === "de" ? "Kopieren" : "Copy"}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         {/* Backup & Restore */}

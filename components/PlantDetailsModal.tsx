@@ -29,6 +29,8 @@ import {
   Shovel,
   ShieldAlert,
   ShieldCheck,
+  Copy,
+  Check,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -36,6 +38,7 @@ import { t, Locale } from "@/lib/i18n";
 import { cropsData } from "@/lib/crops";
 import { getDaysLeft } from "@/lib/plantCare";
 import { compressImageForUpload } from "@/lib/imageClient";
+import { copyToClipboard } from "@/lib/clipboard";
 
 type PlantDetailsModalProps = {
   plant: Plant & { location?: Location };
@@ -63,6 +66,15 @@ export default function PlantDetailsModal({
   const [mobileTab, setMobileTab] = useState<"care" | "diary">("care");
   const [careLogOpen, setCareLogOpen] = useState(false);
   const [showAllEvents, setShowAllEvents] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
+
+  const handleCopyId = async () => {
+    const ok = await copyToClipboard(plantData.id);
+    if (ok) {
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    }
+  };
 
   useEffect(() => {
     async function loadDetails() {
@@ -1089,16 +1101,31 @@ export default function PlantDetailsModal({
     </div>
   );
 
-  // 9. Footer (Clean, no redundant bulk button)
-  const renderFooter = (isMobile = false) => (
-    <div className="flex items-center justify-between pt-3 border-t border-border-hairline text-xs">
-      <div className="flex items-center gap-2 text-text-muted">
-        <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>{lang === "de" ? "Pflanze aktiv" : "Plant active"}</span>
-      </div>
+  // 9. Footer (Subtle copyable Plant ID + Close button)
+  const renderFooter = () => (
+    <div className="flex items-center justify-between gap-3 pt-3 border-t border-border-hairline text-xs">
+      <button
+        type="button"
+        onClick={handleCopyId}
+        title={lang === "de" ? "Pflanzen-ID für API / Home Assistant kopieren" : "Copy plant ID for API / Home Assistant"}
+        className="min-w-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-subtle/70 hover:bg-surface-subtle text-text-muted hover:text-foreground transition-colors cursor-pointer"
+      >
+        {copiedId ? (
+          <Check size={12} className="text-brand shrink-0" aria-hidden="true" />
+        ) : (
+          <Copy size={12} className="shrink-0 opacity-70" aria-hidden="true" />
+        )}
+        <span className="font-mono text-[11px] truncate">
+          {copiedId
+            ? lang === "de"
+              ? "ID kopiert"
+              : "ID copied"
+            : `ID: ${plantData.id}`}
+        </span>
+      </button>
       <button
         onClick={onClose}
-        className="px-5 py-2 rounded-lg text-xs font-semibold bg-surface-subtle hover:bg-surface-elevated text-foreground transition-colors cursor-pointer"
+        className="shrink-0 px-5 py-2 rounded-lg text-xs font-semibold bg-surface-subtle hover:bg-surface-elevated text-foreground transition-colors cursor-pointer"
       >
         {t("close", lang)}
       </button>
@@ -1175,7 +1202,7 @@ export default function PlantDetailsModal({
                 {renderCareLog()}
               </>
             )}
-            {renderFooter(true)}
+            {renderFooter()}
           </div>
         </div>
 
@@ -1199,7 +1226,7 @@ export default function PlantDetailsModal({
               {renderNotes()}
               {renderCareLog()}
             </div>
-            {renderFooter(false)}
+            {renderFooter()}
           </div>
         </div>
 

@@ -72,6 +72,13 @@ export default function RootLayout({
               </a>{" "}
               |{" "}
               <Link
+                href="/help"
+                className="hover:text-brand transition-colors font-medium"
+              >
+                Help
+              </Link>{" "}
+              |{" "}
+              <Link
                 href="/about"
                 className="hover:text-brand transition-colors font-medium"
               >

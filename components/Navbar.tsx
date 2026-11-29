@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Moon, Sun, Settings, TrendingUp, Ghost, Sprout, Plus } from "lucide-react";
+import { Moon, Sun, Settings, TrendingUp, Ghost, Sprout, Plus, HelpCircle } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 export default function Navbar() {
@@ -116,8 +116,20 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Desktop Right Utilities (Theme Toggle) */}
+          {/* Desktop Right Utilities (Help + Theme Toggle) */}
           <div className="flex items-center gap-1.5">
+            <Link
+              href="/help"
+              aria-label="Hilfe & Handbuch"
+              title="Hilfe & Handbuch"
+              className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all ${
+                pathname === "/help"
+                  ? "bg-surface-subtle text-brand font-semibold"
+                  : "text-text-secondary hover:text-foreground hover:bg-surface-subtle"
+              }`}
+            >
+              <HelpCircle size={18} />
+            </Link>
             <button
               onClick={toggleTheme}
               className="w-10 h-10 flex items-center justify-center rounded-xl text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-all cursor-pointer"
@@ -148,14 +160,28 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <button
-          onClick={toggleTheme}
-          className="w-9 h-9 flex items-center justify-center rounded-lg text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-all cursor-pointer"
-          aria-label="Theme umschalten"
-          title={theme === "light" ? "Dunkelmodus aktivieren" : "Hellmodus aktivieren"}
-        >
-          {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-        </button>
+        <div className="flex items-center gap-1">
+          <Link
+            href="/help"
+            aria-label="Hilfe & Handbuch"
+            title="Hilfe & Handbuch"
+            className={`w-9 h-9 flex items-center justify-center rounded-lg transition-all ${
+              pathname === "/help"
+                ? "bg-surface-subtle text-brand font-semibold"
+                : "text-text-secondary hover:text-foreground hover:bg-surface-subtle"
+            }`}
+          >
+            <HelpCircle size={18} />
+          </Link>
+          <button
+            onClick={toggleTheme}
+            className="w-9 h-9 flex items-center justify-center rounded-lg text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-all cursor-pointer"
+            aria-label="Theme umschalten"
+            title={theme === "light" ? "Dunkelmodus aktivieren" : "Hellmodus aktivieren"}
+          >
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+        </div>
       </header>
 
       {/* ================= MOBILE BOTTOM NAVIGATION (< md) ================= */}

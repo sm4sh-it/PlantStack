@@ -207,6 +207,7 @@ export const translations = {
     onboardingStep3Title: "3. Add Plants",
     onboardingStep3Desc: "Click \"Add Plant\" on the Dashboard and assign them to your new rooms!",
     onboardingGoToSettings: "Go to Settings",
+    onboardingOpenHelp: "Open Help & Setup Guide",
     onboardingDismiss: "Don't show this again"
   },
   de: {
@@ -415,6 +416,7 @@ export const translations = {
     onboardingStep3Title: "3. Pflanzen hinzufügen",
     onboardingStep3Desc: "Klicke im Dashboard auf \"Pflanze hinzufügen\" und ordne sie deinen Räumen zu!",
     onboardingGoToSettings: "Zu den Einstellungen",
+    onboardingOpenHelp: "Hilfe & Einrichtungs-Guide öffnen",
     onboardingDismiss: "Nicht mehr anzeigen"
   }
 };

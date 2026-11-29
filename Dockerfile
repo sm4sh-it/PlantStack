@@ -48,6 +48,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/CHANGELOG.md ./CHANGELOG.md
+COPY --from=builder /app/docs/home-assistant.md ./docs/home-assistant.md
+COPY --from=builder /app/docs/home-assistant.de.md ./docs/home-assistant.de.md
 COPY --from=builder /app/package.json ./package.json
 
 # Copy Prisma schema, generated client, and CLI/engines strictly needed by entrypoint `prisma db push --skip-generate`

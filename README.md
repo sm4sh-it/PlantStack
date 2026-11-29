@@ -96,6 +96,9 @@
 ### 💾 1-Click Backup & Data Portability
 - **Full ZIP Export/Import:** Download or restore your entire SQLite database and uploaded photo volume in one file directly from the Settings UI.
 
+### 🏡 Home Assistant & Smart Home Ready
+- **Bidirectional REST API:** Poll overdue plants & frost warnings in Home Assistant (`GET /api/plants/status`, `GET /api/plants`) and trigger watering or care actions back into PlantStack via dashboard buttons, Zigbee switches, NFC tags, or soil-moisture automations ([Integration Guide](docs/home-assistant.md) · [Deutsch](docs/home-assistant.de.md)).
+
 ---
 
 ## 🚀 Quick Start (Docker Compose)
@@ -137,6 +140,28 @@ Access the web dashboard at `http://<your-server-ip>:9666`.
 
 ---
 
+## 🏡 Home Assistant & Smart Home Integration
+
+PlantStack integrates cleanly with **Home Assistant**, MagicMirror, and ESPHome / e-ink displays in both directions:
+
+- **PlantStack → Home Assistant (Read):** Poll due & overdue plants (`GET /api/plants/status`), full plant details & frost warnings (`GET /api/plants`, `GET /api/plants/<id>`).
+- **Home Assistant → PlantStack (Write):** Trigger care actions (`water`, `fertilize`, `bug`, `fungus`, `prune`, `repot`, `snooze`) from dashboard buttons, physical Zigbee buttons, NFC tags, or Zigbee soil moisture automations (`POST /api/plants/<id>/action` and `POST /api/plants/batch-action`).
+
+> 📖 **Step-by-Step Guides & Copy-Paste YAML Examples:**
+> - **[Home Assistant Integration Guide (English)](docs/home-assistant.md)** — REST sensors, `rest_command`, dashboard cards, Zigbee button & soil sensor recipes
+> - **[Home Assistant Integrations-Anleitung (Deutsch)](docs/home-assistant.de.md)** — Deutsche Schritt-für-Schritt-Anleitung mit Inhaltsverzeichnis & Praxisbeispielen
+
+### Quick API & Auth Reference
+If Protected Mode (`PLANTSTACK_API_SECRET`) is enabled, authenticate via:
+- **Read-only status widget (`PLANTSTACK_STATUS_TOKEN`, scoped strictly to `GET /api/plants/status`):**
+  - Header `Authorization: Bearer <PLANTSTACK_STATUS_TOKEN>`, `X-API-Key: <PLANTSTACK_STATUS_TOKEN>`, or query param `?token=<PLANTSTACK_STATUS_TOKEN>`
+- **Full API & care actions (`PLANTSTACK_API_SECRET`, required for `POST` actions and `/api/plants`):**
+  - Header `Authorization: Bearer <PLANTSTACK_API_SECRET>` or `X-API-Key: <PLANTSTACK_API_SECRET>`
+
+> **Breaking Change Notice (v3.9.0+):** Passing the master `PLANTSTACK_API_SECRET` in `?token=` URL query parameters is no longer accepted. Existing integrations using `?token=` must either switch to `Authorization: Bearer` / `X-API-Key` headers or set a dedicated read-only `PLANTSTACK_STATUS_TOKEN`.
+
+---
+
 ## 🔒 Security & Self-Healing Architecture
 
 ### Access Control
@@ -167,26 +192,6 @@ However, rapid AI prototyping never comes at the expense of software quality or 
 - 🐳 **Production-Grade Resilience:** Engineered with a self-healing container permission architecture specifically tested against real-world self-hosting environments (Synology NAS, Unraid, Portainer).
 
 *Proof that modern AI pair-programming and solid engineering discipline make an unbeatable team.*
-
----
-
-## 📡 Smart Home & Automation Integration
-
-PlantStack provides an external status API designed for home automation widgets, MagicMirror modules, and ESPHome / e-ink bedside displays.
-
-Send a `GET` request to:
-```http
-GET /api/plants/status
-```
-
-Returns a compact JSON list of all currently overdue plants, days overdue, and care recommendations. If Protected Mode (`PLANTSTACK_API_SECRET`) is enabled, authenticate via:
-- **Recommended (read-only widget token `PLANTSTACK_STATUS_TOKEN`):**
-  - Header: `Authorization: Bearer <PLANTSTACK_STATUS_TOKEN>` or `X-API-Key: <PLANTSTACK_STATUS_TOKEN>`
-  - Query param (strictly scoped to `GET /api/plants/status` only): `?token=<PLANTSTACK_STATUS_TOKEN>`
-- **Full API access (`PLANTSTACK_API_SECRET`):**
-  - Header: `Authorization: Bearer <PLANTSTACK_API_SECRET>` or `X-API-Key: <PLANTSTACK_API_SECRET>`
-
-> **Breaking Change Notice:** Passing the master `PLANTSTACK_API_SECRET` in `?token=` URL query parameters is no longer accepted. Existing Home Assistant or dashboard integrations using `?token=` must either switch to `Authorization: Bearer` / `X-API-Key` headers or set a dedicated read-only `PLANTSTACK_STATUS_TOKEN`.
 
 ---
 

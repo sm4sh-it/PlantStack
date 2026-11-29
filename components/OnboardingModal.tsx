@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { Leaf, ArrowRight, Check } from "lucide-react";
+import { Leaf, ArrowRight, Check, HelpCircle } from "lucide-react";
 import { t } from "@/lib/i18n";
 
 export default function OnboardingModal() {
@@ -111,6 +111,14 @@ export default function OnboardingModal() {
               className="bg-brand hover:bg-brand-hover text-white font-bold h-11 rounded-lg flex items-center justify-center gap-2 shadow-xs active:scale-95 transition-all w-full text-xs"
             >
                {t("onboardingGoToSettings", lang)} <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/help"
+              onClick={handleDismiss}
+              className="bg-surface-subtle hover:bg-surface-hover border border-border-hairline text-foreground font-semibold h-10 rounded-lg flex items-center justify-center gap-2 transition-colors w-full text-xs"
+            >
+              <HelpCircle size={15} className="text-brand" aria-hidden="true" />
+              <span>{t("onboardingOpenHelp", lang)}</span>
             </Link>
             <button 
               onClick={handleDismiss} 
