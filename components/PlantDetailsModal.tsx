@@ -339,7 +339,7 @@ export default function PlantDetailsModal({
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-brand-subtle/25 dark:bg-surface-subtle">
-            <div className="w-20 h-20 relative opacity-35 dark:opacity-45 hover:opacity-60 transition-all duration-500 hover:scale-105">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 relative opacity-35 dark:opacity-45 hover:opacity-60 transition-all duration-500 hover:scale-105">
               <Image
                 src="/logo-green.svg"
                 alt={plant.name}

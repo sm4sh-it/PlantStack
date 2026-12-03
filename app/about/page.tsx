@@ -37,7 +37,7 @@ export default async function AboutPage() {
   const releaseDate = dateMatch ? dateMatch[1] : null;
 
   return (
-    <div className="max-w-4xl mx-auto pb-24 px-4 pt-12">
+    <div className="pb-24 pt-6 md:pt-8">
       <div className="flex flex-col items-center justify-center text-center mb-12">
         <div className="w-16 h-16 relative mb-3 hover:scale-105 transition-transform">
           <Image
@@ -62,7 +62,7 @@ export default async function AboutPage() {
       </div>
 
       <div className="bg-surface p-6 md:p-8 rounded-2xl md:rounded-3xl card-elevation border border-border-hairline">
-        <div className="prose dark:prose-invert prose-brand max-w-none prose-p:text-[15px] prose-li:text-[15px] md:prose-sm">
+        <div className="prose dark:prose-invert prose-brand max-w-4xl prose-p:text-[15px] prose-li:text-[15px] md:prose-sm">
           <Markdown>{changelog}</Markdown>
         </div>
       </div>

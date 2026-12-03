@@ -106,7 +106,7 @@ export default function PlantCard({
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-brand-subtle/25 dark:bg-surface-subtle group-hover:bg-brand-subtle/40 transition-colors">
-            <div className="w-16 h-16 relative opacity-35 dark:opacity-45 group-hover:opacity-60 transition-all duration-500 group-hover:scale-110">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 relative opacity-35 dark:opacity-45 group-hover:opacity-60 transition-all duration-500 group-hover:scale-110">
               <Image
                 src="/logo-green.svg"
                 alt="PlantStack"

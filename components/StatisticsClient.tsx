@@ -261,7 +261,8 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
   };
 
   return (
-    <div className="pb-24 space-y-8 animate-in fade-in duration-300">
+    <>
+      <div className="pb-24 space-y-8 animate-in fade-in duration-300">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -582,7 +583,7 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
                     width={128}
                     tick={(props: any) => <ChartBarTick {...props} />}
                   />
-                  <Tooltip cursor={{ fill: "var(--border-hairline)" }} content={<CustomBarTooltip />} />
+                  <Tooltip cursor={{ fill: "var(--border-hairline)" }} content={<CustomBarTooltip />} wrapperStyle={{ zIndex: 30, pointerEvents: "none" }} />
                   <Bar
                     dataKey="watered"
                     fill="var(--care-water)"
@@ -639,7 +640,7 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
                     width={120}
                     tick={(props: any) => <ChartBarTick {...props} />}
                   />
-                  <Tooltip cursor={{ fill: "var(--border-hairline)" }} content={<CustomOriginTooltip />} />
+                  <Tooltip cursor={{ fill: "var(--border-hairline)" }} content={<CustomOriginTooltip />} wrapperStyle={{ zIndex: 30, pointerEvents: "none" }} />
                   <Bar
                     dataKey="value"
                     fill="var(--brand)"
@@ -667,48 +668,54 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
       {/* 4. Garden Vibe & Matrix (Ruhige Geometrie, konturfreie Typografie) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 [&_.recharts-wrapper]:outline-none [&_.recharts-surface]:outline-none [&_*]:focus:outline-none">
         {/* Scatter Matrix */}
-        <section className="bg-surface rounded-2xl md:rounded-3xl p-5 sm:p-6 border border-border-hairline card-elevation aspect-square flex flex-col relative overflow-hidden">
-          <div className="flex items-center gap-2.5 mb-3 z-10 relative">
+        <section className="bg-surface rounded-2xl md:rounded-3xl p-5 sm:p-6 border border-border-hairline card-elevation aspect-square flex flex-col relative">
+          <div className="flex items-center gap-2.5 mb-3 relative z-0">
             <StatHeaderPin src="/images/badges/stat_coordinates.webp" size="sm" />
             <h2 className="text-sm sm:text-base font-bold text-text-primary">
               {t("survivalCoordinates", lang)}
             </h2>
           </div>
-          <div className="flex-1 w-full min-h-0 relative z-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 24, right: 24, bottom: 24, left: 24 }}>
-                <XAxis type="number" dataKey="x" domain={[0, 4]} hide />
-                <YAxis type="number" dataKey="y" domain={[0, 30]} hide />
-                <ZAxis range={[60, 60]} />
-                <ReferenceLine x={2} stroke="currentColor" strokeDasharray="3 3" className="opacity-15" />
-                <ReferenceLine y={15} stroke="currentColor" strokeDasharray="3 3" className="opacity-15" />
-                <Tooltip content={<CustomScatterTooltip />} cursor={{ strokeDasharray: "3 3" }} />
-                <Scatter
-                  name="Plants"
-                  data={stats.matrixData}
-                  shape={<ScatterPointDot />}
-                />
-              </ScatterChart>
-            </ResponsiveContainer>
+          <div className="flex-1 w-full min-h-0 relative">
+            <div className="w-full h-full relative z-10">
+              <ResponsiveContainer width="100%" height="100%">
+                <ScatterChart margin={{ top: 24, right: 24, bottom: 24, left: 24 }}>
+                  <XAxis type="number" dataKey="x" domain={[0, 4]} hide />
+                  <YAxis type="number" dataKey="y" domain={[0, 30]} hide />
+                  <ZAxis range={[60, 60]} />
+                  <ReferenceLine x={2} stroke="currentColor" strokeDasharray="3 3" className="opacity-15" />
+                  <ReferenceLine y={15} stroke="currentColor" strokeDasharray="3 3" className="opacity-15" />
+                  <Tooltip
+                    content={<CustomScatterTooltip />}
+                    cursor={{ strokeDasharray: "3 3" }}
+                    wrapperStyle={{ zIndex: 30, pointerEvents: "none" }}
+                  />
+                  <Scatter
+                    name="Plants"
+                    data={stats.matrixData}
+                    shape={<ScatterPointDot />}
+                  />
+                </ScatterChart>
+              </ResponsiveContainer>
+            </div>
 
             {/* Clean Borderless Edge Labels */}
-            <div className="absolute top-1.5 w-full text-center text-[10px] text-text-muted font-bold uppercase tracking-wider pointer-events-none leading-tight">
+            <div className="absolute top-1.5 w-full text-center text-[10px] text-text-muted font-bold uppercase tracking-wider pointer-events-none leading-tight z-0">
               {t("waterJunkie", lang).replace(/\n/g, " ")}
             </div>
-            <div className="absolute bottom-1.5 w-full text-center text-[10px] text-text-muted font-bold uppercase tracking-wider pointer-events-none leading-tight">
+            <div className="absolute bottom-1.5 w-full text-center text-[10px] text-text-muted font-bold uppercase tracking-wider pointer-events-none leading-tight z-0">
               {t("cactusVibes", lang).replace(/\n/g, " ")}
             </div>
-            <div className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none">
+            <div className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
               {t("shadeDweller", lang)}
             </div>
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
               {t("sunWorshipper", lang)}
             </div>
           </div>
         </section>
 
         {/* Radar Chart */}
-        <section className="bg-surface rounded-2xl md:rounded-3xl p-5 sm:p-6 border border-border-hairline card-elevation aspect-square flex flex-col relative overflow-hidden">
+        <section className="bg-surface rounded-2xl md:rounded-3xl p-5 sm:p-6 border border-border-hairline card-elevation aspect-square flex flex-col relative">
           <div className="flex items-center gap-2.5 mb-3">
             <StatHeaderPin src="/images/badges/stat_vibe.webp" size="sm" />
             <h2 className="text-sm sm:text-base font-bold text-text-primary">
@@ -819,7 +826,9 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
         </div>
       </section>
 
-      {/* Badge Inspection Lightbox Modal */}
+      </div>
+
+      {/* Badge Inspection Lightbox Modal (outside space-y-8 / animate-in so fixed inset-0 covers full viewport) */}
       {inspectBadge && (
         <BadgeInspectionModal
           badge={inspectBadge}
@@ -827,7 +836,7 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
           onClose={() => setInspectBadge(null)}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -999,11 +1008,11 @@ function BadgeInspectionModal({
       role="dialog"
       aria-modal="true"
       aria-label={badge.title}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] bg-black/65 flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="relative bg-surface border border-border-hairline rounded-3xl p-6 sm:p-8 max-w-sm sm:max-w-md w-full shadow-2xl card-elevation flex flex-col items-center text-center animate-in zoom-in-95 duration-200 overflow-hidden"
+        className="relative bg-surface border border-border-hairline rounded-3xl p-6 sm:p-8 max-w-sm sm:max-w-md w-full shadow-2xl card-elevation flex flex-col items-center text-center my-auto animate-in fade-in zoom-in-95 duration-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle decorative ambient glow */}

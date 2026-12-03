@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.9.5] - 2026-12-03
+### Added
+- **Expanded Local Houseplant Catalog (`lib/houseplants.ts`)**: Added **49** new houseplants (expanding the offline houseplant catalog from 37 to **86** species — **165** local catalog plants total including 79 crops — and adding the `cactus` category), complete with bilingual names, synonyms, care intervals, lighting/temperature/humidity ranges, pruning/propagation tips, and pet-safety info.
+
+### Changed & Improved
+- **Consistent Page Width (`app/settings/page.tsx`, `app/help/page.tsx`, `app/about/page.tsx`)**: Aligned Settings, Help, and About pages to the global `max-w-7xl` layout width while keeping readable inner prose/description widths (`max-w-2xl` / `max-w-4xl`).
+- **Larger No-Photo Logo Placeholders (`components/PlantCard.tsx`, `components/PlantDetailsModal.tsx`)**: Enlarged `/logo-green.svg` placeholders on dashboard plant cards (`w-28 h-28 sm:w-32 sm:h-32`) and inside the plant details modal (`w-28 h-28 sm:w-36 sm:h-36`), while preserving the compact list-view thumbnail size.
+- **Statistics Tooltips & Badge Modal Overlay (`components/StatisticsClient.tsx`)**: Fixed *Survival Coordinates* mouseover tooltip stacking above edge axis labels (and removed card `overflow-hidden`), moved `BadgeInspectionModal` outside the `space-y-8 animate-in` wrapper so `fixed inset-0` covers the full viewport without top/edge gaps, and unified its backdrop to `bg-black/65` matching the dashboard modals.
+
 ## [3.9.4] - 2026-11-29
 ### Added
 - **Integrated Help & User Guide (`app/help/page.tsx`, `components/Navbar.tsx`, `app/layout.tsx`, `components/OnboardingModal.tsx`)**: Added a dedicated bilingual (`/help`, EN/DE) handbook ordered by the first-time setup flow (Settings & Weather → Adding Plants → Daily Care, Shortcuts & Diary → Backups & Security → Home Assistant & API), linked via a header `?` utility button, the footer, and the onboarding welcome modal.

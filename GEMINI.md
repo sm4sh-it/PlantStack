@@ -97,3 +97,17 @@ docker-compose up -d --build
 - **Repository**: `https://github.com/sm4sh-it/PlantStack.git`
 - **Default Branch**: `main`
 - Ignored in Git: `/data/`, `.env`, `/public/images/*`, `/node_modules`, `/.next`
+
+---
+
+## 🗺️ Obsidian Roadmap & Ideen-Sync
+
+Ideenplanung, Priorisierung und Feature-Steckbriefe liegen zentral im Obsidian Vault (`obsidian` MCP Server):
+- **Quick-Capture & Triage:** `01-Projekte/PlantStack/Ideen_Inbox.md`
+- **Lebende Roadmap:** `01-Projekte/PlantStack/Roadmap_&_Features.md` & `01-Projekte/PlantStack/Ideen_Board.base`
+- **Ausgearbeitete Ideen-Steckbriefe:** `01-Projekte/PlantStack/Ideen/IDEA-*.md`
+
+**Verbindlicher Abgleich für Einzel-Konversationen:**
+1. **Vor Beginn einer Feature-Ausarbeitung:** Falls eine `IDEA-XXX` referenziert wird, den Steckbrief im Vault lesen und die genannten `code_markers` sowie `CHANGELOG.md` / `prisma/schema.prisma` prüfen, um Doppelarbeit auszuschließen.
+2. **Nach Umsetzung im Code:** Den zugehörigen Steckbrief aktualisieren (`status: umgesetzt`, `implemented_in: "vX.Y.Z"`, Kriterien abhaken, `updated` setzen) sowie `Roadmap_&_Features.md` und `PlantStack.md` über `obsidian` MCP nachziehen.
+3. **Auf Status-Check-Anfrage:** Offene `IDEA-*.md` (`code_markers`) und `Ideen_Inbox.md` gegen `package.json`, `CHANGELOG.md`, `git log` und Codebase abgleichen und veraltete/bereits erledigte Einträge markieren.

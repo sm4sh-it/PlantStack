@@ -92,7 +92,7 @@ export default async function HelpPage() {
       ];
 
   return (
-    <div className="max-w-4xl mx-auto pb-24 space-y-8">
+    <div className="pb-24 space-y-8">
       {/* Header */}
       <div className="border-b border-border-subtle pb-5">
         <div className="flex items-center gap-2.5 text-brand mb-2">
@@ -101,7 +101,7 @@ export default async function HelpPage() {
             {isDe ? "Hilfe & Handbuch" : "Help & User Guide"}
           </h1>
         </div>
-        <p className="text-sm text-text-secondary max-w-2xl">
+        <p className="text-sm text-text-secondary max-w-3xl">
           {isDe
             ? "Schritt-für-Schritt-Überblick in der Reihenfolge der Ersteinrichtung: von Räumen und Wetter bis zur täglichen Pflege und Home Assistant."
             : "Step-by-step overview in setup order: from rooms and weather sync to daily care workflows and Home Assistant integration."}
@@ -316,7 +316,7 @@ export default async function HelpPage() {
           </Link>
         </div>
 
-        <div className="prose dark:prose-invert prose-brand max-w-none prose-p:text-[15px] prose-li:text-[15px] md:prose-sm prose-pre:bg-surface-subtle prose-pre:text-foreground prose-pre:border prose-pre:border-border-hairline">
+        <div className="prose dark:prose-invert prose-brand max-w-4xl prose-p:text-[15px] prose-li:text-[15px] md:prose-sm prose-pre:bg-surface-subtle prose-pre:text-foreground prose-pre:border prose-pre:border-border-hairline">
           <Markdown
             components={{
               h2: ({ children, ...props }) => {

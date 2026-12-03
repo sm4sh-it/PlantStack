@@ -474,7 +474,7 @@ export default function SettingsPage() {
   if (loading) return <div className="p-8 flex justify-center"><Loader2 className="animate-spin text-brand" size={40} /></div>;
 
   return (
-    <div className="max-w-3xl mx-auto pb-24">
+    <div className="pb-24">
       <div className="mb-8 border-b border-border-subtle pb-4">
         <h1 className="text-3xl font-extrabold tracking-tight flex items-center gap-2.5 text-foreground">
           <SettingsIcon size={28} className="text-brand" />
@@ -540,7 +540,7 @@ export default function SettingsPage() {
                     <Snowflake size={15} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />
                     <span>{t('winterDormancyTitle', lang)}</span>
                   </label>
-                  <p className="text-[11px] text-text-muted max-w-md leading-relaxed">
+                  <p className="text-[11px] text-text-muted max-w-2xl leading-relaxed">
                     {t('winterDormancyDesc', lang)}
                   </p>
                 </div>
@@ -983,7 +983,7 @@ export default function SettingsPage() {
                 <ImageIcon size={15} className="text-brand" aria-hidden="true" />
                 <span>{t('mediaOptimizationTitle', lang)}</span>
               </h3>
-              <p className="text-[11px] text-text-secondary max-w-md leading-relaxed">
+              <p className="text-[11px] text-text-secondary max-w-2xl leading-relaxed">
                 {t('mediaOptimizationDesc', lang)}
               </p>
               {mediaStats === null && !mediaError && (
@@ -1051,7 +1051,7 @@ export default function SettingsPage() {
                 <h3 className="font-bold text-xs text-foreground mb-0.5">
                   {lang === "de" ? "Aktive Sitzung" : "Active Session"}
                 </h3>
-                <p className="text-[11px] text-text-muted max-w-md">
+                <p className="text-[11px] text-text-muted max-w-2xl">
                   {lang === "de"
                     ? "Beendet Ihre Browser-Sitzung und leitet zum Sperrbildschirm weiter."
                     : "Terminates your browser session and redirects to the lock screen."}
@@ -1080,7 +1080,7 @@ export default function SettingsPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-urgency-overdue/20 bg-urgency-overdue/5 rounded-xl gap-4">
               <div>
                 <h3 className="font-bold text-xs text-urgency-overdue mb-0.5">{t('resetStatsHistory', lang)}</h3>
-                <p className="text-[11px] text-text-muted max-w-md">
+                <p className="text-[11px] text-text-muted max-w-2xl">
                   {t('resetStatsHistoryDesc', lang)}
                 </p>
               </div>
@@ -1097,7 +1097,7 @@ export default function SettingsPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-urgency-overdue/20 bg-urgency-overdue/5 rounded-xl gap-4">
               <div>
                 <h3 className="font-bold text-xs text-urgency-overdue mb-0.5">{t('resetAllBadges', lang)}</h3>
-                <p className="text-[11px] text-text-muted max-w-md">
+                <p className="text-[11px] text-text-muted max-w-2xl">
                   {t('resetAllBadgesDesc', lang)}
                 </p>
               </div>
