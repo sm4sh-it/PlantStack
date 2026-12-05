@@ -55,6 +55,7 @@ import {
 } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { TieredBadgeResult } from "@/lib/badges";
+import { resolvePlantSunlightTextOnly } from "@/lib/sunlight";
 
 type StatisticsClientProps = {
   plants: any[];
@@ -238,22 +239,37 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
   const CustomScatterTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
-
-      let lightLoc = data.originalSunlight || (lang === "de" ? "Unbekannt" : "Unknown");
-      const s = lightLoc.toLowerCase();
-      if (s.includes("full_sun")) lightLoc = lang === "de" ? "Viel Sonne" : "Full Sun";
-      else if (s.includes("partial_shade")) lightLoc = lang === "de" ? "Halbschatten" : "Partial Shade";
-      else if (s.includes("shade")) lightLoc = lang === "de" ? "Schatten" : "Shade";
+      const tier =
+        data.lightTier ||
+        resolvePlantSunlightTextOnly(data.originalSunlight).tier;
+      const lightLoc =
+        tier !== "unknown"
+          ? t(tier, lang)
+          : lang === "de"
+          ? "Unbekannt"
+          : "Unknown";
+      const hasLuxRange = Boolean(data.luxRange?.min && data.luxRange?.max);
+      const luxLabel = hasLuxRange
+        ? data.luxRange.min === data.luxRange.max
+          ? `${data.luxRange.min.toLocaleString()} Lux`
+          : `${data.luxRange.min.toLocaleString()}–${data.luxRange.max.toLocaleString()} Lux`
+        : null;
 
       return (
-        <div className="bg-surface border border-border-hairline p-3 rounded-xl shadow-xl text-xs">
-          <p className="font-bold text-foreground mb-0.5">{data.name}</p>
+        <div className="bg-surface border border-border-hairline p-3 rounded-xl shadow-xl text-xs max-w-[240px]">
+          <p className="font-bold text-foreground mb-0.5 truncate">{data.name}</p>
           <p className="text-text-muted">
-            {lang === "de" ? "Intervall:" : "Interval:"} {data.originalInterval} {lang === "de" ? "Tage" : "days"}
+            {lang === "de" ? "Intervall:" : "Interval:"} {data.originalInterval}{" "}
+            {lang === "de" ? "Tage" : "days"}
           </p>
           <p className="text-text-muted">
             {lang === "de" ? "Licht:" : "Light:"} {lightLoc}
           </p>
+          {luxLabel && (
+            <p className="text-[11px] text-text-muted/80 tabular mt-0.5">
+              {luxLabel}
+            </p>
+          )}
         </div>
       );
     }
@@ -678,7 +694,7 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
           <div className="flex-1 w-full min-h-0 relative">
             <div className="w-full h-full relative z-10">
               <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart margin={{ top: 24, right: 24, bottom: 24, left: 24 }}>
+                <ScatterChart margin={{ top: 24, right: 28, bottom: 24, left: 28 }}>
                   <XAxis type="number" dataKey="x" domain={[0, 4]} hide />
                   <YAxis type="number" dataKey="y" domain={[0, 30]} hide />
                   <ZAxis range={[60, 60]} />
@@ -705,10 +721,10 @@ export default function StatisticsClient({ plants, badges, tieredBadges, stats }
             <div className="absolute bottom-1.5 w-full text-center text-[10px] text-text-muted font-bold uppercase tracking-wider pointer-events-none leading-tight z-0">
               {t("cactusVibes", lang).replace(/\n/g, " ")}
             </div>
-            <div className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
+            <div className="absolute left-3 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
               {t("shadeDweller", lang)}
             </div>
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
+            <div className="absolute right-3 top-1/2 translate-x-1/2 -translate-y-1/2 rotate-90 text-[10px] text-text-muted font-bold uppercase tracking-wider whitespace-nowrap origin-center pointer-events-none z-0">
               {t("sunWorshipper", lang)}
             </div>
           </div>

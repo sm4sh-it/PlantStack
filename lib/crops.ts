@@ -29,7 +29,7 @@ export interface Crop {
   good_neighbors: string[];
   bad_neighbors: string[];
   frost_hardy: boolean;
-  origin?: string;
+  origin?: { de: string; en: string };
 }
 
 export const cropsData: Crop[] = [
@@ -55,7 +55,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_basil", "crop_garlic", "crop_marigold", "crop_bush_bean", "crop_parsley", "crop_kohlrabi"],
     bad_neighbors: ["crop_potato", "crop_cucumber", "crop_pea", "crop_fennel"],
     frost_hardy: false,
-    origin: "South America"
+    origin: { de: "Südamerika", en: "South America" }
   },
   {
     id: "crop_carrot",
@@ -74,7 +74,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_leek", "crop_pea", "crop_dill", "crop_chives", "crop_radish"],
     bad_neighbors: ["crop_parsnip", "crop_celery", "crop_fennel"],
     frost_hardy: true,
-    origin: "Central Asia"
+    origin: { de: "Zentralasien", en: "Central Asia" }
   },
   {
     id: "crop_cucumber",
@@ -95,7 +95,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_dill", "crop_pea", "crop_bush_bean", "crop_corn", "crop_lettuce", "crop_radish"],
     bad_neighbors: ["crop_tomato", "crop_potato", "crop_fennel"],
     frost_hardy: false,
-    origin: "India / South Asia"
+    origin: { de: "Indien / Südasien", en: "India / South Asia" }
   },
   {
     id: "crop_zucchini",
@@ -116,7 +116,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_bush_bean", "crop_corn", "crop_nasturtium"],
     bad_neighbors: ["crop_cucumber", "crop_pumpkin"],
     frost_hardy: false,
-    origin: "Central America (Mesoamerica)"
+    origin: { de: "Mittelamerika (Mesoamerika)", en: "Central America (Mesoamerica)" }
   },
   {
     id: "crop_potato",
@@ -136,7 +136,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_corn", "crop_marigold", "crop_spinach", "crop_kohlrabi"],
     bad_neighbors: ["crop_tomato", "crop_onion", "crop_cucumber", "crop_apple_tree", "crop_raspberry"],
     frost_hardy: false,
-    origin: "South America (Andes)"
+    origin: { de: "Südamerika (Anden)", en: "South America (Andes)" }
   },
   {
     id: "crop_bell_pepper",
@@ -157,7 +157,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_basil", "crop_onion", "crop_carrot"],
     bad_neighbors: ["crop_fennel", "crop_pea", "crop_kohlrabi"],
     frost_hardy: false,
-    origin: "Central and South America"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "crop_onion",
@@ -177,7 +177,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_strawberry", "crop_lettuce", "crop_dill"],
     bad_neighbors: ["crop_bush_bean", "crop_pea", "crop_cabbage", "crop_leek"],
     frost_hardy: true,
-    origin: "Central Asia"
+    origin: { de: "Zentralasien", en: "Central Asia" }
   },
   {
     id: "crop_garlic",
@@ -197,7 +197,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry", "crop_tomato", "crop_raspberry", "crop_carrot"],
     bad_neighbors: ["crop_bush_bean", "crop_pea", "crop_cabbage"],
     frost_hardy: true,
-    origin: "Central Asia"
+    origin: { de: "Zentralasien", en: "Central Asia" }
   },
   {
     id: "crop_radish",
@@ -213,7 +213,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_carrot", "crop_lettuce", "crop_pea", "crop_spinach", "crop_cucumber"],
     bad_neighbors: ["crop_cabbage"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_spinach",
@@ -229,7 +229,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry", "crop_potato", "crop_tomato", "crop_radish", "crop_kohlrabi"],
     bad_neighbors: ["crop_chard", "crop_beetroot"],
     frost_hardy: true,
-    origin: "Ancient Persia (Iran)"
+    origin: { de: "Altes Persien (Iran)", en: "Ancient Persia (Iran)" }
   },
   {
     id: "crop_pea",
@@ -245,7 +245,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_lettuce", "crop_radish", "crop_corn", "crop_cucumber"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_leek", "crop_tomato"],
     frost_hardy: true,
-    origin: "Near East / Mediterranean"
+    origin: { de: "Naher Osten / Mittelmeerraum", en: "Near East / Mediterranean" }
   },
   {
     id: "crop_lettuce",
@@ -263,7 +263,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_radish", "crop_strawberry", "crop_onion", "crop_dill", "crop_cucumber"],
     bad_neighbors: ["crop_parsley", "crop_celery"],
     frost_hardy: false,
-    origin: "Mediterranean / Middle East"
+    origin: { de: "Mittelmeerraum / Naher Osten", en: "Mediterranean / Middle East" }
   },
   {
     id: "crop_kohlrabi",
@@ -281,7 +281,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_pea", "crop_lettuce", "crop_spinach", "crop_potato"],
     bad_neighbors: ["crop_strawberry", "crop_garlic", "crop_cabbage"],
     frost_hardy: false,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_beetroot",
@@ -297,7 +297,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_bush_bean", "crop_lettuce", "crop_dill", "crop_kohlrabi"],
     bad_neighbors: ["crop_chard", "crop_spinach"],
     frost_hardy: false,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_bush_bean",
@@ -313,7 +313,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry", "crop_corn", "crop_beetroot", "crop_savoy_cabbage", "crop_cabbage", "crop_cucumber", "crop_savory"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_leek", "crop_pea"],
     frost_hardy: false,
-    origin: "Central and South America"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "crop_pumpkin",
@@ -331,7 +331,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_corn", "crop_bush_bean", "crop_onion", "crop_marigold"],
     bad_neighbors: ["crop_cucumber", "crop_zucchini"],
     frost_hardy: false,
-    origin: "Central and South America"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "crop_chard",
@@ -347,7 +347,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_onion", "crop_cabbage", "crop_radish", "crop_bush_bean"],
     bad_neighbors: ["crop_spinach", "crop_beetroot"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_leek",
@@ -365,7 +365,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_strawberry", "crop_lettuce", "crop_kohlrabi", "crop_celery"],
     bad_neighbors: ["crop_bush_bean", "crop_pea", "crop_onion"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_corn",
@@ -383,7 +383,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_pumpkin", "crop_zucchini", "crop_cucumber", "crop_potato", "crop_tomato"],
     bad_neighbors: ["crop_celery", "crop_beetroot"],
     frost_hardy: false,
-    origin: "Central America (Mexico)"
+    origin: { de: "Mittelamerika (Mexiko)", en: "Central America (Mexico)" }
   },
   {
     id: "crop_pole_bean",
@@ -401,7 +401,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_corn", "crop_cucumber", "crop_radish", "crop_savory", "crop_zucchini", "crop_tomato"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_leek", "crop_pea", "crop_fennel"],
     frost_hardy: false,
-    origin: "Central and South America"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "crop_fennel",
@@ -419,7 +419,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_cucumber", "crop_lettuce", "crop_pea", "crop_lambs_lettuce"],
     bad_neighbors: ["crop_tomato", "crop_bell_pepper", "crop_bush_bean", "crop_dill", "crop_coriander", "crop_carrot"],
     frost_hardy: false,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_celery",
@@ -437,7 +437,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_cabbage", "crop_savoy_cabbage", "crop_leek", "crop_tomato", "crop_bush_bean", "crop_spinach"],
     bad_neighbors: ["crop_carrot", "crop_parsnip", "crop_corn", "crop_potato"],
     frost_hardy: false,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_parsnip",
@@ -453,7 +453,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_lettuce", "crop_radish", "crop_pea"],
     bad_neighbors: ["crop_carrot", "crop_celery", "crop_fennel"],
     frost_hardy: true,
-    origin: "Europe / Western Asia"
+    origin: { de: "Europa / Westasien", en: "Europe / Western Asia" }
   },
   {
     id: "crop_cabbage",
@@ -471,7 +471,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_celery", "crop_tomato", "crop_spinach", "crop_bush_bean", "crop_beetroot", "crop_mint", "crop_sage"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_strawberry", "crop_radish"],
     frost_hardy: true,
-    origin: "Coastal Europe / Mediterranean"
+    origin: { de: "Küsten-Europa / Mittelmeerraum", en: "Coastal Europe / Mediterranean" }
   },
   {
     id: "crop_savoy_cabbage",
@@ -489,7 +489,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_celery", "crop_spinach", "crop_tomato", "crop_mint"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_radish", "crop_strawberry"],
     frost_hardy: true,
-    origin: "Mediterranean (Italy / Savoy)"
+    origin: { de: "Mittelmeerraum (Italien / Savoyen)", en: "Mediterranean (Italy / Savoy)" }
   },
   {
     id: "crop_lambs_lettuce",
@@ -505,7 +505,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_radish", "crop_strawberry", "crop_leek"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Europe / Mediterranean"
+    origin: { de: "Europa / Mittelmeerraum", en: "Europe / Mediterranean" }
   },
   {
     id: "crop_arugula",
@@ -521,7 +521,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_lettuce", "crop_spinach", "crop_bush_bean"],
     bad_neighbors: ["crop_cabbage", "crop_radish"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_broccoli",
@@ -539,7 +539,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_celery", "crop_bush_bean", "crop_spinach", "crop_mint", "crop_dill"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_strawberry", "crop_tomato"],
     frost_hardy: false,
-    origin: "Mediterranean (Italy)"
+    origin: { de: "Mittelmeerraum (Italien)", en: "Mediterranean (Italy)" }
   },
   {
     id: "crop_cauliflower",
@@ -557,7 +557,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_celery", "crop_bush_bean", "crop_spinach", "crop_mint"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_strawberry"],
     frost_hardy: false,
-    origin: "Mediterranean (Cyprus / Middle East)"
+    origin: { de: "Mittelmeerraum (Zypern / Naher Osten)", en: "Mediterranean (Cyprus / Middle East)" }
   },
   {
     id: "crop_kale",
@@ -575,7 +575,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_celery", "crop_bush_bean", "crop_spinach", "crop_tomato", "crop_mint"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_strawberry"],
     frost_hardy: true,
-    origin: "Eastern Mediterranean"
+    origin: { de: "Östlicher Mittelmeerraum", en: "Eastern Mediterranean" }
   },
   {
     id: "crop_eggplant",
@@ -593,7 +593,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_spinach", "crop_marigold", "crop_basil"],
     bad_neighbors: ["crop_tomato", "crop_potato", "crop_fennel"],
     frost_hardy: false,
-    origin: "India / Southeast Asia"
+    origin: { de: "Indien / Südostasien", en: "India / Southeast Asia" }
   },
   {
     id: "crop_chili",
@@ -611,7 +611,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_basil", "crop_onion", "crop_marigold"],
     bad_neighbors: ["crop_fennel", "crop_pea", "crop_kohlrabi"],
     frost_hardy: false,
-    origin: "Central and South America (Mexico)"
+    origin: { de: "Mittel- und Südamerika (Mexiko)", en: "Central and South America (Mexico)" }
   },
   {
     id: "crop_rhubarb",
@@ -627,7 +627,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_spinach", "crop_lettuce", "crop_bush_bean"],
     bad_neighbors: ["crop_cucumber", "crop_zucchini"],
     frost_hardy: true,
-    origin: "Central Asia / Siberia"
+    origin: { de: "Zentralasien / Sibirien", en: "Central Asia / Siberia" }
   },
   {
     id: "crop_snap_pea",
@@ -643,7 +643,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_radish", "crop_lettuce", "crop_cucumber"],
     bad_neighbors: ["crop_onion", "crop_garlic", "crop_leek", "crop_tomato"],
     frost_hardy: true,
-    origin: "Near East / Mediterranean"
+    origin: { de: "Naher Osten / Mittelmeerraum", en: "Near East / Mediterranean" }
   },
 
   // ==========================================
@@ -668,7 +668,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_cucumber", "crop_bell_pepper"],
     bad_neighbors: ["crop_lemon_balm", "crop_mint", "crop_rosemary"],
     frost_hardy: false,
-    origin: "India"
+    origin: { de: "Indien", en: "India" }
   },
   {
     id: "crop_rosemary",
@@ -688,7 +688,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_sage", "crop_thyme", "crop_carrot"],
     bad_neighbors: ["crop_basil", "crop_mint"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_thyme",
@@ -708,7 +708,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_rosemary", "crop_sage", "crop_strawberry"],
     bad_neighbors: ["crop_marjoram"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_mint",
@@ -728,7 +728,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_cabbage"],
     bad_neighbors: ["crop_basil", "crop_chamomile"],
     frost_hardy: true,
-    origin: "Europe / Mediterranean"
+    origin: { de: "Europa / Mittelmeerraum", en: "Europe / Mediterranean" }
   },
   {
     id: "crop_parsley",
@@ -747,7 +747,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_radish", "crop_onion"],
     bad_neighbors: ["crop_lettuce", "crop_fennel"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_chives",
@@ -767,7 +767,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_apple_tree", "crop_strawberry", "crop_carrot", "crop_tomato"],
     bad_neighbors: ["crop_bush_bean", "crop_pea"],
     frost_hardy: true,
-    origin: "Eurasia / North America"
+    origin: { de: "Eurasien / Nordamerika", en: "Eurasia / North America" }
   },
   {
     id: "crop_sage",
@@ -787,7 +787,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_rosemary", "crop_thyme", "crop_cabbage", "crop_carrot"],
     bad_neighbors: ["crop_basil", "crop_wormwood"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_oregano",
@@ -807,7 +807,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_pumpkin", "crop_zucchini", "crop_cucumber"],
     bad_neighbors: ["crop_marjoram"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_dill",
@@ -823,7 +823,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_cucumber", "crop_carrot", "crop_cabbage", "crop_beetroot", "crop_onion"],
     bad_neighbors: ["crop_fennel", "crop_basil"],
     frost_hardy: false,
-    origin: "Mediterranean / Southwest Asia"
+    origin: { de: "Mittelmeerraum / Südwestasien", en: "Mediterranean / Southwest Asia" }
   },
   {
     id: "crop_coriander",
@@ -839,7 +839,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_cucumber", "crop_cabbage", "crop_beetroot"],
     bad_neighbors: ["crop_fennel"],
     frost_hardy: false,
-    origin: "Mediterranean / Middle East"
+    origin: { de: "Mittelmeerraum / Naher Osten", en: "Mediterranean / Middle East" }
   },
   {
     id: "crop_lemon_balm",
@@ -859,7 +859,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_apple_tree", "crop_pear_tree", "crop_tomato"],
     bad_neighbors: ["crop_basil"],
     frost_hardy: true,
-    origin: "Eastern Mediterranean / Middle East"
+    origin: { de: "Östlicher Mittelmeerraum / Naher Osten", en: "Eastern Mediterranean / Middle East" }
   },
   {
     id: "crop_lavender",
@@ -879,7 +879,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_rosemary", "crop_thyme", "crop_rose"],
     bad_neighbors: ["crop_mint"],
     frost_hardy: true,
-    origin: "Mediterranean"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   },
   {
     id: "crop_lovage",
@@ -899,7 +899,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_potato"],
     bad_neighbors: ["crop_sage", "crop_fennel", "crop_basil"],
     frost_hardy: true,
-    origin: "Southwest Asia / Mediterranean"
+    origin: { de: "Südwestasien / Mittelmeerraum", en: "Southwest Asia / Mediterranean" }
   },
   {
     id: "crop_marjoram",
@@ -920,7 +920,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_carrot", "crop_onion", "crop_spinach", "crop_bush_bean"],
     bad_neighbors: ["crop_oregano", "crop_thyme"],
     frost_hardy: false,
-    origin: "Cyprus / Eastern Mediterranean"
+    origin: { de: "Zypern / Östlicher Mittelmeerraum", en: "Cyprus / Eastern Mediterranean" }
   },
   {
     id: "crop_marigold",
@@ -939,7 +939,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_tomato", "crop_potato", "crop_strawberry", "crop_raspberry", "crop_bush_bean"],
     bad_neighbors: [],
     frost_hardy: false,
-    origin: "Mediterranean / Central America"
+    origin: { de: "Mittelmeerraum / Mittelamerika", en: "Mediterranean / Central America" }
   },
   {
     id: "crop_nasturtium",
@@ -960,7 +960,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_apple_tree", "crop_pear_tree", "crop_zucchini", "crop_pumpkin", "crop_cucumber", "crop_tomato"],
     bad_neighbors: [],
     frost_hardy: false,
-    origin: "South America (Andes)"
+    origin: { de: "Südamerika (Anden)", en: "South America (Andes)" }
   },
   {
     id: "crop_chamomile",
@@ -979,7 +979,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_onion", "crop_cabbage", "crop_pea", "crop_lettuce"],
     bad_neighbors: ["crop_mint"],
     frost_hardy: true,
-    origin: "Southern and Eastern Europe"
+    origin: { de: "Süd- und Osteuropa", en: "Southern and Eastern Europe" }
   },
   {
     id: "crop_wormwood",
@@ -999,7 +999,7 @@ export const cropsData: Crop[] = [
     good_neighbors: [],
     bad_neighbors: ["crop_sage", "crop_fennel", "crop_bush_bean", "crop_pea"],
     frost_hardy: true,
-    origin: "Eurasia / North Africa"
+    origin: { de: "Eurasien / Nordafrika", en: "Eurasia / North Africa" }
   },
   {
     id: "crop_savory",
@@ -1020,7 +1020,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_bush_bean", "crop_pole_bean", "crop_onion", "crop_beetroot"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Southern Europe / Mediterranean"
+    origin: { de: "Südeuropa / Mittelmeerraum", en: "Southern Europe / Mediterranean" }
   },
   {
     id: "crop_borage",
@@ -1039,7 +1039,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry", "crop_cucumber", "crop_zucchini", "crop_tomato"],
     bad_neighbors: [],
     frost_hardy: false,
-    origin: "Mediterranean / Western Asia"
+    origin: { de: "Mittelmeerraum / Westasien", en: "Mediterranean / Western Asia" }
   },
   {
     id: "crop_rose",
@@ -1058,7 +1058,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_lavender", "crop_garlic", "crop_onion"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Asia / Europe / North America"
+    origin: { de: "Asien / Europa / Nordamerika", en: "Asia / Europe / North America" }
   },
 
   // ==========================================
@@ -1081,7 +1081,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_garlic", "crop_onion", "crop_spinach", "crop_borage", "crop_marigold"],
     bad_neighbors: ["crop_cabbage", "crop_potato"],
     frost_hardy: true,
-    origin: "Europe / Americas"
+    origin: { de: "Europa / Amerika", en: "Europe / Americas" }
   },
   {
     id: "crop_raspberry",
@@ -1100,7 +1100,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_garlic", "crop_marigold", "crop_bush_bean"],
     bad_neighbors: ["crop_potato", "crop_blackberry"],
     frost_hardy: true,
-    origin: "Europe / Northern Asia"
+    origin: { de: "Europa / Nordasien", en: "Europe / Northern Asia" }
   },
   {
     id: "crop_blackberry",
@@ -1119,7 +1119,7 @@ export const cropsData: Crop[] = [
     good_neighbors: [],
     bad_neighbors: ["crop_raspberry"],
     frost_hardy: true,
-    origin: "Europe / Americas"
+    origin: { de: "Europa / Amerika", en: "Europe / Americas" }
   },
   {
     id: "crop_blueberry",
@@ -1138,7 +1138,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry"],
     bad_neighbors: ["crop_apple_tree", "crop_tomato"],
     frost_hardy: true,
-    origin: "North America"
+    origin: { de: "Nordamerika", en: "North America" }
   },
   {
     id: "crop_gooseberry",
@@ -1157,7 +1157,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry", "crop_redcurrant"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Europe / Western Asia"
+    origin: { de: "Europa / Westasien", en: "Europe / Western Asia" }
   },
   {
     id: "crop_redcurrant",
@@ -1176,7 +1176,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_gooseberry"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Europe / Northern Asia"
+    origin: { de: "Europa / Nordasien", en: "Europe / Northern Asia" }
   },
   {
     id: "crop_jostaberry",
@@ -1195,7 +1195,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Germany (Hybrid)"
+    origin: { de: "Deutschland (Züchtung)", en: "Germany (Hybrid)" }
   },
 
   // ==========================================
@@ -1218,7 +1218,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_nasturtium", "crop_chives", "crop_lemon_balm"],
     bad_neighbors: ["crop_potato"],
     frost_hardy: true,
-    origin: "Central Asia (Kazakhstan)"
+    origin: { de: "Zentralasien (Kasachstan)", en: "Central Asia (Kazakhstan)" }
   },
   {
     id: "crop_pear_tree",
@@ -1237,7 +1237,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_chives", "crop_nasturtium", "crop_lemon_balm"],
     bad_neighbors: ["crop_potato"],
     frost_hardy: true,
-    origin: "Europe / Western Asia"
+    origin: { de: "Europa / Westasien", en: "Europe / Western Asia" }
   },
   {
     id: "crop_cherry_tree",
@@ -1256,7 +1256,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_strawberry"],
     bad_neighbors: ["crop_apple_tree"],
     frost_hardy: true,
-    origin: "Eurasia / Black Sea"
+    origin: { de: "Eurasien / Schwarzmeerraum", en: "Eurasia / Black Sea" }
   },
   {
     id: "crop_plum_tree",
@@ -1275,7 +1275,7 @@ export const cropsData: Crop[] = [
     good_neighbors: [],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Near East / Caucasus"
+    origin: { de: "Naher Osten / Kaukasus", en: "Near East / Caucasus" }
   },
   {
     id: "crop_peach_tree",
@@ -1294,7 +1294,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_garlic", "crop_onion"],
     bad_neighbors: ["crop_potato"],
     frost_hardy: true,
-    origin: "China"
+    origin: { de: "China", en: "China" }
   },
   {
     id: "crop_fig_tree",
@@ -1313,7 +1313,7 @@ export const cropsData: Crop[] = [
     good_neighbors: [],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Mediterranean / Middle East"
+    origin: { de: "Mittelmeerraum / Naher Osten", en: "Mediterranean / Middle East" }
   },
   {
     id: "crop_lemon",
@@ -1332,7 +1332,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_rosemary", "crop_thyme", "crop_lavender"],
     bad_neighbors: [],
     frost_hardy: false,
-    origin: "South Asia (North East India / China)"
+    origin: { de: "Südasien (Nordostindien / China)", en: "South Asia (North East India / China)" }
   },
   {
     id: "crop_grape",
@@ -1351,7 +1351,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_rose", "crop_chives"],
     bad_neighbors: [],
     frost_hardy: true,
-    origin: "Near East / Caucasus"
+    origin: { de: "Naher Osten / Kaukasus", en: "Near East / Caucasus" }
   },
   {
     id: "crop_apricot_tree",
@@ -1370,7 +1370,7 @@ export const cropsData: Crop[] = [
     good_neighbors: ["crop_garlic", "crop_onion"],
     bad_neighbors: ["crop_potato"],
     frost_hardy: true,
-    origin: "Central Asia / China"
+    origin: { de: "Zentralasien / China", en: "Central Asia / China" }
   },
 
   // ==========================================

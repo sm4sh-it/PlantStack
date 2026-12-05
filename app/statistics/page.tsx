@@ -2,6 +2,12 @@ import { prisma } from "@/lib/prisma";
 import StatisticsClient from "../../components/StatisticsClient";
 import { cropsData } from "@/lib/crops";
 import { calculateTieredBadges } from "@/lib/badges";
+import { resolvePlantSunlight } from "@/lib/sunlightCatalog";
+import {
+  getPlantMatrixCoordinates,
+  getWaterAxisY,
+  SunlightResolution,
+} from "@/lib/sunlight";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +30,19 @@ export default async function StatisticsPage() {
     return trimmed !== '' && trimmed.toLowerCase() !== 'unbekannt' && trimmed.toLowerCase() !== 'unknown';
   };
 
+  const sunlightCache = new Map<string, SunlightResolution>();
+  const getPlantSunlight = (p: any): SunlightResolution => {
+    const key = p.id || `${p.name}:${p.apiId || ""}:${p.sunlightInfo || ""}`;
+    let cached = sunlightCache.get(key);
+    if (!cached) {
+      cached = resolvePlantSunlight(p);
+      sunlightCache.set(key, cached);
+    }
+    return cached;
+  };
+
   const isGothic = (p: any) => {
-    if (p.sunlightInfo && p.sunlightInfo.toLowerCase().includes('shade')) return true;
+    if (getPlantSunlight(p).isShade) return true;
     if (hasName(p, ['dark', 'black', 'raven', 'schwarz', 'dunkel'])) return true;
     return false;
   };
@@ -218,41 +235,33 @@ export default async function StatisticsPage() {
   });
 
   // Calculate matrix data
-  const getSunlightScore = (p: any) => {
-    const s = p.sunlightInfo?.toLowerCase() || "";
-    if (s.includes('full_sun') || s.includes('direct')) return 3;
-    if (s.includes('partial_shade') || s.includes('indirect')) return 2;
-    if (s.includes('shade') || s.includes('low')) return 1;
-    return 2; // Default to partial
-  };
-
   const matrixData = activePlants.map(p => {
-    const baseX = getSunlightScore(p);
-    const baseY = Math.max(1, 30 - p.waterInterval);
-    
-    // Random jitter to prevent overlapping dots (clusters)
-    const jitterX = (Math.random() - 0.5) * 0.3;
-    const jitterY = (Math.random() - 0.5) * 1.5;
+    const sun = getPlantSunlight(p);
+    const baseY = getWaterAxisY(p.waterInterval);
+    const { x, y } = getPlantMatrixCoordinates(p.id || p.name, sun.x, baseY);
 
     return {
+      id: p.id,
       name: p.name,
-      x: baseX + jitterX,
-      y: baseY + jitterY,
+      x,
+      y,
       originalInterval: p.waterInterval,
-      originalSunlight: p.sunlightInfo
+      originalSunlight: p.sunlightInfo,
+      lightTier: sun.tier,
+      luxRange: sun.luxRange ?? null,
     };
   });
 
   // Calculate Radar Data (The Garden Vibe)
   let totalWaterInterval = 0;
-  let totalLightScore = 0;
+  let totalLightScore01 = 0;
   let diversitySet = new Set<string>();
   let nutzCount = 0;
   let freiluftCount = 0;
 
   activePlants.forEach(p => {
     totalWaterInterval += Math.min(30, p.waterInterval); // Cap at 30
-    totalLightScore += getSunlightScore(p);
+    totalLightScore01 += getPlantSunlight(p).score01;
     if (p.apiId || p.scientificName || p.name) {
       diversitySet.add(p.apiId || p.scientificName || p.name);
     }
@@ -263,10 +272,10 @@ export default async function StatisticsPage() {
   });
 
   const avgWater = activePlants.length ? (totalWaterInterval / activePlants.length) : 15;
-  const avgLight = activePlants.length ? (totalLightScore / activePlants.length) : 2;
+  const avgLight01 = activePlants.length ? (totalLightScore01 / activePlants.length) : 0.5;
   
   const scoreWater = Math.max(0, 100 - (avgWater / 30) * 100); // 1 = 100%, 30 = 0%
-  const scoreLight = (avgLight / 3) * 100; // 3 = 100%, 1 = 33%
+  const scoreLight = Math.round(avgLight01 * 100);
   const scoreDiversity = Math.min(100, (diversitySet.size / 15) * 100); // 15 unique = 100%
   const scoreCare = Math.min(100, (avgWater / 21) * 100); // 21+ days interval = 100% (easy care)
   const scoreNutz = activePlants.length ? (nutzCount / activePlants.length) * 100 : 0;

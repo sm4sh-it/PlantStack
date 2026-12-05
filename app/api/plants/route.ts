@@ -6,6 +6,7 @@ import {
   applySeasonalAndWeatherAdjustments,
   resolveSeasonalConfig,
 } from "@/lib/seasonal";
+import { parsePlantClimateFields } from "@/lib/plantCare";
 
 export async function GET() {
   try {
@@ -23,7 +24,12 @@ export async function GET() {
     let frostWarning = config?.weatherFrostWarning ?? false;
     let isNewDay = false;
 
-    if (config?.latitude && config?.longitude) {
+    if (
+      config?.latitude !== null &&
+      config?.latitude !== undefined &&
+      config?.longitude !== null &&
+      config?.longitude !== undefined
+    ) {
       const now = new Date();
       isNewDay = !config.lastWeatherSync || new Date(config.lastWeatherSync).getDate() !== now.getDate();
       
@@ -111,6 +117,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const climate = parsePlantClimateFields(data);
+
     const plant = await prisma.plant.create({
       data: {
         name: data.name,
@@ -125,6 +133,9 @@ export async function POST(req: NextRequest) {
         alias: data.alias || null,
         wateringInfo: data.wateringInfo || null,
         sunlightInfo: data.sunlightInfo || null,
+        minTemp: climate.minTemp ?? null,
+        maxTemp: climate.maxTemp ?? null,
+        minHumidity: climate.minHumidity ?? null,
         locationType: data.locationType || "INDOOR",
         plantType: data.plantType || "Zierpflanze",
         placement: data.placement || "Drinnen",

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sanitizeStoredImageFilename } from "@/lib/security";
 import { unlinkUnusedImages } from "@/lib/storage";
+import { parsePlantClimateFields } from "@/lib/plantCare";
 
 export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   try {
@@ -84,6 +85,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       return NextResponse.json({ error: "Plant not found" }, { status: 404 });
     }
 
+    const climate = parsePlantClimateFields(data);
+
     const plant = await prisma.plant.update({
       where: { id: params.id },
       data: {
@@ -99,8 +102,11 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
         notes: data.notes !== undefined ? data.notes : undefined,
         scientificName: data.scientificName !== undefined ? data.scientificName : undefined,
         alias: data.alias !== undefined ? data.alias : undefined,
-        wateringInfo: data.wateringInfo !== undefined ? data.wateringInfo : undefined,
-        sunlightInfo: data.sunlightInfo !== undefined ? data.sunlightInfo : undefined,
+        wateringInfo: data.wateringInfo !== undefined ? (data.wateringInfo || null) : undefined,
+        sunlightInfo: data.sunlightInfo !== undefined ? (data.sunlightInfo || null) : undefined,
+        minTemp: climate.minTemp,
+        maxTemp: climate.maxTemp,
+        minHumidity: climate.minHumidity,
         locationType: data.locationType !== undefined ? data.locationType : (data.placement ? (data.placement === "Drinnen" ? "INDOOR" : "OUTDOOR") : undefined),
         placement: data.placement !== undefined ? data.placement : undefined,
         plantType: data.plantType !== undefined ? data.plantType : undefined,

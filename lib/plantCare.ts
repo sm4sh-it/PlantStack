@@ -1,5 +1,33 @@
 export type UrgencyLevel = "overdue" | "today" | "soon" | "ok";
 
+/** Parse an optional bounded integer from form/API input (`undefined` skips update on PUT, `null` clears). */
+export function parseOptionalBoundedInt(
+  raw: unknown,
+  min: number,
+  max: number
+): number | null | undefined {
+  if (raw === undefined) return undefined;
+  if (raw === null || raw === "") return null;
+  const num = typeof raw === "number" ? raw : Number(String(raw).trim().replace(",", "."));
+  if (!Number.isFinite(num)) return null;
+  const rounded = Math.round(num);
+  return Math.min(max, Math.max(min, rounded));
+}
+
+export function parsePlantClimateFields(data: Record<string, unknown>) {
+  let minTemp = parseOptionalBoundedInt(data.minTemp, -30, 60);
+  let maxTemp = parseOptionalBoundedInt(data.maxTemp, -30, 60);
+  if (
+    typeof minTemp === "number" &&
+    typeof maxTemp === "number" &&
+    minTemp > maxTemp
+  ) {
+    [minTemp, maxTemp] = [maxTemp, minTemp];
+  }
+  const minHumidity = parseOptionalBoundedInt(data.minHumidity, 0, 100);
+  return { minTemp, maxTemp, minHumidity };
+}
+
 export function addDays(date: Date, days: number): Date {
   const result = new Date(date);
   result.setDate(result.getDate() + days);

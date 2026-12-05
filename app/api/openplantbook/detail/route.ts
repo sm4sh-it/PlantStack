@@ -56,6 +56,7 @@ export async function GET(req: NextRequest) {
           min_env_humid: hp.min_env_humid,
           watering_interval_days: hp.watering_interval_days,
           fertilizer_interval_days: hp.fertilizer_interval_days || 14,
+          sunlight: hp.sunlight,
           sunlight_text: hp.sunlight_text[lang] || hp.sunlight_text.de,
           watering_text: hp.watering_text[lang] || hp.watering_text.de,
           pruning_month: hp.pruning ? [hp.pruning[lang] || hp.pruning.de] : [],
@@ -63,7 +64,7 @@ export async function GET(req: NextRequest) {
           toxicity_notes: hp.toxicity_notes ? (hp.toxicity_notes[lang] || hp.toxicity_notes.de) : null,
           difficulty: hp.difficulty,
           propagation: hp.propagation ? (hp.propagation[lang] || hp.propagation.de) : null,
-          origin: hp.origin || null
+          origin: hp.origin ? (hp.origin[lang] || hp.origin.de) : null
         });
       }
     }
@@ -83,13 +84,14 @@ export async function GET(req: NextRequest) {
           max_temp: 35,
           pruning_month: [crop.pruning[lang] || crop.pruning.en],
           watering_interval_days: crop.watering_interval_days,
+          sunlight: crop.sunlight,
           sunlight_text: crop.sunlight,
           good_neighbors: crop.good_neighbors.map(id => getCropName(id, lang)).filter(Boolean),
           bad_neighbors: crop.bad_neighbors.map(id => getCropName(id, lang)).filter(Boolean),
           sowing_indoors_month: crop.sowing_indoors_month ? getMonthName(crop.sowing_indoors_month, lang) : null,
           planting_month: crop.planting_month ? getMonthName(crop.planting_month, lang) : null,
           sowing_outdoors_month: crop.sowing_outdoors_month ? getMonthName(crop.sowing_outdoors_month, lang) : null,
-          origin: crop.origin || null
+          origin: crop.origin ? (crop.origin[lang] || crop.origin.en) : null
         });
       }
     }

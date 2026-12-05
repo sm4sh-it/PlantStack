@@ -10,6 +10,7 @@ import {
 } from "@/lib/security";
 import { preflightZipCentralDirectory } from "@/lib/zipPreflight";
 import { normalizeSeasonalScope, snapSeasonalFactor } from "@/lib/seasonal";
+import { parsePlantClimateFields } from "@/lib/plantCare";
 
 const MAX_ARCHIVE_FILES = 300;
 const MAX_BACKUP_UPLOAD_SIZE = 150 * 1024 * 1024; // 150 MB
@@ -274,6 +275,7 @@ export async function POST(req: NextRequest) {
 
         for (const p of data.plants) {
           const safePlantImage = sanitizeStoredImageFilename(p.imagePath);
+          const climate = parsePlantClimateFields(p);
           await tx.plant.create({
             data: {
               id: p.id,
@@ -296,6 +298,9 @@ export async function POST(req: NextRequest) {
               fungusInterval: p.fungusInterval || null,
               wateringInfo: p.wateringInfo || null,
               sunlightInfo: p.sunlightInfo || null,
+              minTemp: climate.minTemp ?? null,
+              maxTemp: climate.maxTemp ?? null,
+              minHumidity: climate.minHumidity ?? null,
               lastWatered: p.lastWatered ? new Date(p.lastWatered) : new Date(),
               lastFertilized: p.lastFertilized ? new Date(p.lastFertilized) : null,
               lastBug: p.lastBug ? new Date(p.lastBug) : null,

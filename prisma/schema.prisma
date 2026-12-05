@@ -65,6 +65,9 @@ model Plant {
   
   wateringInfo       String?
   sunlightInfo       String?
+  minTemp            Int?
+  maxTemp            Int?
+  minHumidity        Int?
   
   lastWatered        DateTime @default(now())
   lastFertilized     DateTime?

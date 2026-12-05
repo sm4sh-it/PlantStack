@@ -44,6 +44,7 @@ export default function SettingsPage() {
   const [weatherExpert, setWeatherExpert] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchingLoc, setSearchingLoc] = useState(false);
+  const [weatherError, setWeatherError] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [savingConfig, setSavingConfig] = useState(false);
@@ -229,27 +230,78 @@ export default function SettingsPage() {
 
   const handleSaveConfig = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    setWeatherError(null);
+
+    const rawLat = lat.trim().replace(",", ".");
+    const rawLon = lon.trim().replace(",", ".");
+    let parsedLat: number | null = null;
+    let parsedLon: number | null = null;
+
+    if (rawLat !== "" || rawLon !== "") {
+      if (rawLat === "" || rawLon === "") {
+        setWeatherError(
+          lang === "de"
+            ? "Bitte sowohl Breitengrad als auch Längengrad angeben (oder beide leer lassen)."
+            : "Please enter both latitude and longitude (or leave both blank)."
+        );
+        return;
+      }
+      parsedLat = Number(rawLat);
+      parsedLon = Number(rawLon);
+      if (
+        !Number.isFinite(parsedLat) ||
+        parsedLat < -90 ||
+        parsedLat > 90 ||
+        !Number.isFinite(parsedLon) ||
+        parsedLon < -180 ||
+        parsedLon > 180
+      ) {
+        setWeatherError(
+          lang === "de"
+            ? "Ungültige Koordinaten: Breitengrad muss zwischen -90 und 90, Längengrad zwischen -180 und 180 liegen."
+            : "Invalid coordinates: latitude must be between -90 and 90, longitude between -180 and 180."
+        );
+        return;
+      }
+    }
+
     setSavingConfig(true);
     try {
-      await fetch("/api/settings", {
+      const res = await fetch("/api/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          language: lang, 
-          gridColumns: gridCols, 
+        body: JSON.stringify({
+          language: lang,
+          gridColumns: gridCols,
           dashboardTitle: customTitle,
-          latitude: lat ? parseFloat(lat) : null,
-          longitude: lon ? parseFloat(lon) : null,
-          locationName: locName || null,
+          latitude: parsedLat,
+          longitude: parsedLon,
+          locationName: parsedLat !== null && parsedLon !== null ? (locName || null) : null,
           winterDormancyEnabled: seasonalFactor > 0,
           winterDormancyFactor: seasonalFactor,
           winterDormancyScope: seasonalScope,
           winterDormancyPauseFertilizer: pauseFertilizer,
-        })
+        }),
       });
-      showNotification(lang === 'de' ? "Einstellungen gespeichert!" : "Settings saved!");
-    } catch (e) {
-      console.error(e);
+      const result = await res.json().catch(() => null);
+      if (!res.ok) {
+        setWeatherError(
+          result?.error ||
+            (lang === "de" ? "Einstellungen konnten nicht gespeichert werden." : "Failed to save settings.")
+        );
+        return;
+      }
+      if (result) {
+        setLat(result.latitude !== null && result.latitude !== undefined ? String(result.latitude) : "");
+        setLon(result.longitude !== null && result.longitude !== undefined ? String(result.longitude) : "");
+        setLocName(result.locationName || "");
+      }
+      showNotification(lang === "de" ? "Einstellungen gespeichert!" : "Settings saved!");
+    } catch (err) {
+      console.error(err);
+      setWeatherError(
+        lang === "de" ? "Einstellungen konnten nicht gespeichert werden." : "Failed to save settings."
+      );
     } finally {
       setSavingConfig(false);
     }
@@ -501,7 +553,6 @@ export default function SettingsPage() {
                   <option value="en">English</option>
                   <option value="de">Deutsch</option>
                 </select>
-                <p className="text-[11px] text-text-muted mt-1">{t('toAddMoreEdit', lang)} <code className="bg-surface-elevated px-1.5 py-0.5 rounded border border-border-hairline">lib/i18n.ts</code>.</p>
               </div>
 
               <div className="space-y-1.5">
@@ -529,38 +580,23 @@ export default function SettingsPage() {
               />
             </div>
 
-            {/* Seasonal Watering Adjustment Slider */}
+            {/* Seasonal Watering Adjustment */}
             <div className="pt-4 border-t border-border-hairline space-y-4">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <label
-                    htmlFor="seasonal-factor-range"
-                    className="flex items-center gap-1.5 text-xs font-bold text-foreground mb-0.5"
-                  >
-                    <Snowflake size={15} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                    <span>{t('winterDormancyTitle', lang)}</span>
-                  </label>
-                  <p className="text-[11px] text-text-muted max-w-2xl leading-relaxed">
-                    {t('winterDormancyDesc', lang)}
-                  </p>
-                </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-md text-xs font-bold tabular bg-surface-subtle border border-border-hairline text-foreground">
-                  {seasonalFactor === 0 ? t('seasonalOff', lang) : `+${seasonalFactor} %`}
+              <div>
+                <span
+                  id="seasonal-factor-label"
+                  className="flex items-center gap-1.5 text-xs font-bold text-foreground mb-0.5"
+                >
+                  <Snowflake size={15} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                  <span>{t('winterDormancyTitle', lang)}</span>
                 </span>
+                <p className="text-[11px] text-text-muted max-w-2xl leading-relaxed">
+                  {t('winterDormancyDesc', lang)}
+                </p>
               </div>
 
               <div className="space-y-2.5">
-                <input
-                  id="seasonal-factor-range"
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={25}
-                  value={seasonalFactor}
-                  onChange={(e) => setSeasonalFactor(Number(e.target.value))}
-                  className="w-full accent-brand cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                />
-                <div className="grid grid-cols-5 gap-1.5">
+                <div role="group" aria-labelledby="seasonal-factor-label" className="grid grid-cols-5 gap-1.5">
                   {SEASONAL_FACTOR_STEPS.map((stepVal) => {
                     const isSelected = seasonalFactor === stepVal;
                     return (
@@ -690,34 +726,59 @@ export default function SettingsPage() {
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-foreground">{t('latitude', lang)}</label>
                   <input
-                    type="number"
-                    step="any"
+                    type="text"
+                    inputMode="decimal"
                     value={lat}
-                    onChange={(e) => setLat(e.target.value)}
-                    className="w-full h-11 bg-surface-subtle border border-border-hairline rounded-lg px-3.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all tabular"
+                    placeholder="z. B. 52.52"
+                    onChange={(e) => {
+                      setLat(e.target.value);
+                      setLocName("");
+                      setWeatherError(null);
+                    }}
+                    className="w-full h-11 bg-surface-subtle border border-border-hairline rounded-lg px-3.5 text-sm text-foreground placeholder:text-text-muted outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all tabular"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-foreground">{t('longitude', lang)}</label>
                   <input
-                    type="number"
-                    step="any"
+                    type="text"
+                    inputMode="decimal"
                     value={lon}
-                    onChange={(e) => setLon(e.target.value)}
-                    className="w-full h-11 bg-surface-subtle border border-border-hairline rounded-lg px-3.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all tabular"
+                    placeholder="z. B. 13.40"
+                    onChange={(e) => {
+                      setLon(e.target.value);
+                      setLocName("");
+                      setWeatherError(null);
+                    }}
+                    className="w-full h-11 bg-surface-subtle border border-border-hairline rounded-lg px-3.5 text-sm text-foreground placeholder:text-text-muted outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all tabular"
                   />
                 </div>
               </div>
             )}
 
-            {locName && (
+            {weatherError && (
+              <p className="text-xs font-semibold text-urgency-overdue" role="alert">
+                {weatherError}
+              </p>
+            )}
+
+            {(locName || (lat.trim() !== "" && lon.trim() !== "")) && (
               <div className="bg-brand-subtle text-brand p-3 rounded-xl flex items-center justify-between text-xs font-semibold border border-brand-border/40">
-                <span>{locName} ({lat}, {lon})</span>
+                <span>
+                  {locName || (lang === "de" ? "Manuelle Koordinaten" : "Custom coordinates")} ({lat}, {lon})
+                </span>
               </div>
             )}
 
             <div className="flex justify-between items-center pt-2">
-              <button onClick={() => setWeatherExpert(!weatherExpert)} className="text-xs text-text-muted hover:text-brand underline cursor-pointer">
+              <button
+                type="button"
+                onClick={() => {
+                  setWeatherExpert(!weatherExpert);
+                  setWeatherError(null);
+                }}
+                className="text-xs text-text-muted hover:text-brand underline cursor-pointer"
+              >
                 {weatherExpert ? t('useSimpleSearch', lang) : t('expertMode', lang)}
               </button>
               <button 

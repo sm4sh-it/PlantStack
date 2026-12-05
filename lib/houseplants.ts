@@ -29,7 +29,7 @@ export interface Houseplant {
   difficulty: "easy" | "medium" | "hard";
   pruning?: { de: string; en: string };
   propagation?: { de: string; en: string };
-  origin?: string;
+  origin?: { de: string; en: string };
 }
 
 export const houseplantsData: Houseplant[] = [
@@ -74,7 +74,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopf- oder Stammstecklinge mit mindestens einem Knoten und Luftwurzelansatz im Wasserglas bewurzeln.",
       en: "Stem or tip cuttings with at least one node and aerial root nub rooted in water."
     },
-    origin: "Mittelamerika (Mexiko, Panama)"
+    origin: { de: "Mittelamerika (Mexiko, Panama)", en: "Central America (Mexico, Panama)" }
   },
   {
     id: "houseplant_monstera_thai_constellation",
@@ -122,7 +122,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopf- oder Stammstecklinge mit Knoten, Luftwurzelansatz und ausreichend Grünanteil in Wasser oder Sphagnum-Moos bewurzeln.",
       en: "Root stem or tip cuttings with a node, aerial root nub, and sufficient green tissue in water or sphagnum moss."
     },
-    origin: "Kulturform (Gewebekultur aus Thailand, Ursprung Mittelamerika)"
+    origin: { de: "Kulturform (Gewebekultur aus Thailand, Ursprung Mittelamerika)", en: "Cultivar (Tissue-cultured in Thailand, native to Central America)" }
   },
   {
     id: "houseplant_monstera_albo_variegata",
@@ -169,7 +169,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit Knoten und sichtbarem Weißanteil am 'Auge' in Sphagnum-Moos oder Perlit bewurzeln.",
       en: "Propagate node cuttings showing variegation across the axillary bud in moss or perlite."
     },
-    origin: "Kulturform (Ursprung Mittelamerika)"
+    origin: { de: "Kulturform (Ursprung Mittelamerika)", en: "Cultivar (Native to Central America)" }
   },
   {
     id: "houseplant_monstera_adansonii",
@@ -209,7 +209,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit einem Blatt und Knoten bewurzeln extrem schnell im Wasser.",
       en: "Single-node stem cuttings root very quickly in water."
     },
-    origin: "Mittel- und Südamerika"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "houseplant_monstera_obliqua",
@@ -254,7 +254,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stamm- oder Runner-Stecklinge in einer geschlossenen Box mit feuchtem Sphagnum-Moos bei hoher Luftfeuchte bewurzeln.",
       en: "Root stem or runner nodes in a high-humidity prop box with damp sphagnum moss."
     },
-    origin: "Tropisches Südamerika (Amazonasbecken / Peru)"
+    origin: { de: "Tropisches Südamerika (Amazonasbecken / Peru)", en: "Tropical South America (Amazon Basin / Peru)" }
   },
   {
     id: "houseplant_monstera_acuminata",
@@ -299,7 +299,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit Knoten in feuchtem Sphagnum-Moos oder Perlit bewurzeln.",
       en: "Root node cuttings in damp sphagnum moss or perlite."
     },
-    origin: "Mittelamerika (Mexiko bis Honduras)"
+    origin: { de: "Mittelamerika (Mexiko bis Honduras)", en: "Central America (Mexico to Honduras)" }
   },
   {
     id: "houseplant_epipremnum_aureum",
@@ -339,7 +339,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstücke mit Luftwurzelansatz im Wasserglas – kinderleichte Vermehrung.",
       en: "Extremely easy stem cutting propagation in water."
     },
-    origin: "Französisch-Polynesien (Moorea)"
+    origin: { de: "Französisch-Polynesien (Moorea)", en: "French Polynesia (Moorea)" }
   },
   {
     id: "houseplant_epipremnum_njoy",
@@ -390,7 +390,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopf- oder Stammstecklinge mit mindestens einem Knoten bewurzeln leicht im Wasserglas (wächst langsamer als die grüne Form).",
       en: "Stem cuttings with a node root easily in water (grows slower than standard green pothos)."
     },
-    origin: "Kulturform (Ursprung Französisch-Polynesien)"
+    origin: { de: "Kulturform (Ursprung Französisch-Polynesien)", en: "Cultivar (Native to French Polynesia)" }
   },
   {
     id: "houseplant_epipremnum_marble_queen",
@@ -437,7 +437,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit Knoten im Wasserglas bewurzeln kinderleicht.",
       en: "Stem cuttings with a node root easily in water."
     },
-    origin: "Kulturform (Ursprung Französisch-Polynesien)"
+    origin: { de: "Kulturform (Ursprung Französisch-Polynesien)", en: "Cultivar (Native to French Polynesia)" }
   },
   {
     id: "houseplant_epipremnum_neon",
@@ -484,7 +484,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstücke mit Luftwurzelansatz im Wasser bewurzeln.",
       en: "Root stem cuttings with aerial root nodes in water."
     },
-    origin: "Kulturform (Ursprung Französisch-Polynesien)"
+    origin: { de: "Kulturform (Ursprung Französisch-Polynesien)", en: "Cultivar (Native to French Polynesia)" }
   },
   {
     id: "houseplant_epipremnum_manjula",
@@ -531,7 +531,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit mindestens einem Knoten im Wasser oder Perlit bewurzeln.",
       en: "Stem cuttings with a node root in water or perlite."
     },
-    origin: "Kulturform (Patentiert University of Florida)"
+    origin: { de: "Kulturform (Patentiert University of Florida)", en: "Cultivar (Patented by University of Florida)" }
   },
   {
     id: "houseplant_epipremnum_pinnatum",
@@ -579,7 +579,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopf- oder Stammstecklinge mit Luftwurzelansatz bewurzeln rasch im Wasser.",
       en: "Stem cuttings root quickly in water."
     },
-    origin: "Südostasien & Pazifik (u. a. Philippinen / Cebu)"
+    origin: { de: "Südostasien & Pazifik (u. a. Philippinen / Cebu)", en: "Southeast Asia & Pacific (incl. Philippines / Cebu)" }
   },
   {
     id: "houseplant_rhaphidophora_tetrasperma",
@@ -628,7 +628,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit einem Blatt und Knoten bewurzeln extrem zuverlässig im Wasser.",
       en: "Single-node stem cuttings root very reliably in water."
     },
-    origin: "Südthailand & Malaysia"
+    origin: { de: "Südthailand & Malaysia", en: "Southern Thailand & Malaysia" }
   },
   {
     id: "houseplant_scindapsus_pictus",
@@ -668,7 +668,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge in Wasser oder feuchtem Moos bewurzeln.",
       en: "Root tip cuttings in water or damp sphagnum moss."
     },
-    origin: "Südostasien (Indonesien, Thailand, Philippinen)"
+    origin: { de: "Südostasien (Indonesien, Thailand, Philippinen)", en: "Southeast Asia (Indonesia, Thailand, Philippines)" }
   },
   {
     id: "houseplant_spathiphyllum_wallisii",
@@ -708,7 +708,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung des Wurzelballens beim Umtopfen im Frühjahr.",
       en: "Division of rhizome root clumps during repotting in spring."
     },
-    origin: "Kolumbien, Venezuela"
+    origin: { de: "Kolumbien, Venezuela", en: "Colombia, Venezuela" }
   },
   {
     id: "houseplant_philodendron_hederaceum",
@@ -748,7 +748,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit Knoten bewurzeln zuverlässig im Wasserglas.",
       en: "Stem cuttings root reliably in water."
     },
-    origin: "Mittelamerika & Karibik"
+    origin: { de: "Mittelamerika & Karibik", en: "Central America & Caribbean" }
   },
   {
     id: "houseplant_philodendron_birkin",
@@ -788,7 +788,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge oder Seitentriebe beim Umtopfen abtrennen.",
       en: "Propagate via basal shoot separation or stem cuttings."
     },
-    origin: "Kulturform (Hybrid)"
+    origin: { de: "Kulturform (Hybrid)", en: "Cultivar (Hybrid)" }
   },
   {
     id: "houseplant_philodendron_pink_princess",
@@ -835,7 +835,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopf- oder Stammstecklinge mit Knoten und Luftwurzelansatz in Wasser oder feuchtem Sphagnum-Moos bewurzeln.",
       en: "Stem or tip cuttings with a node root well in water or damp sphagnum moss."
     },
-    origin: "Kulturform (Ursprung Kolumbien)"
+    origin: { de: "Kulturform (Ursprung Kolumbien)", en: "Cultivar (Native to Colombia)" }
   },
   {
     id: "houseplant_philodendron_prince_of_orange",
@@ -879,7 +879,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abtrennen von Seitentrieben/Kindeln an der Basis beim Umtopfen.",
       en: "Separate basal offsets/pups during repotting."
     },
-    origin: "Kulturform (Hybrid)"
+    origin: { de: "Kulturform (Hybrid)", en: "Cultivar (Hybrid)" }
   },
   {
     id: "houseplant_philodendron_gloriosum",
@@ -925,7 +925,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Rhizom-Teilung: Kriechenden Stamm zwischen den Knoten mit Bewurzelung teilen.",
       en: "Divide rooted sections of the crawling rhizome."
     },
-    origin: "Kolumbien (Tropischer Regenwald)"
+    origin: { de: "Kolumbien (Tropischer Regenwald)", en: "Colombia (Tropical Rainforest)" }
   },
   {
     id: "houseplant_alocasia_amazonica",
@@ -965,7 +965,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Vermehrung über Knöllchen (Rhizom-Corms) beim Umtopfen im Frühjahr.",
       en: "Separate small corms attached to root system during repotting."
     },
-    origin: "Kulturform (Zucht aus asiatischen Alocasia-Arten)"
+    origin: { de: "Kulturform (Zucht aus asiatischen Alocasia-Arten)", en: "Cultivar (Hybrid of Asian Alocasia species)" }
   },
   {
     id: "houseplant_alocasia_zebrina",
@@ -1005,7 +1005,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Über Knollen/Corms beim Umtopfen.",
       en: "Propagate via corms found in root ball."
     },
-    origin: "Philippinen"
+    origin: { de: "Philippinen", en: "Philippines" }
   },
   {
     id: "houseplant_alocasia_macrorrhizos",
@@ -1054,7 +1054,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abtrennen von Tochterknollen (Rhizom-Corms) oder Seitentrieben beim Umtopfen im Frühjahr.",
       en: "Separate corm offsets or basal shoots during spring repotting."
     },
-    origin: "Südostasien & Pazifische Inseln"
+    origin: { de: "Südostasien & Pazifische Inseln", en: "Southeast Asia & Pacific Islands" }
   },
   {
     id: "houseplant_alocasia_dragon_scale",
@@ -1102,7 +1102,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Tochterknöllchen (Rhizom-Corms) beim Umtopfen im Frühjahr abtrennen.",
       en: "Separate rhizome corms during spring repotting."
     },
-    origin: "Borneo (Kalimantan)"
+    origin: { de: "Borneo (Kalimantan)", en: "Borneo (Kalimantan)" }
   },
   {
     id: "houseplant_alocasia_black_velvet",
@@ -1149,7 +1149,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Über kleine Brutknollen (Corms) im Substrat beim Umtopfen.",
       en: "Propagate from small corms found in the potting mix."
     },
-    origin: "Borneo (Sabah)"
+    origin: { de: "Borneo (Sabah)", en: "Borneo (Sabah)" }
   },
   {
     id: "houseplant_alocasia_frydek",
@@ -1197,7 +1197,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Tochterknöllchen (Corms) beim Umtopfen abtrennen und in feuchtem Sphagnum-Moos vorziehen.",
       en: "Separate corms during repotting and sprout in damp sphagnum moss."
     },
-    origin: "Philippinen (Luzon)"
+    origin: { de: "Philippinen (Luzon)", en: "Philippines (Luzon)" }
   },
   {
     id: "houseplant_syngonium_podophyllum",
@@ -1237,7 +1237,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge wurzeln sehr zügig im Wasser.",
       en: "Stem cuttings root easily in water."
     },
-    origin: "Mittel- und Südamerika"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "houseplant_aglaonema_commutatum",
@@ -1277,7 +1277,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung beim Umtopfen oder Kopfstecklinge.",
       en: "Divide root clumps during repotting."
     },
-    origin: "Südostasien (Philippinen, Malaysia)"
+    origin: { de: "Südostasien (Philippinen, Malaysia)", en: "Southeast Asia (Philippines, Malaysia)" }
   },
   {
     id: "houseplant_dieffenbachia_seguine",
@@ -1317,7 +1317,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammabschnitte waagerecht auf feuchte Erde legen.",
       en: "Root cane sections horizontally on damp substrate."
     },
-    origin: "Tropisches Amerika & Karibik"
+    origin: { de: "Tropisches Amerika & Karibik", en: "Tropical America & Caribbean" }
   },
 
   // ==========================================================================
@@ -1361,7 +1361,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung der Wurzelknollen beim Umtopfen oder über einzelne Fiederblättchen in Anzuchterde.",
       en: "Rhizome division during repotting or leaf cuttings in soil."
     },
-    origin: "Ostafrika (Kenia, Sansibar, Tansania)"
+    origin: { de: "Ostafrika (Kenia, Sansibar, Tansania)", en: "East Africa (Kenya, Zanzibar, Tanzania)" }
   },
   {
     id: "houseplant_sansevieria_trifasciata",
@@ -1401,7 +1401,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Ausläufer/Kindel beim Umtopfen abtrennen oder Blattstecklinge (ca. 8 cm) in Erde setzen.",
       en: "Divide root pups or take leaf cuttings."
     },
-    origin: "Westafrika (Nigeria, Kongo)"
+    origin: { de: "Westafrika (Nigeria, Kongo)", en: "West Africa (Nigeria, Congo)" }
   },
   {
     id: "houseplant_sansevieria_cylindrica",
@@ -1441,7 +1441,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Über Kindel/Ausläufer.",
       en: "Propagate by separating pups."
     },
-    origin: "Angola"
+    origin: { de: "Angola", en: "Angola" }
   },
   {
     id: "houseplant_crassula_ovata",
@@ -1481,7 +1481,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Blatt- oder Kopfstecklinge 2 Tage antrocknen lassen, dann in feine Kakteenerde stecken.",
       en: "Leaf or stem cuttings calloused for 2 days, then planted in cactus mix."
     },
-    origin: "Südafrika, Mosambik"
+    origin: { de: "Südafrika, Mosambik", en: "South Africa, Mozambique" }
   },
   {
     id: "houseplant_beaucarnea_recurvata",
@@ -1521,7 +1521,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abtrennung von Nebentrieben an der Stammbasis (anspruchsvoll).",
       en: "Separation of side offshoots in spring."
     },
-    origin: "Ost-Mexiko"
+    origin: { de: "Ost-Mexiko", en: "Eastern Mexico" }
   },
   {
     id: "houseplant_aloe_vera",
@@ -1561,7 +1561,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Bildet zahlreiche Kindel (Seitensprosse), die einfach mit Wurzeln abgetrennt und eingetopft werden.",
       en: "Readily produces pups (offsets) around base."
     },
-    origin: "Arabische Halbinsel"
+    origin: { de: "Arabische Halbinsel", en: "Arabian Peninsula" }
   },
   {
     id: "houseplant_senecio_rowleyanus",
@@ -1601,7 +1601,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstücke einfach flach auf feuchte Kakteenerde legen – sie wurzeln an den Knoten an.",
       en: "Lay vine cuttings on moist soil; nodes root within weeks."
     },
-    origin: "Südwestafrika (Namibia)"
+    origin: { de: "Südwestafrika (Namibia)", en: "Southwestern Africa (Namibia)" }
   },
   {
     id: "houseplant_ceropegia_woodii",
@@ -1641,7 +1641,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstücke oder Knöllchen (Tuberkel) auf feuchtes Moos oder Erde legen.",
       en: "Root vine cuttings or tubers pinned into soil."
     },
-    origin: "Südafrika, Simbabwe"
+    origin: { de: "Südafrika, Simbabwe", en: "South Africa, Zimbabwe" }
   },
   {
     id: "houseplant_echeveria",
@@ -1687,7 +1687,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Gesunde Einzelblätter abdrehen, 2–3 Tage antrocknen lassen und flach auf trockene Kakteenerde legen.",
       en: "Twist off healthy leaves, callous 2-3 days, and lay flat on dry cactus mix."
     },
-    origin: "Mexiko & Mittelamerika"
+    origin: { de: "Mexiko & Mittelamerika", en: "Mexico & Central America" }
   },
   {
     id: "houseplant_haworthiopsis_attenuata",
@@ -1735,7 +1735,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Bildet rund um die Mutterpflanze zahlreiche Kindel, die beim Umtopfen leicht abgetrennt werden können.",
       en: "Produces numerous basal offsets (pups) easily separated when repotting."
     },
-    origin: "Südafrika (Ostkap)"
+    origin: { de: "Südafrika (Ostkap)", en: "South Africa (Eastern Cape)" }
   },
 
   // ==========================================================================
@@ -1787,7 +1787,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgedrehte Triebabschnitte (2–3 Glieder) 1–2 Tage antrocknen lassen und in leicht feuchte Kakteenerde stecken.",
       en: "Callous 2-3 segment cuttings for 1-2 days, then insert into lightly moist cactus mix."
     },
-    origin: "Südost-Brasilien (Regenwald)"
+    origin: { de: "Südost-Brasilien (Regenwald)", en: "Southeastern Brazil (Rainforest)" }
   },
   {
     id: "houseplant_opuntia_microdasys",
@@ -1835,7 +1835,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Einzelnes 'Ohr' (Kladodium) abtrennen, Schnittstelle 5–7 Tage trocknen lassen und auf mineralische Kakteenerde setzen.",
       en: "Allow detached pad to callous for 5-7 days, then plant shallowly in gritty cactus soil."
     },
-    origin: "Zentral- und Nordmexiko"
+    origin: { de: "Zentral- und Nordmexiko", en: "Central and Northern Mexico" }
   },
   {
     id: "houseplant_echinocactus_grusonii",
@@ -1882,7 +1882,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Über Samen (bildet selten Basalsprosse im hohen Alter).",
       en: "Propagated primarily via seed (rarely offsets when mature)."
     },
-    origin: "Zentral-Mexiko (Querétaro & Hidalgo)"
+    origin: { de: "Zentral-Mexiko (Querétaro & Hidalgo)", en: "Central Mexico (Querétaro & Hidalgo)" }
   },
   {
     id: "houseplant_mammillaria",
@@ -1929,7 +1929,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Viele Arten bilden reichlich Seitensprosse (Kindel), die nach 3–5 Tagen Antrocknen in Kakteenerde wurzeln.",
       en: "Many species produce offsets easily rooted in cactus mix after callousing 3-5 days."
     },
-    origin: "Mexiko & Südwesten der USA"
+    origin: { de: "Mexiko & Südwesten der USA", en: "Mexico & Southwestern USA" }
   },
   {
     id: "houseplant_rhipsalis",
@@ -1977,7 +1977,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgeschnittene Triebstücke 1–2 Tage antrocknen lassen und direkt in lockere, humose Kakteenerde stecken.",
       en: "Callous stem cuttings 1-2 days, then insert into airy cactus/epiphyte mix."
     },
-    origin: "Mittel- und Südamerika (Regenwald)"
+    origin: { de: "Mittel- und Südamerika (Regenwald)", en: "Central and South America (Rainforest)" }
   },
 
   // ==========================================================================
@@ -2021,7 +2021,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge oder Moosabmoosen im Sommer.",
       en: "Tip cuttings or air layering in spring/summer."
     },
-    origin: "Südostasien (Indien, Malaysia)"
+    origin: { de: "Südostasien (Indien, Malaysia)", en: "Southeast Asia (India, Malaysia)" }
   },
   {
     id: "houseplant_ficus_elastica_tineke",
@@ -2068,7 +2068,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge oder Abmoosen im Frühjahr/Sommer.",
       en: "Tip cuttings or air layering in spring/summer."
     },
-    origin: "Kulturform (Ursprung Südostasien)"
+    origin: { de: "Kulturform (Ursprung Südostasien)", en: "Cultivar (Native to Southeast Asia)" }
   },
   {
     id: "houseplant_ficus_elastica_ruby",
@@ -2115,7 +2115,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge oder Moosabmoosen im Sommer.",
       en: "Stem tip cuttings or air layering in warm months."
     },
-    origin: "Kulturform (Ursprung Südostasien)"
+    origin: { de: "Kulturform (Ursprung Südostasien)", en: "Cultivar (Native to Southeast Asia)" }
   },
   {
     id: "houseplant_ficus_benjamina",
@@ -2155,7 +2155,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Halbverholzte Stecklinge in Wasser oder Anzuchterde.",
       en: "Semi-hardwood cuttings in water."
     },
-    origin: "Süd- und Südostasien, Australien"
+    origin: { de: "Süd- und Südostasien, Australien", en: "South and Southeast Asia, Australia" }
   },
   {
     id: "houseplant_ficus_lyrata",
@@ -2195,7 +2195,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge im Wasserglas oder Abmoosen.",
       en: "Stem tip cuttings or air layering."
     },
-    origin: "Westafrika (Kamerun bis Sierra Leone)"
+    origin: { de: "Westafrika (Kamerun bis Sierra Leone)", en: "West Africa (Cameroon to Sierra Leone)" }
   },
   {
     id: "houseplant_ficus_pumila",
@@ -2242,7 +2242,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstecklinge mit Haftwurzeln in feuchtem Moos oder Anzuchterde unter hoher Luftfeuchte bewurzeln.",
       en: "Root vine cuttings with rootlets in damp moss or soil under high humidity."
     },
-    origin: "Ostasien (China, Japan, Vietnam)"
+    origin: { de: "Ostasien (China, Japan, Vietnam)", en: "East Asia (China, Japan, Vietnam)" }
   },
 
   // ==========================================================================
@@ -2286,7 +2286,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Nur über Samen (in der Wohnung kaum durchführbar; Jungpflanzen kaufen).",
       en: "Propagated commercially via seed."
     },
-    origin: "Lord-Howe-Insel (Australien)"
+    origin: { de: "Lord-Howe-Insel (Australien)", en: "Lord Howe Island (Australia)" }
   },
   {
     id: "houseplant_dypsis_lutescens",
@@ -2326,7 +2326,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung von Horsten beim Umtopfen.",
       en: "Clump division during repotting."
     },
-    origin: "Madagaskar"
+    origin: { de: "Madagaskar", en: "Madagascar" }
   },
   {
     id: "houseplant_chamaedorea_elegans",
@@ -2366,7 +2366,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung beim Umtopfen.",
       en: "Division of multi-stem clumps."
     },
-    origin: "Mexiko, Guatemala"
+    origin: { de: "Mexiko, Guatemala", en: "Mexico, Guatemala" }
   },
 
   // ==========================================================================
@@ -2410,7 +2410,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Bildet fleißig eigene 'Babys' (Kindel) aus der Erde, die mit kleinen Wurzeln abgetrennt und eingepflanzt werden können.",
       en: "Prolific producer of root pups that can be severed and repotted directly."
     },
-    origin: "Südwest-China (Yunnan)"
+    origin: { de: "Südwest-China (Yunnan)", en: "Southwestern China (Yunnan)" }
   },
   {
     id: "houseplant_chlorophytum_comosum",
@@ -2450,7 +2450,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Bildet an langen Ausläufern unzählige fertige Jungpflanzen ('Kindel'), die einfach bewurzelt werden.",
       en: "Produces abundant spiderettes on long runners that root instantly."
     },
-    origin: "Südafrika"
+    origin: { de: "Südafrika", en: "South Africa" }
   },
   {
     id: "houseplant_calathea_orbifolia",
@@ -2490,7 +2490,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Vorsichtige Wurzelteilung beim Umtopfen im Frühsommer.",
       en: "Careful rhizome clump division during repotting."
     },
-    origin: "Bolivien"
+    origin: { de: "Bolivien", en: "Bolivia" }
   },
   {
     id: "houseplant_calathea_lancifolia",
@@ -2538,7 +2538,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung des Wurzelballens (Rhizome) beim Umtopfen im Frühjahr.",
       en: "Divide rhizome root clumps during spring repotting."
     },
-    origin: "Brasilien (Rio de Janeiro)"
+    origin: { de: "Brasilien (Rio de Janeiro)", en: "Brazil (Rio de Janeiro)" }
   },
   {
     id: "houseplant_maranta_leuconeura",
@@ -2578,7 +2578,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit Knoten oder Wurzelteilung.",
       en: "Stem cuttings taken below nodes root quickly in water."
     },
-    origin: "Brasilien (Tropischer Regenwald)"
+    origin: { de: "Brasilien (Tropischer Regenwald)", en: "Brazil (Tropical Rainforest)" }
   },
   {
     id: "houseplant_tradescantia_zebrina",
@@ -2618,7 +2618,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebspitzen wurzeln innerhalb von 3 Tagen im Wasserglas – unzerstörbar.",
       en: "Cuttings root in water within 3-5 days."
     },
-    origin: "Mexiko, Guatemala"
+    origin: { de: "Mexiko, Guatemala", en: "Mexico, Guatemala" }
   },
   {
     id: "houseplant_peperomia_obtusifolia",
@@ -2658,7 +2658,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Blatt- oder Triebstecklinge in Wasser oder Erde.",
       en: "Leaf or stem cuttings."
     },
-    origin: "Florida, Mexiko, Karibik"
+    origin: { de: "Florida, Mexiko, Karibik", en: "Florida, Mexico, Caribbean" }
   },
   {
     id: "houseplant_dracaena_marginata",
@@ -2698,7 +2698,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgeschnittene Schöpfe als Kopfstecklinge im Wasserglas bewurzeln.",
       en: "Root severed crowns in water."
     },
-    origin: "Madagaskar"
+    origin: { de: "Madagaskar", en: "Madagascar" }
   },
   {
     id: "houseplant_dracaena_fragrans",
@@ -2746,7 +2746,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgeschnittene Triebspitzen oder Stammabschnitte im Wasser oder in Anzuchterde bewurzeln.",
       en: "Root stem tip cuttings or cane sections in water or soil."
     },
-    origin: "Tropisches Afrika (Elfenbeinküste bis Mosambik)"
+    origin: { de: "Tropisches Afrika (Elfenbeinküste bis Mosambik)", en: "Tropical Africa (Ivory Coast to Mozambique)" }
   },
   {
     id: "houseplant_dracaena_reflexa",
@@ -2793,7 +2793,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge bewurzeln zuverlässig im Wasserglas.",
       en: "Stem tip cuttings root reliably in water."
     },
-    origin: "Madagaskar & Inseln im Indischen Ozean"
+    origin: { de: "Madagaskar & Inseln im Indischen Ozean", en: "Madagascar & Indian Ocean Islands" }
   },
   {
     id: "houseplant_dracaena_sanderiana",
@@ -2841,7 +2841,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgeschnittene Seitentriebe direkt im Wasserglas bewurzeln.",
       en: "Root side-shoot cuttings directly in water."
     },
-    origin: "Zentralafrika (Kamerun)"
+    origin: { de: "Zentralafrika (Kamerun)", en: "Central Africa (Cameroon)" }
   },
   {
     id: "houseplant_phalaenopsis",
@@ -2881,7 +2881,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kindel (Keikis) an den Blütenstängeln abtrennen, sobald sie eigene Wurzeln haben.",
       en: "Separate keikis from flower stems once they have 3-4 roots."
     },
-    origin: "Tropisches Asien & Australien"
+    origin: { de: "Tropisches Asien & Australien", en: "Tropical Asia & Australia" }
   },
   {
     id: "houseplant_anthurium_andraeanum",
@@ -2928,7 +2928,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung von Seitentrieben/Horsten mit eigenen Wurzeln beim Umtopfen im Frühjahr.",
       en: "Divide basal shoots with established roots during spring repotting."
     },
-    origin: "Kolumbien & Ecuador"
+    origin: { de: "Kolumbien & Ecuador", en: "Colombia & Ecuador" }
   },
   {
     id: "houseplant_euphorbia_pulcherrima",
@@ -2974,7 +2974,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge im Frühsommer (Schnittstelle kurz in warmes Wasser tauchen, um Milchsaftfluss zu stoppen).",
       en: "Stem tip cuttings in early summer (dip cut end in warm water to stop milky sap)."
     },
-    origin: "Mexiko"
+    origin: { de: "Mexiko", en: "Mexico" }
   },
   {
     id: "houseplant_begonia_maculata",
@@ -3020,7 +3020,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Stammstecklinge mit mindestens einem Knoten im Wasserglas bewurzeln.",
       en: "Root stem cuttings with at least one node in water."
     },
-    origin: "Südost-Brasilien"
+    origin: { de: "Südost-Brasilien", en: "Southeastern Brazil" }
   },
   {
     id: "houseplant_dendrobium",
@@ -3066,7 +3066,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kindel (Keikis) an den Bulben abtrennen, sobald sie mehrere eigene Wurzeln gebildet haben, oder Teilung beim Umtopfen.",
       en: "Separate keikis once rooted or divide clumps during repotting."
     },
-    origin: "Asien (Himalaya bis Südchina & Südostasien)"
+    origin: { de: "Asien (Himalaya bis Südchina & Südostasien)", en: "Asia (Himalayas to Southern China & Southeast Asia)" }
   },
   {
     id: "houseplant_paphiopedilum",
@@ -3113,7 +3113,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung mehrtriebiger Horste beim Umtopfen in frisches, feinkörniges Orchideensubstrat (mind. 2–3 Fächer pro Teilstück belassen).",
       en: "Divide multi-fan clumps during repotting (keep 2-3 fans per division)."
     },
-    origin: "Südostasien, Indien & Südchina"
+    origin: { de: "Südostasien, Indien & Südchina", en: "Southeast Asia, India & Southern China" }
   },
   {
     id: "houseplant_oncidium",
@@ -3159,7 +3159,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung beim Umtopfen (jedes Teilstück sollte mindestens 3 kräftige Pseudobulben behalten).",
       en: "Divide during repotting, keeping at least 3 mature pseudobulbs per division."
     },
-    origin: "Mittel- und Südamerika"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "houseplant_nephrolepis_exaltata",
@@ -3199,7 +3199,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung des Wurzelballens im Frühjahr.",
       en: "Clump division during spring repotting."
     },
-    origin: "Tropen weltweit"
+    origin: { de: "Tropen weltweit", en: "Pantropical" }
   },
   {
     id: "houseplant_asplenium_nidus",
@@ -3246,7 +3246,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Vermehrung über Sporen (Wurzelteilung bei einzelnen Rosetten kaum möglich).",
       en: "Propagated via spores (single-rosette plants cannot easily be divided)."
     },
-    origin: "Tropisches Asien, Australien & Ostafrika"
+    origin: { de: "Tropisches Asien, Australien & Ostafrika", en: "Tropical Asia, Australia & East Africa" }
   },
   {
     id: "houseplant_platycerium_bifurcatum",
@@ -3293,7 +3293,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abtrennen von Seitensprossen ('Pups') neben dem Hauptfarn im Frühjahr.",
       en: "Separate small side pups carefully during spring."
     },
-    origin: "Ostaustralien & Neuguinea"
+    origin: { de: "Ostaustralien & Neuguinea", en: "Eastern Australia & New Guinea" }
   },
   {
     id: "houseplant_phlebodium_aureum",
@@ -3340,7 +3340,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung der pelzigen Rhizome (jedes Stück sollte mehrere Wedel und Wurzeln besitzen).",
       en: "Divide creeping rhizomes ensuring each section has fronds and roots."
     },
-    origin: "Tropisches & subtropisches Amerika"
+    origin: { de: "Tropisches & subtropisches Amerika", en: "Tropical & Subtropical Americas" }
   },
   {
     id: "houseplant_adiantum_raddianum",
@@ -3388,7 +3388,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Vorsichtige Teilung des Wurzelstocks im Frühjahr.",
       en: "Careful rootstock division in spring."
     },
-    origin: "Tropisches Amerika (Brasilien)"
+    origin: { de: "Tropisches Amerika (Brasilien)", en: "Tropical America (Brazil)" }
   },
   {
     id: "houseplant_pachira_aquatica",
@@ -3428,7 +3428,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Kopfstecklinge im Sommer.",
       en: "Stem cuttings rooted in water or moist soil."
     },
-    origin: "Mittel- und Südamerika"
+    origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
   },
   {
     id: "houseplant_strelitzia_nicolai",
@@ -3468,7 +3468,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abtrennen von Wurzelausläufern beim Umtopfen.",
       en: "Root shoot division during repotting."
     },
-    origin: "Südafrika"
+    origin: { de: "Südafrika", en: "South Africa" }
   },
   {
     id: "houseplant_strelitzia_reginae",
@@ -3515,7 +3515,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung großer, eingewachsener Horste beim Umtopfen im Frühjahr.",
       en: "Divide mature root clumps when repotting in spring."
     },
-    origin: "Südafrika (Ostkap)"
+    origin: { de: "Südafrika (Ostkap)", en: "South Africa (Eastern Cape)" }
   },
   {
     id: "houseplant_musa_dwarf_cavendish",
@@ -3563,7 +3563,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Bildet zahlreiche Tochtertriebe ('Kindel') neben dem Hauptstamm, die ab ca. 20 cm Höhe mit eigenen Wurzeln abgetrennt werden können.",
       en: "Produces abundant basal pups that can be separated with roots once ~20 cm tall."
     },
-    origin: "Südostasien / Südchina (Kulturform)"
+    origin: { de: "Südostasien / Südchina (Kulturform)", en: "Southeast Asia / Southern China (Cultivar)" }
   },
 
   // ==========================================================================
@@ -3614,7 +3614,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Triebstecklinge mit mindestens einem Knoten und zwei Blättern in Wasser, Moos oder Perlit bewurzeln.",
       en: "Root stem cuttings with at least one node in water, moss, or perlite."
     },
-    origin: "Ostasien & Australien"
+    origin: { de: "Ostasien & Australien", en: "East Asia & Australia" }
   },
   {
     id: "houseplant_schefflera_arboricola",
@@ -3660,7 +3660,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Halbverholzte Kopfstecklinge in Anzuchterde oder Wasser (bewurzelt zuverlässiger mit Wärmematte).",
       en: "Semi-hardwood stem tip cuttings in propagation mix or water."
     },
-    origin: "Taiwan & Hainan"
+    origin: { de: "Taiwan & Hainan", en: "Taiwan & Hainan" }
   },
   {
     id: "houseplant_yucca_elephantipes",
@@ -3708,7 +3708,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Abgeschnittene Schöpfe oder Stammstücke (mit Schnittfläche oben) in sandige Erde oder Wasser setzen.",
       en: "Root severed leaf crowns or cane cuttings in gritty mix or water."
     },
-    origin: "Mittelamerika (Mexiko, Guatemala)"
+    origin: { de: "Mittelamerika (Mexiko, Guatemala)", en: "Central America (Mexico, Guatemala)" }
   },
   {
     id: "houseplant_hedera_helix",
@@ -3756,7 +3756,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Rankenstücke mit Haftwurzeln bewurzeln innerhalb von 1–2 Wochen im Wasserglas.",
       en: "Vine cuttings with rootlets root in water within 1-2 weeks."
     },
-    origin: "Europa & Westasien"
+    origin: { de: "Europa & Westasien", en: "Europe & Western Asia" }
   },
   {
     id: "houseplant_aspidistra_elatior",
@@ -3803,7 +3803,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Teilung der unterirdischen Rhizome beim Umtopfen im Frühjahr.",
       en: "Divide underground rhizomes during spring repotting."
     },
-    origin: "Japan & Taiwan"
+    origin: { de: "Japan & Taiwan", en: "Japan & Taiwan" }
   },
   {
     id: "houseplant_olea_europaea",
@@ -3849,7 +3849,7 @@ export const houseplantsData: Houseplant[] = [
       de: "Halbverholzte Stecklinge im Sommer (bewurzeln langsam mit Bewurzelungshormon).",
       en: "Semi-hardwood cuttings in summer."
     },
-    origin: "Mittelmeerraum"
+    origin: { de: "Mittelmeerraum", en: "Mediterranean" }
   }
 ];
 

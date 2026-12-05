@@ -32,29 +32,44 @@ export async function PUT(req: Request) {
         ? data.language
         : undefined;
 
-    let latitude = undefined;
-    if (data.latitude !== undefined) {
-      if (data.latitude === null || data.latitude === "") {
-        latitude = null;
-      } else {
-        const parsedLat = Number(data.latitude);
-        if (!isNaN(parsedLat) && parsedLat >= -90 && parsedLat <= 90) {
-          latitude = parsedLat;
-        }
+    const parseCoordinate = (
+      raw: unknown,
+      min: number,
+      max: number
+    ): number | null | undefined | "INVALID" => {
+      if (raw === undefined) return undefined;
+      if (raw === null || String(raw).trim() === "") return null;
+      const normalized = String(raw).trim().replace(",", ".");
+      const parsed = Number(normalized);
+      if (!Number.isFinite(parsed) || parsed < min || parsed > max) {
+        return "INVALID";
       }
+      return parsed;
+    };
+
+    const latitude = parseCoordinate(data.latitude, -90, 90);
+    if (latitude === "INVALID") {
+      return NextResponse.json(
+        { error: "Latitude must be a valid number between -90 and 90." },
+        { status: 400 }
+      );
     }
 
-    let longitude = undefined;
-    if (data.longitude !== undefined) {
-      if (data.longitude === null || data.longitude === "") {
-        longitude = null;
-      } else {
-        const parsedLon = Number(data.longitude);
-        if (!isNaN(parsedLon) && parsedLon >= -180 && parsedLon <= 180) {
-          longitude = parsedLon;
-        }
-      }
+    const longitude = parseCoordinate(data.longitude, -180, 180);
+    if (longitude === "INVALID") {
+      return NextResponse.json(
+        { error: "Longitude must be a valid number between -180 and 180." },
+        { status: 400 }
+      );
     }
+
+    const existingConfig = await prisma.appConfig.findUnique({
+      where: { id: 1 },
+      select: { latitude: true, longitude: true },
+    });
+    const coordsChanged =
+      (latitude !== undefined && latitude !== (existingConfig?.latitude ?? null)) ||
+      (longitude !== undefined && longitude !== (existingConfig?.longitude ?? null));
 
     let gridColumns = undefined;
     if (data.gridColumns !== undefined) {
@@ -117,6 +132,7 @@ export async function PUT(req: Request) {
         latitude,
         longitude,
         locationName,
+        lastWeatherSync: coordsChanged ? null : undefined,
         winterDormancyEnabled,
         winterDormancyFactor,
         winterDormancyScope,
@@ -128,9 +144,9 @@ export async function PUT(req: Request) {
         language: language || "en",
         gridColumns: gridColumns || 4,
         dashboardTitle: dashboardTitle || "My Jungle",
-        latitude: latitude || null,
-        longitude: longitude || null,
-        locationName: locationName || null,
+        latitude: latitude ?? null,
+        longitude: longitude ?? null,
+        locationName: locationName ?? null,
         winterDormancyEnabled: winterDormancyEnabled || false,
         winterDormancyFactor: winterDormancyFactor ?? 0,
         winterDormancyScope: winterDormancyScope || "winter",

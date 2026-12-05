@@ -1,15 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { Plant, Location } from "@prisma/client";
 import {
   X,
-  Upload,
   Search,
   Loader2,
   Check,
-  Info,
-  Plus,
   AlertTriangle,
   Camera,
   Droplet,
@@ -17,13 +15,31 @@ import {
   BugOff,
   SprayCan,
   Trash2,
+  Sun,
+  ChevronDown,
+  Thermometer,
+  CloudRain,
 } from "lucide-react";
 import Image from "next/image";
+import InfoTooltip from "@/components/InfoTooltip";
 import { t } from "@/lib/i18n";
 import { compressImageForUpload } from "@/lib/imageClient";
+import {
+  isCanonicalSunlightTier,
+  resolvePlantSunlightTextOnly,
+  SUNLIGHT_TIERS,
+  SunlightTier,
+} from "@/lib/sunlight";
 
 type PlantFormProps = {
-  initialData?: Plant & { location?: Location; locationType?: string; pruningInfo?: string | null };
+  initialData?: Plant & {
+    location?: Location;
+    locationType?: string;
+    pruningInfo?: string | null;
+    minTemp?: number | null;
+    maxTemp?: number | null;
+    minHumidity?: number | null;
+  };
   lang: string;
   onSave: () => void;
   onCancel: () => void;
@@ -36,6 +52,18 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
     scientificName: initialData?.scientificName || "",
     wateringInfo: initialData?.wateringInfo || "",
     sunlightInfo: initialData?.sunlightInfo || "",
+    minTemp:
+      initialData?.minTemp !== null && initialData?.minTemp !== undefined
+        ? String(initialData.minTemp)
+        : "",
+    maxTemp:
+      initialData?.maxTemp !== null && initialData?.maxTemp !== undefined
+        ? String(initialData.maxTemp)
+        : "",
+    minHumidity:
+      initialData?.minHumidity !== null && initialData?.minHumidity !== undefined
+        ? String(initialData.minHumidity)
+        : "",
     locationId: initialData?.locationId || "",
     waterInterval: initialData?.waterInterval || 7,
     fertilizerInterval: initialData?.fertilizerInterval || "",
@@ -52,6 +80,11 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
   });
 
   const [locations, setLocations] = useState<Location[]>([]);
+  const [lightTier, setLightTier] = useState<SunlightTier | "">(() => {
+    const resolved = resolvePlantSunlightTextOnly(initialData?.sunlightInfo);
+    return resolved.tier === "unknown" ? "" : resolved.tier;
+  });
+  const [showClimateDetails, setShowClimateDetails] = useState(false);
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(
@@ -64,35 +97,8 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchInfoMessage, setSearchInfoMessage] = useState<string | null>(null);
 
-  const [addingLocation, setAddingLocation] = useState(false);
-  const [newLocationName, setNewLocationName] = useState("");
-  const [savingLocation, setSavingLocation] = useState(false);
-
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleCreateLocationInline = async () => {
-    if (!newLocationName.trim()) return;
-    setSavingLocation(true);
-    try {
-      const res = await fetch("/api/locations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newLocationName.trim() }),
-      });
-      const newLoc = await res.json();
-      if (newLoc && newLoc.id) {
-        setLocations((prev) => [...prev, newLoc]);
-        setFormData((prev) => ({ ...prev, locationId: newLoc.id }));
-        setNewLocationName("");
-        setAddingLocation(false);
-      }
-    } catch (e) {
-      console.error("Failed to add location", e);
-    } finally {
-      setSavingLocation(false);
-    }
-  };
 
   useEffect(() => {
     fetch("/api/locations")
@@ -184,6 +190,10 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
       const sunlightText = details.sunlight_text
         ? details.sunlight_text
         : `${details.min_light_lux || 0} - ${details.max_light_lux || 0} Lux | ${t("temperature", lang)}: ${details.min_temp || 0} - ${details.max_temp || 0} °C`;
+      const nextTier = isCanonicalSunlightTier(details.sunlight)
+        ? details.sunlight
+        : resolvePlantSunlightTextOnly(sunlightText).tier;
+      setLightTier(nextTier === "unknown" ? "" : nextTier);
       const wateringText = details.watering_text
         ? details.watering_text
         : (details.watering_interval_days
@@ -198,6 +208,9 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
         scientificName: details.display_pid || plantInfo.display_pid || prev.scientificName,
         wateringInfo: wateringText,
         sunlightInfo: sunlightText,
+        minTemp: details.min_temp != null ? String(details.min_temp) : prev.minTemp,
+        maxTemp: details.max_temp != null ? String(details.max_temp) : prev.maxTemp,
+        minHumidity: details.min_env_humid != null ? String(details.min_env_humid) : prev.minHumidity,
         apiId: plantInfo.pid || prev.apiId,
         origin: details.origin || details.Origin || prev.origin,
         plantType: plantInfo.pid && plantInfo.pid.startsWith("crop_") ? "Nutzpflanze" : "Zierpflanze",
@@ -217,6 +230,18 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
     } finally {
       setSearching(false);
     }
+  };
+
+  const handleSelectLightTier = (tier: SunlightTier) => {
+    if (tier === lightTier) {
+      if (!formData.apiId && isCanonicalSunlightTier(formData.sunlightInfo)) {
+        setLightTier("");
+        setFormData((prev) => ({ ...prev, sunlightInfo: "" }));
+      }
+      return;
+    }
+    setLightTier(tier);
+    setFormData((prev) => ({ ...prev, sunlightInfo: tier }));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -375,11 +400,21 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
           )}
 
           <form id="plant-form" onSubmit={handleSubmit} className="space-y-6">
-            {/* 1. Dropzone Upload Preview (Kapitel 3.3 Design Guide) */}
+            {/* 1. Pflanzenfoto Upload */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-text-secondary">
-                {lang === "de" ? "Pflanzenfoto (Dropzone)" : "Plant Photo (Dropzone)"}
-              </label>
+              <div className="h-5 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-text-secondary leading-none">
+                  {lang === "de" ? "Pflanzenfoto" : "Plant Photo"}
+                </label>
+                <InfoTooltip
+                  align="left"
+                  text={
+                    lang === "de"
+                      ? "Optionales Titelbild für deine Pflanzenkarte und das Profil."
+                      : "Optional cover photo for your plant card and profile."
+                  }
+                />
+              </div>
 
               {previewUrl ? (
                 <div className="p-3 bg-surface-subtle rounded-xl border border-border-hairline flex items-center justify-between gap-4">
@@ -439,8 +474,8 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
                   </p>
                   <p className="text-[10px] text-text-muted mt-0.5">
                     {lang === "de"
-                      ? "JPG, PNG, WebP bis 10 MB • Automatische WebP-Kompression"
-                      : "JPG, PNG, WebP up to 10 MB • Automatic WebP compression"}
+                      ? "JPG, PNG oder WebP bis 10 MB"
+                      : "JPG, PNG, or WebP up to 10 MB"}
                   </p>
                 </div>
               )}
@@ -458,10 +493,18 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
               {/* Name Input (44px) - Freier Rufname */}
               <div className="space-y-1.5">
-                <div className="h-5 flex items-center">
+                <div className="h-5 flex items-center gap-1.5">
                   <label className="text-xs font-bold text-text-primary leading-none">
                     {lang === "de" ? "Pflanzenname *" : "Plant Name *"}
                   </label>
+                  <InfoTooltip
+                    align="left"
+                    text={
+                      lang === "de"
+                        ? "Individueller Rufname oder Standort deiner Pflanze, z. B. „Monstera im Büro“."
+                        : "Custom nickname or spot for your plant, e.g. \"Office Monstera\"."
+                    }
+                  />
                 </div>
                 <input
                   required
@@ -471,19 +514,22 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={lang === "de" ? "z. B. Monstera im Büro, Frieda..." : "e.g. Office Monstera..."}
                 />
-                <p className="text-[11px] text-text-muted px-0.5">
-                  {lang === "de"
-                    ? "Individueller Rufname oder Standort deiner Pflanze"
-                    : "Custom nickname or location for your plant"}
-                </p>
               </div>
 
               {/* Plant Search & Preset Dropdown (44px) */}
               <div className="space-y-1.5 relative">
-                <div className="h-5 flex items-center">
+                <div className="h-5 flex items-center gap-1.5">
                   <label className="text-xs font-bold text-text-primary leading-none">
                     {lang === "de" ? "Art / Vorlage finden (optional)" : "Species / Care Template (optional)"}
                   </label>
+                  <InfoTooltip
+                    align="right"
+                    text={
+                      lang === "de"
+                        ? "Durchsucht den lokalen Pflanzenkatalog und Open Plantbook. Eine Auswahl füllt Intervalle, Lichtbedarf und Klimadaten automatisch vor."
+                        : "Searches the built-in plant catalog and Open Plantbook. Selecting a match pre-fills care intervals, light level, and climate specs."
+                    }
+                  />
                 </div>
                 <div className="flex gap-2 relative">
                   <div className="relative flex-1">
@@ -619,19 +665,14 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                 {/* Left: Umgebung (Placement) */}
                 <div className="space-y-1.5">
-                  <div className="h-5 flex items-center gap-1.5 group relative">
+                  <div className="h-5 flex items-center gap-1.5">
                     <label className="text-xs font-bold text-text-primary leading-none">
                       {t("environmentAndRoom", lang)} *
                     </label>
-                    <div className="relative flex items-center cursor-help">
-                      <Info size={14} className="text-text-muted hover:text-brand transition-colors" />
-                      <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-64 p-2 bg-neutral-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all pointer-events-none z-50 text-center shadow-lg border border-neutral-800">
-                        {t("environmentTooltip", lang)}
-                      </div>
-                    </div>
+                    <InfoTooltip align="left" text={t("environmentTooltip", lang)} />
                   </div>
 
-                  <div className="flex bg-surface-subtle p-1 rounded-lg w-full h-11 border border-border-strong">
+                  <div className="grid grid-cols-3 gap-1 bg-surface-subtle p-1 rounded-lg w-full h-11 border border-border-strong">
                     {[
                       { label: t("indoorPlacement", lang), value: "Drinnen" },
                       { label: t("outdoorOpen", lang), value: "Draußen" },
@@ -640,8 +681,14 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
                       <button
                         key={p.value}
                         type="button"
-                        onClick={() => setFormData({ ...formData, placement: p.value })}
-                        className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                        onClick={() =>
+                          setFormData({
+                            ...formData,
+                            placement: p.value,
+                            locationType: p.value === "Drinnen" ? "INDOOR" : "OUTDOOR",
+                          })
+                        }
+                        className={`px-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer truncate ${
                           formData.placement === p.value
                             ? "bg-surface shadow-xs text-brand font-bold"
                             : "text-text-secondary hover:text-foreground"
@@ -655,89 +702,52 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
 
                 {/* Right: Raum (Location) */}
                 <div className="space-y-1.5">
-                  <div className="h-5 flex items-center">
+                  <div className="h-5 flex items-center gap-1.5">
                     <label className="text-xs font-bold text-text-primary leading-none">
                       {t("rooms", lang)} *
                     </label>
+                    <InfoTooltip
+                      align="right"
+                      text={
+                        lang === "de"
+                          ? "Ordnet deine Pflanze einem Raum oder Bereich zu. Neue Räume kannst du unter Einstellungen → Räume anlegen."
+                          : "Assigns your plant to a room or area. You can create new rooms in Settings → Locations & Rooms."
+                      }
+                    />
                   </div>
-                  {addingLocation ? (
-                    <div className="flex gap-1.5">
-                      <input
-                        type="text"
-                        value={newLocationName}
-                        onChange={(e) => setNewLocationName(e.target.value)}
-                        placeholder={lang === "de" ? "Neuer Raum..." : "New Room..."}
-                        className="flex-1 h-11 bg-surface border border-border-strong rounded-lg px-3.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all placeholder:text-text-muted"
-                        autoFocus
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            handleCreateLocationInline();
-                          } else if (e.key === "Escape") {
-                            setAddingLocation(false);
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={handleCreateLocationInline}
-                        disabled={savingLocation || !newLocationName.trim()}
-                        className="h-11 px-3.5 rounded-lg bg-brand text-white hover:bg-brand-hover transition-colors shrink-0 flex items-center justify-center disabled:opacity-50 cursor-pointer shadow-xs"
-                        title={t("add", lang)}
-                      >
-                        {savingLocation ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAddingLocation(false)}
-                        className="h-11 px-3 rounded-lg bg-surface-subtle border border-border-strong hover:bg-surface text-text-secondary transition-colors shrink-0 flex items-center justify-center cursor-pointer"
-                        title={t("close", lang)}
-                      >
-                        <X size={16} />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex gap-1.5">
-                      <select
-                        required
-                        className="flex-1 h-11 bg-surface border border-border-strong rounded-lg px-3.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all cursor-pointer"
-                        value={formData.locationId}
-                        onChange={(e) => setFormData({ ...formData, locationId: e.target.value })}
-                      >
-                        <option value="" disabled>
-                          {lang === "de" ? "Raum wählen..." : "Select Room..."}
-                        </option>
-                        {locations.map((loc) => (
-                          <option key={loc.id} value={loc.id}>
-                            {loc.name}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => setAddingLocation(true)}
-                        className="w-11 h-11 rounded-lg bg-surface-subtle border border-border-strong hover:border-brand hover:text-brand flex items-center justify-center text-text-secondary transition-all shrink-0 cursor-pointer"
-                        title={lang === "de" ? "Neuen Raum anlegen" : "Add new room"}
-                      >
-                        <Plus size={18} />
-                      </button>
-                    </div>
+                  <select
+                    required
+                    className="w-full h-11 bg-surface border border-border-strong rounded-lg px-3.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all cursor-pointer"
+                    value={formData.locationId}
+                    onChange={(e) => setFormData({ ...formData, locationId: e.target.value })}
+                  >
+                    <option value="" disabled>
+                      {lang === "de" ? "Raum wählen..." : "Select Room..."}
+                    </option>
+                    {locations.map((loc) => (
+                      <option key={loc.id} value={loc.id}>
+                        {loc.name}
+                      </option>
+                    ))}
+                  </select>
+                  {locations.length === 0 && (
+                    <p className="text-[11px] text-text-muted px-0.5">
+                      {lang === "de" ? "Noch kein Raum vorhanden – " : "No rooms yet — "}
+                      <Link href="/settings" onClick={onCancel} className="text-brand font-semibold hover:underline">
+                        {lang === "de" ? "in den Einstellungen anlegen" : "create one in Settings"}
+                      </Link>
+                    </p>
                   )}
                 </div>
               </div>
 
               {/* Klassifizierung (Bündig auf voller Formularbreite) */}
               <div className="space-y-1.5">
-                <div className="h-5 flex items-center gap-1.5 group relative">
+                <div className="h-5 flex items-center gap-1.5">
                   <label className="text-xs font-bold text-text-primary leading-none">
                     {t("classification", lang)} *
                   </label>
-                  <div className="relative flex items-center cursor-help">
-                    <Info size={14} className="text-text-muted hover:text-brand transition-colors" />
-                    <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 p-2 bg-neutral-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all pointer-events-none z-50 text-center shadow-lg border border-neutral-800">
-                      {t("classificationTooltip", lang)}
-                    </div>
-                  </div>
+                  <InfoTooltip align="left" text={t("classificationTooltip", lang)} />
                 </div>
 
                 <div className="flex bg-surface-subtle p-1 rounded-lg w-full h-11 border border-border-strong">
@@ -759,12 +769,175 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
               </div>
             </div>
 
-            {/* 4. Care Intervals Box (Care Colors & Einheitliche Terminologie: Bekämpfen statt Prüfen) */}
+            {/* 4. Optionale Botanik-, Licht-, Klima- & Pflegehinweise */}
+            <div className="rounded-xl border border-border-hairline bg-surface-subtle/50 overflow-visible">
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <button
+                    type="button"
+                    aria-expanded={showClimateDetails}
+                    onClick={() => setShowClimateDetails((prev) => !prev)}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-text-primary hover:text-brand transition-colors cursor-pointer text-left"
+                  >
+                    <Sun size={14} className="text-care-sun shrink-0" aria-hidden="true" />
+                    <span>
+                      {lang === "de"
+                        ? "Licht, Klima & Gießhinweis (optional)"
+                        : "Light, Climate & Care Details (optional)"}
+                    </span>
+                    <ChevronDown
+                      size={15}
+                      aria-hidden="true"
+                      className={`text-text-muted transition-transform duration-200 ${
+                        showClimateDetails ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  <InfoTooltip
+                    align="left"
+                    text={
+                      lang === "de"
+                        ? "Falls deine Pflanze nicht über die Vorlagensuche gefunden wurde (oder auf dem Pflanzenstecker genauere Angaben stehen), kannst du hier Lichtbedarf, Temperaturbereich, Luftfeuchtigkeit und Gießhinweise manuell eintragen – statt Standardwerte zu raten."
+                        : "If no template matched your plant (or you have care tag specs), enter light level, temperature range, humidity, and watering notes manually here so the details view shows your real values."
+                    }
+                  />
+                </div>
+                {(lightTier || formData.minTemp || formData.maxTemp || formData.minHumidity || formData.wateringInfo) && (
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-brand/10 text-brand shrink-0">
+                    {lang === "de" ? "Ausgefüllt" : "Filled"}
+                  </span>
+                )}
+              </div>
+
+              {showClimateDetails && (
+                <div className="px-4 pb-4 pt-1 space-y-3">
+                  {/* Lichtbedarf (4 Stufen) */}
+                  <div className="space-y-1.5">
+                    <div className="h-5 flex items-center gap-1.5">
+                      <Sun size={12} className="text-care-sun shrink-0" aria-hidden="true" />
+                      <label id="plant-sunlight-label" className="text-[11px] font-bold text-text-secondary leading-none">
+                        {t("sunlight", lang)}
+                      </label>
+                      <InfoTooltip
+                        align="left"
+                        text={
+                          lang === "de"
+                            ? "Wird bei Auswahl einer Art/Vorlage automatisch gesetzt. Falls deine Pflanze nicht in der Datenbank gefunden wurde (oder an einem anderen Platz steht), kannst du den Lichtbedarf hier frei für deine Übersicht eintragen."
+                            : "Pre-filled when choosing a template. If your plant was not found in the database (or sits in a different spot), you can record its light needs here for your own reference."
+                        }
+                      />
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-labelledby="plant-sunlight-label"
+                      className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-surface p-1 rounded-lg w-full border border-border-strong"
+                    >
+                      {SUNLIGHT_TIERS.map((tierVal) => {
+                        const isSelected = lightTier === tierVal;
+                        return (
+                          <button
+                            key={tierVal}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => handleSelectLightTier(tierVal)}
+                            className={`min-h-[44px] sm:min-h-[36px] px-2 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                              isSelected
+                                ? "bg-surface-subtle shadow-xs text-brand font-bold"
+                                : "text-text-secondary hover:text-foreground"
+                            }`}
+                          >
+                            {t(tierVal, lang)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-bold text-text-secondary flex items-center gap-1">
+                        <Thermometer size={12} className="text-emerald-500" aria-hidden="true" />
+                        <span>{lang === "de" ? "Min. Temp. (°C)" : "Min Temp (°C)"}</span>
+                      </label>
+                      <input
+                        type="number"
+                        min={-30}
+                        max={60}
+                        value={formData.minTemp}
+                        onChange={(e) => setFormData({ ...formData, minTemp: e.target.value })}
+                        placeholder={lang === "de" ? "z. B. 16" : "e.g. 16"}
+                        className="w-full h-10 bg-surface border border-border-strong rounded-lg px-3 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 tabular transition-all placeholder:text-text-muted"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-bold text-text-secondary flex items-center gap-1">
+                        <Thermometer size={12} className="text-emerald-500" aria-hidden="true" />
+                        <span>{lang === "de" ? "Max. Temp. (°C)" : "Max Temp (°C)"}</span>
+                      </label>
+                      <input
+                        type="number"
+                        min={-30}
+                        max={60}
+                        value={formData.maxTemp}
+                        onChange={(e) => setFormData({ ...formData, maxTemp: e.target.value })}
+                        placeholder={lang === "de" ? "z. B. 26" : "e.g. 26"}
+                        className="w-full h-10 bg-surface border border-border-strong rounded-lg px-3 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 tabular transition-all placeholder:text-text-muted"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-bold text-text-secondary flex items-center gap-1">
+                        <CloudRain size={12} className="text-care-water" aria-hidden="true" />
+                        <span>{lang === "de" ? "Min. Luftfeuchte (%)" : "Min Humidity (%)"}</span>
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={formData.minHumidity}
+                        onChange={(e) => setFormData({ ...formData, minHumidity: e.target.value })}
+                        placeholder={lang === "de" ? "z. B. 50" : "e.g. 50"}
+                        className="w-full h-10 bg-surface border border-border-strong rounded-lg px-3 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 tabular transition-all placeholder:text-text-muted"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold text-text-secondary flex items-center gap-1">
+                      <Droplet size={12} className="text-care-water" aria-hidden="true" />
+                      <span>{lang === "de" ? "Gieß- & Substrathinweis" : "Watering & Soil Note"}</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.wateringInfo}
+                      onChange={(e) => setFormData({ ...formData, wateringInfo: e.target.value })}
+                      placeholder={
+                        lang === "de"
+                          ? "z. B. Obere 3 cm antrocknen lassen, lockeres Substrat"
+                          : "e.g. Let top 3 cm dry out, airy potting mix"
+                      }
+                      className="w-full h-10 bg-surface border border-border-strong rounded-lg px-3 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all placeholder:text-text-muted"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 5. Care Intervals Box (Care Colors & Einheitliche Terminologie: Bekämpfen statt Prüfen) */}
             <div className="space-y-2 bg-surface-subtle/60 p-4 rounded-xl border border-border-hairline">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-text-primary">
-                  {lang === "de" ? "Pflegeroutinen & Intervalle (in Tagen)" : "Care Routines & Intervals (in days)"}
-                </span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-text-primary">
+                    {lang === "de" ? "Pflegeroutinen & Intervalle (in Tagen)" : "Care Routines & Intervals (in days)"}
+                  </span>
+                  <InfoTooltip
+                    align="left"
+                    text={
+                      lang === "de"
+                        ? "Das Gießintervall ist ein Pflichtfeld. Düngen, Schädlingsschutz und Pilzschutz sind optional und bleiben einfach leer, wenn nicht benötigt."
+                        : "Watering interval is required. Fertilizing, pest care, and fungus protection are optional — leave blank if unused."
+                    }
+                  />
+                </div>
                 <span className="text-[10px] text-text-muted">
                   {lang === "de" ? "Individuell anpassbar" : "Customizable"}
                 </span>
@@ -837,11 +1010,21 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
               </div>
             </div>
 
-            {/* 5. Persönliche Notizen & Schnitt */}
+            {/* 6. Persönliche Notizen & Schnitt */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-text-primary">
-                {t("notes", lang)}
-              </label>
+              <div className="h-5 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-text-primary leading-none">
+                  {t("notes", lang)}
+                </label>
+                <InfoTooltip
+                  align="left"
+                  text={
+                    lang === "de"
+                      ? "Freier Platz für eigene Beobachtungen, Substrat-Mischung oder Rückschnitt-Hinweise."
+                      : "Free-form notes for your own observations, soil mix, or pruning tips."
+                  }
+                />
+              </div>
               <textarea
                 className="w-full bg-surface border border-border-strong rounded-lg px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all min-h-[90px] placeholder:text-text-muted"
                 value={formData.notes}
@@ -857,23 +1040,28 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-border-hairline bg-surface flex justify-end items-center gap-3">
-          <button
-            type="button"
-            onClick={onCancel}
-            disabled={loading}
-            className="h-11 px-5 rounded-lg font-semibold text-xs text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
-          >
-            {t("close", lang)}
-          </button>
-          <button
-            form="plant-form"
-            type="submit"
-            disabled={loading}
-            className="h-11 px-6 rounded-lg font-bold text-xs bg-brand text-white hover:bg-brand-hover shadow-xs active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
-          >
-            {loading ? <Loader2 size={16} className="animate-spin" /> : t("save", lang)}
-          </button>
+        <div className="p-4 border-t border-border-hairline bg-surface flex justify-between items-center gap-3">
+          <span className="text-[11px] text-text-muted">
+            {lang === "de" ? "* Pflichtfeld" : "* Required"}
+          </span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={loading}
+              className="h-11 px-5 rounded-lg font-semibold text-xs text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
+            >
+              {t("close", lang)}
+            </button>
+            <button
+              form="plant-form"
+              type="submit"
+              disabled={loading}
+              className="h-11 px-6 rounded-lg font-bold text-xs bg-brand text-white hover:bg-brand-hover shadow-xs active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <Loader2 size={16} className="animate-spin" /> : t("save", lang)}
+            </button>
+          </div>
         </div>
       </div>
     </div>

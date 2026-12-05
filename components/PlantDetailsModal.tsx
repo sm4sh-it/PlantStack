@@ -39,6 +39,7 @@ import { cropsData } from "@/lib/crops";
 import { getDaysLeft } from "@/lib/plantCare";
 import { compressImageForUpload } from "@/lib/imageClient";
 import { copyToClipboard } from "@/lib/clipboard";
+import { normalizeCanonicalSunlightTier } from "@/lib/sunlight";
 
 type PlantDetailsModalProps = {
   plant: Plant & { location?: Location };
@@ -423,18 +424,8 @@ export default function PlantDetailsModal({
       <div className="flex items-center gap-2 text-xs text-text-muted mt-1.5 flex-wrap">
         <div className="flex items-center gap-1.5">
           <Globe size={13} className="text-brand shrink-0" />
-          <span>{(plant as any).origin || extraInfo?.origin || (lang === "de" ? "Tropisch / Zimmerpflanze" : "Houseplant")}</span>
+          <span>{extraInfo?.origin || (plant as any).origin || (lang === "de" ? "Tropisch / Zimmerpflanze" : "Houseplant")}</span>
         </div>
-        {extraInfo?.pet_toxic === false && (
-          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1" title={extraInfo?.toxicity_notes || "Ungiftig für Katzen & Hunde"}>
-            🐾 {lang === "de" ? "Tierfreundlich" : "Pet safe"}
-          </span>
-        )}
-        {extraInfo?.pet_toxic === true && (
-          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1" title={extraInfo?.toxicity_notes || "Giftig für Haustiere"}>
-            ⚠️ {lang === "de" ? "Giftig für Haustiere" : "Toxic to pets"}
-          </span>
-        )}
       </div>
     </div>
   );
@@ -634,45 +625,68 @@ export default function PlantDetailsModal({
 
   // 5. Botanische Hinweise (Vereinte Standort-, Klima- & Pflegehinweise ohne Button-Optik und ohne Duplikate)
   const renderBotanical = () => {
+    const currentSunlightInfo = plantData.sunlightInfo ?? plant.sunlightInfo;
+    const canonicalSunlightTier = normalizeCanonicalSunlightTier(currentSunlightInfo);
     const isLegacyOpbSunlight = Boolean(
-      plant.sunlightInfo &&
-        (plant.sunlightInfo.includes("Lux") || plant.sunlightInfo.includes("°C"))
+      currentSunlightInfo &&
+        (currentSunlightInfo.includes("Lux") || currentSunlightInfo.includes("°C"))
     );
-    const isRawSunlightEnum = ["full_sun", "partial_shade", "shade"].includes(
-      plant.sunlightInfo || ""
+    const isRawSunlightEnum = canonicalSunlightTier !== null;
+    const isOverriddenCatalogTier = Boolean(
+      canonicalSunlightTier &&
+        extraInfo?.sunlight &&
+        canonicalSunlightTier !== extraInfo.sunlight
     );
-    const hasLuxRange = Boolean(extraInfo?.min_light_lux && extraInfo?.max_light_lux);
+    const hasLuxRange = Boolean(
+      !isOverriddenCatalogTier &&
+        extraInfo?.min_light_lux &&
+        extraInfo?.max_light_lux
+    );
     const lightSpecValue = hasLuxRange
       ? `${extraInfo.min_light_lux.toLocaleString()}–${extraInfo.max_light_lux.toLocaleString()} Lux`
-      : extraInfo?.min_light_lux
+      : !isOverriddenCatalogTier && extraInfo?.min_light_lux
         ? `> ${extraInfo.min_light_lux.toLocaleString()} Lux`
-        : isRawSunlightEnum
-          ? t(plant.sunlightInfo as any, lang as Locale)
-          : !isLegacyOpbSunlight && plant.sunlightInfo && plant.sunlightInfo.length <= 24
-            ? plant.sunlightInfo
-            : lang === "de"
-              ? "Hell, indirekt"
-              : "Bright, indirect";
+        : canonicalSunlightTier
+          ? t(canonicalSunlightTier, lang as Locale)
+          : !isLegacyOpbSunlight && currentSunlightInfo && currentSunlightInfo.length <= 24
+            ? currentSunlightInfo
+            : "—";
 
     // Nur vollständige Licht-/Standortbeschreibung anzeigen, wenn sie nicht bereits 1:1 im Spec-Wert steht
     const descriptiveSunlight =
-      plant.sunlightInfo &&
+      currentSunlightInfo &&
       !isLegacyOpbSunlight &&
       !isRawSunlightEnum &&
-      plant.sunlightInfo !== lightSpecValue
-        ? plant.sunlightInfo
-        : isRawSunlightEnum && hasLuxRange
-          ? t(plant.sunlightInfo as any, lang as Locale)
+      currentSunlightInfo !== lightSpecValue
+        ? currentSunlightInfo
+        : canonicalSunlightTier && hasLuxRange
+          ? t(canonicalSunlightTier, lang as Locale)
           : null;
 
+    const currentWateringInfo = plantData.wateringInfo ?? plant.wateringInfo;
     const hasSoilRange = Boolean(extraInfo?.min_soil_moist && extraInfo?.max_soil_moist);
     const isLegacyOpbWatering = Boolean(
-      plant.wateringInfo &&
+      currentWateringInfo &&
         hasSoilRange &&
-        plant.wateringInfo.includes(String(extraInfo.min_soil_moist))
+        currentWateringInfo.includes(String(extraInfo.min_soil_moist))
     );
     const descriptiveWatering =
-      plant.wateringInfo && !isLegacyOpbWatering ? plant.wateringInfo : null;
+      currentWateringInfo && !isLegacyOpbWatering ? currentWateringInfo : null;
+
+    const resolvedMinTemp = (plantData.minTemp ?? plant.minTemp) ?? extraInfo?.min_temp;
+    const resolvedMaxTemp = (plantData.maxTemp ?? plant.maxTemp) ?? extraInfo?.max_temp;
+    const tempSpecValue =
+      resolvedMinTemp != null && resolvedMaxTemp != null
+        ? `${resolvedMinTemp}–${resolvedMaxTemp} °C`
+        : resolvedMinTemp != null
+          ? `≥ ${resolvedMinTemp} °C`
+          : resolvedMaxTemp != null
+            ? `≤ ${resolvedMaxTemp} °C`
+            : "—";
+
+    const resolvedMinHumidity = (plantData.minHumidity ?? plant.minHumidity) ?? extraInfo?.min_env_humid;
+    const humiditySpecValue =
+      resolvedMinHumidity != null ? `> ${resolvedMinHumidity} %` : "—";
 
     const soilOrWaterSpecLabel = hasSoilRange
       ? lang === "de"
@@ -710,9 +724,7 @@ export default function PlantDetailsModal({
               <span>{t("temperature", lang)}</span>
             </dt>
             <dd className="text-xs font-semibold text-text-primary tabular">
-              {extraInfo?.min_temp !== undefined && extraInfo?.max_temp !== undefined
-                ? `${extraInfo.min_temp}–${extraInfo.max_temp} °C`
-                : "18–24 °C"}
+              {tempSpecValue}
             </dd>
           </div>
 
@@ -722,7 +734,7 @@ export default function PlantDetailsModal({
               <span>{t("humidity", lang)}</span>
             </dt>
             <dd className="text-xs font-semibold text-text-primary tabular">
-              {extraInfo?.min_env_humid ? `> ${extraInfo.min_env_humid} %` : "> 50 %"}
+              {humiditySpecValue}
             </dd>
           </div>
 
