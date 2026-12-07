@@ -336,6 +336,9 @@ export async function POST(req: NextRequest) {
           });
         }
 
+        const importedHasHistory =
+          Boolean(data.config?.hasEverCreatedPlant) || data.plants.length > 0;
+
         if (data.config) {
           const importedFactor = snapSeasonalFactor(
             data.config.winterDormancyFactor,
@@ -362,6 +365,7 @@ export async function POST(req: NextRequest) {
               winterDormancyFactor: importedFactor,
               winterDormancyScope: importedScope,
               winterDormancyPauseFertilizer: importedPauseFert,
+              hasEverCreatedPlant: importedHasHistory,
             },
             create: {
               id: 1,
@@ -375,7 +379,14 @@ export async function POST(req: NextRequest) {
               winterDormancyFactor: importedFactor,
               winterDormancyScope: importedScope,
               winterDormancyPauseFertilizer: importedPauseFert,
+              hasEverCreatedPlant: importedHasHistory,
             },
+          });
+        } else if (importedHasHistory) {
+          await tx.appConfig.upsert({
+            where: { id: 1 },
+            update: { hasEverCreatedPlant: true },
+            create: { id: 1, hasEverCreatedPlant: true },
           });
         }
       });

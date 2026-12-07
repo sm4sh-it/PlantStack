@@ -153,6 +153,12 @@ export async function POST(req: NextRequest) {
       }
     });
 
+    await prisma.appConfig.upsert({
+      where: { id: 1 },
+      update: { hasEverCreatedPlant: true },
+      create: { id: 1, hasEverCreatedPlant: true },
+    });
+
     return NextResponse.json(plant);
   } catch (error) {
     console.error(error);

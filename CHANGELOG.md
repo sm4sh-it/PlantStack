@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.9.7] - 2026-12-07
+### Added
+- **Returning-User Empty State & Persistent Plant History (`prisma/schema.prisma`, `app/api/plants/route.ts`, `app/api/settings/route.ts`, `app/api/backup/import/route.ts`, `app/page.tsx`, `lib/i18n.ts`)**: Added `AppConfig.hasEverCreatedPlant` plus `archivedCount` and `hasPlantHistory` detection in `GET /api/settings`, distinguishing true first-time setups (with a calm hint to Settings and Help) from empty dashboards after archiving or deleting plants (including a direct link to `/archive` when archived plants exist).
+- **17 Additional Offline Houseplants (`lib/houseplants.ts`)**: Expanded the built-in houseplant catalog with new Philodendron/Thaumatophyllum, Anthurium, Agave, Caladium, Alocasia, Ficus, Macodes, Gynura, and Acer entries.
+
+### Changed & Improved
+- **Tabbed Help Center & Typography Upgrade (`components/HelpTabs.tsx`, `app/help/page.tsx`)**: Replaced the long single-page layout on `/help` with 4 accessible ARIA tabs (*Setup & Plants*, *Daily Care & Diary*, *Backup & Security*, *Home Assistant & API*) supporting keyboard arrow navigation and deep-link hashes (`#setup`, `#plants`, `#care`, `#backup-security`, `#home-assistant`), upgraded body copy from `text-xs` to readable `text-[15px]`/`text-base` prose, added a 3-mode placement comparison and shortcut reference, and updated seasonal care docs to reflect the 5 percentage step buttons.
+- **Settings-First Onboarding Modal (`components/OnboardingModal.tsx`, `lib/i18n.ts`)**: Updated onboarding copy to reflect the built-in offline catalog and automatic default room, guiding new users to configure Settings first, and fixed dark-mode button/header contrast (`text-text-onBrand`) and 44 px touch targets.
+- **Open Plantbook Interval & Light Derivation (`lib/openplantbook.ts`, `app/api/openplantbook/detail/route.ts`)**: Added `enrichOpenPlantbookDetail` to derive practical sunlight tiers, watering intervals, and fertilizer cadences from Open Plantbook Lux, soil moisture, and EC ranges.
+
 ## [3.9.6] - 2026-12-05
 ### Added
 - **Optional Light, Climate & Watering Details (`prisma/schema.prisma`, `components/PlantForm.tsx`, `components/PlantDetailsModal.tsx`, `lib/plantCare.ts`, `/api/plants`, `/api/backup/import`)**: Combined the optional 4-tier sunlight selector (*Shade*, *Partial Shade*, *Bright, indirect*, *Full Sun*) with manual `minTemp`, `maxTemp`, `minHumidity`, and custom watering/substrate notes (`wateringInfo`) inside a collapsible *Light, Climate & Care Details (optional)* panel. Template selections pre-fill these values, and `PlantDetailsModal` prioritizes real user or catalog data instead of guessing defaults (`18–24 °C`, `> 50 %`, `Bright, indirect`), showing `—` when unset.

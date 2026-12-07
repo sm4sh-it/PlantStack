@@ -928,6 +928,193 @@ export const houseplantsData: Houseplant[] = [
     origin: { de: "Kolumbien (Tropischer Regenwald)", en: "Colombia (Tropical Rainforest)" }
   },
   {
+    id: "houseplant_philodendron_lickety_split",
+    name: { de: "Philodendron 'Lickety Split'", en: "Philodendron 'Lickety Split'" },
+    scientificName: "Thaumatophyllum bipinnatifidum 'Lickety Split'",
+    synonyms: [
+      "Lickety Split",
+      "Philodendron Lickety Split",
+      "Thaumatophyllum Lickety Split",
+      "Thaumatophyllum bipinnatifidum",
+      "Philodendron selloum",
+      "Baum-Philodendron",
+      "Philodendron"
+    ],
+    category: "aroid",
+    watering_interval_days: 7,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht – fördert kompakten Wuchs und die tief geschlitzten Blätter. Verträgt auch Halbschatten, wächst dann aber langsamer; keine pralle Mittagssonne.",
+      en: "Bright indirect light promotes dense, deeply lobed leaves; adapts to medium light, avoid harsh midday sun."
+    },
+    watering_text: {
+      de: "Obere 3-5 cm des Substrats gut antrocknen lassen, dann durchdringend gießen. Staunässe führt schnell zu Wurzelfäule.",
+      en: "Allow top 3-5 cm of soil to dry out between waterings; sensitive to soggy roots."
+    },
+    min_temp: 16,
+    max_temp: 28,
+    min_env_humid: 50,
+    min_soil_moist: 25,
+    max_soil_moist: 55,
+    min_light_lux: 1800,
+    max_light_lux: 8500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Wächst aufrecht und kompakt ohne Rankhilfe. Alte Außenblätter bodennah abschneiden.",
+      en: "Self-heading upright growth habit (no moss pole needed); remove aged outer leaves at base."
+    },
+    propagation: {
+      de: "Abtrennen von Seitensprossen/Basalkindeln mit eigenen Wurzeln beim Umtopfen.",
+      en: "Separate rooted basal offsets during repotting."
+    },
+    origin: { de: "Kulturform (Ursprung Südamerika)", en: "Cultivar (Native to South America)" }
+  },
+  {
+    id: "houseplant_philodendron_xanadu",
+    name: { de: "Philodendron 'Xanadu'", en: "Philodendron 'Xanadu'" },
+    scientificName: "Thaumatophyllum xanadu",
+    synonyms: [
+      "Xanadu",
+      "Philodendron Xanadu",
+      "Thaumatophyllum xanadu",
+      "Zwerg-Baum-Philodendron",
+      "Philodendron"
+    ],
+    category: "aroid",
+    watering_interval_days: 7,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht für dichten, buschigen Wuchs mit vielen gelappten Blättern. Keine grelle Nachmittagssonne.",
+      en: "Bright indirect light keeps dense, deeply lobed foliage compact; avoid harsh afternoon sun."
+    },
+    watering_text: {
+      de: "Obere 3-4 cm Erde zwischen den Wassergaben abtrocknen lassen. Staunässe meiden.",
+      en: "Allow top 3-4 cm of soil to dry out between waterings; avoid standing water."
+    },
+    min_temp: 15,
+    max_temp: 28,
+    min_env_humid: 50,
+    min_soil_moist: 25,
+    max_soil_moist: 55,
+    min_light_lux: 1500,
+    max_light_lux: 8000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Bleibt kompakt und buschig ohne Rankstab; nur gelbe untere Blätter am Ansatz entfernen.",
+      en: "Compact mounding habit without a trellis; trim only yellowed lower leaves at base."
+    },
+    propagation: {
+      de: "Teilung mehrtriebiger Wurzelballen oder Abtrennen von Seitentrieben beim Umtopfen.",
+      en: "Divide multi-stem clumps or separate basal pups during repotting."
+    },
+    origin: { de: "Brasilien (Kulturform)", en: "Brazil (Cultivar)" }
+  },
+  {
+    id: "houseplant_philodendron_imperial_red",
+    name: { de: "Philodendron 'Imperial Red'", en: "Philodendron 'Imperial Red'" },
+    scientificName: "Philodendron erubescens 'Imperial Red'",
+    synonyms: [
+      "Imperial Red",
+      "Philodendron Imperial Red",
+      "Roter Philodendron",
+      "Philodendron erubescens Imperial Red",
+      "Philodendron"
+    ],
+    category: "aroid",
+    watering_interval_days: 7,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht – wichtig, damit die neuen Blätter intensiv weinrot bis bordeauxrot austreiben. Keine pralle Mittagssonne.",
+      en: "Bright indirect light preserves vivid burgundy and wine-red new foliage; avoid direct midday sun."
+    },
+    watering_text: {
+      de: "Obere 2-4 cm des lockeren Aroid-Substrats trocknen lassen, dann gründlich gießen. Im Winter etwas sparsamer.",
+      en: "Allow top 2-4 cm of chunky aroid mix to dry between waterings; reduce slightly in winter."
+    },
+    min_temp: 18,
+    max_temp: 27,
+    min_env_humid: 50,
+    min_soil_moist: 25,
+    max_soil_moist: 55,
+    min_light_lux: 1800,
+    max_light_lux: 8000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (calcium oxalate crystals)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Selbsttragende Rosette ohne Rankhilfe. Alte Außenblätter am Ansatz sauber abschneiden.",
+      en: "Self-heading rosette; cleanly remove aged outer leaves at the base."
+    },
+    propagation: {
+      de: "Seitentriebe abtrennen oder Kopfstecklinge im Wasserglas bewurzeln.",
+      en: "Separate basal offshoots or root stem cuttings in water."
+    },
+    origin: { de: "Kulturform (Ursprung Kolumbien)", en: "Cultivar (Native to Colombia)" }
+  },
+  {
+    id: "houseplant_philodendron_micans",
+    name: { de: "Samt-Philodendron 'Micans'", en: "Velvet Leaf Philodendron (Philodendron micans)" },
+    scientificName: "Philodendron hederaceum 'Micans'",
+    synonyms: [
+      "Micans",
+      "Philodendron Micans",
+      "Philodendron micans",
+      "Samt-Philodendron",
+      "Velvet Leaf Philodendron",
+      "Philodendron"
+    ],
+    category: "aroid",
+    watering_interval_days: 7,
+    fertilizer_interval_days: 21,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht für schimmerndes bronze-grünes Samtlaub. Direkte Sonne verbrennt die zarten Samtblätter.",
+      en: "Bright indirect light keeps iridescent bronze-green velvet sheen; direct sun scorches delicate leaves."
+    },
+    watering_text: {
+      de: "Obere 2-3 cm des lockeren Substrats abtrocknen lassen, dann durchdringend wässern. Staunässe meiden.",
+      en: "Allow top 2-3 cm of chunky mix to dry between waterings; avoid soggy soil."
+    },
+    min_temp: 18,
+    max_temp: 27,
+    min_env_humid: 55,
+    min_soil_moist: 25,
+    max_soil_moist: 55,
+    min_light_lux: 1200,
+    max_light_lux: 6500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (calcium oxalate crystals)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Perfekt als Hängepflanze oder am Moosstab; Ranken jederzeit über einem Knoten einkürzbar.",
+      en: "Great trailing or climbing on a moss pole; trim vines above a node anytime."
+    },
+    propagation: {
+      de: "Stammstecklinge mit Knoten bewurzeln extrem leicht im Wasserglas.",
+      en: "Single-node stem cuttings root very easily in water."
+    },
+    origin: { de: "Mittelamerika & Karibik", en: "Central America & Caribbean" }
+  },
+  {
     id: "houseplant_alocasia_amazonica",
     name: { de: "Skelettblatt-Alokasie (Polly)", en: "Alocasia Amazonica (Polly)" },
     scientificName: "Alocasia x amazonica",
@@ -1200,6 +1387,56 @@ export const houseplantsData: Houseplant[] = [
     origin: { de: "Philippinen (Luzon)", en: "Philippines (Luzon)" }
   },
   {
+    id: "houseplant_alocasia_frydek_variegata",
+    name: { de: "Alocasia 'Frydek' Variegata", en: "Variegated Frydek Alocasia (Alocasia micholitziana 'Frydek' Variegata)" },
+    scientificName: "Alocasia micholitziana 'Frydek' Variegata",
+    synonyms: [
+      "Alocasia Frydek Variegata",
+      "Frydek Variegata",
+      "Alocasia micholitziana Variegata",
+      "Panaschierte Frydek",
+      "Panaschierte Samt-Alokasie",
+      "Variegated Frydek",
+      "Alocasia Frydek",
+      "Alokasie",
+      "Alocasia"
+    ],
+    category: "aroid",
+    watering_interval_days: 6,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Sehr helles, indirektes Licht – durch den hohen Weißanteil (weniger Chlorophyll) braucht sie deutlich mehr Licht als die grüne Frydek, aber keine pralle Mittagssonne (Verbrennungsgefahr weißer Blattstellen).",
+      en: "Very bright indirect light — needs noticeably more light than the standard green Frydek due to white chlorophyll-free sectors, while avoiding harsh midday sun."
+    },
+    watering_text: {
+      de: "Gleichmäßig leicht feucht in sehr luftigem Aroid-Substrat (obere 25–35 % antrocknen lassen). Sowohl Staunässe als auch Trockenstress und trockene Luft lassen weiße Blattpartien schnell braun werden; im Winter deutlich sparsamer gießen.",
+      en: "Allow top 25–35% of chunky, airy aroid mix to dry before watering with filtered water. Both overwatering and dry conditions quickly brown white sectors; reduce watering in winter."
+    },
+    min_temp: 18,
+    max_temp: 29,
+    min_env_humid: 65,
+    min_soil_moist: 30,
+    max_soil_moist: 58,
+    min_light_lux: 2200,
+    max_light_lux: 8500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle verursachen Schleimhautreizungen).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals)."
+    },
+    difficulty: "hard",
+    pruning: {
+      de: "Braune/vergilbte Außenblätter erst entfernen, wenn die Pflanze sie komplett eingezogen hat. Rein weiße Blätter kosten Energie, können aber belassen werden, solange sie vital sind.",
+      en: "Remove yellowed outer leaves only after fully spent; avoid cutting stems while still green."
+    },
+    propagation: {
+      de: "Tochterknöllchen (Corms) beim Umtopfen ernten und in feuchtem Sphagnum-Moos oder Perlit bei hoher Luftfeuchte (75–85 %) vorziehen.",
+      en: "Harvest corms during repotting and sprout in damp sphagnum moss or perlite at high humidity (75–85%)."
+    },
+    origin: { de: "Kulturform (Ursprung Philippinen / Luzon)", en: "Cultivar (Native to Philippines / Luzon)" }
+  },
+  {
     id: "houseplant_syngonium_podophyllum",
     name: { de: "Purpurtute (Pfeilblatt)", en: "Arrowhead Plant (Syngonium)" },
     scientificName: "Syngonium podophyllum",
@@ -1318,6 +1555,108 @@ export const houseplantsData: Houseplant[] = [
       en: "Root cane sections horizontally on damp substrate."
     },
     origin: { de: "Tropisches Amerika & Karibik", en: "Tropical America & Caribbean" }
+  },
+  {
+    id: "houseplant_caladium_bicolor_red",
+    name: { de: "Buntwurz / Kaladie Rot & Rosa (z. B. Red Flash)", en: "Red & Pink Caladium (Angel Wings)" },
+    scientificName: "Caladium bicolor",
+    synonyms: [
+      "Buntwurz",
+      "Kaladie",
+      "Caladium",
+      "Caladium bicolor",
+      "Caladium Red Flash",
+      "Caladium Pink Beauty",
+      "Caladium Florida Sweetheart",
+      "Engelsflügel",
+      "Angel Wings"
+    ],
+    category: "aroid",
+    watering_interval_days: 5,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Sehr helles, indirektes Licht bis sanfte Morgen-/Abendsonne. Kräftig rote und rosa Sorten (z. B. 'Red Flash', 'Florida Sweetheart') vertragen und brauchen mehr Licht als weiße Kaladien, damit die Farben leuchten und Stiele kompakt bleiben.",
+      en: "Bright indirect light with gentle morning sun. Deep red and pink cultivars ('Red Flash', 'Florida Sweetheart') tolerate and need brighter light than white varieties to keep vivid color and compact stems."
+    },
+    watering_text: {
+      de: "In der Wachstumsphase (Frühling/Sommer) gleichmäßig feucht halten, oberste 2 cm leicht antrocknen lassen; idealerweise weiches Wasser nutzen. Im Herbst ziehen die Blätter natürlich ein (Winterruhe!): dann Gießen stark reduzieren und Knolle kühl-trocken (13–16 °C) überwintern.",
+      en: "Keep evenly moist during active spring/summer growth once top 2 cm dry out. Foliage naturally dies back for fall/winter dormancy: reduce watering sharply and store the tuber nearly dry at 13–16 °C."
+    },
+    min_temp: 18,
+    max_temp: 28,
+    min_env_humid: 60,
+    min_soil_moist: 35,
+    max_soil_moist: 65,
+    min_light_lux: 1800,
+    max_light_lux: 8500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle in Blättern, Stielen und Knollen). Beim Teilen von Knollen Handschuhe tragen.",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals in foliage and tubers). Wear gloves when handling tubers."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Unscheinbare Blütenkolben meist ausbrechen, damit die Kraft in die bunten Blätter geht. Im Herbst eingezogene Stiele erst bodennah abschneiden, wenn sie ganz trocken sind.",
+      en: "Pinch off small spathe blooms to favor foliage vigor; trim collapsed stems cleanly once dry in autumn."
+    },
+    propagation: {
+      de: "Knollenteilung im Frühjahr vor dem Neuaustrieb (jedes Teilstück braucht mindestens ein sichtbares Auge/Triebknospe; Schnittflächen antrocknen lassen).",
+      en: "Divide dormant tubers in spring before sprouting, ensuring at least one eye/bud per piece and letting cuts callus."
+    },
+    origin: { de: "Tropisches Südamerika (Brasilien, Amazonas)", en: "Tropical South America (Brazil, Amazon Basin)" }
+  },
+  {
+    id: "houseplant_caladium_candidum",
+    name: { de: "Weiße Buntwurz / Kaladie 'Candidum'", en: "White Caladium 'Candidum' (White Queen)" },
+    scientificName: "Caladium bicolor 'Candidum'",
+    synonyms: [
+      "Weiße Buntwurz",
+      "Weisse Buntwurz",
+      "Caladium Candidum",
+      "Candidum",
+      "Caladium White Queen",
+      "Caladium White Christmas",
+      "Weiße Kaladie",
+      "Weisse Kaladie",
+      "Buntwurz",
+      "Kaladie",
+      "Caladium"
+    ],
+    category: "aroid",
+    watering_interval_days: 5,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Heller Halbschatten bis weiches, indirektes Licht (Ostfenster oder schattierter Platz). Die papierdünnen, fast weißen Blätter haben wenig Chlorophyll und verbrennen in direkter Sonne viel schneller als rote Sorten.",
+      en: "Bright shade to soft indirect light (east window or filtered light). Paper-thin white foliage lacks chlorophyll and scorches much faster in direct sun than red/pink varieties."
+    },
+    watering_text: {
+      de: "Von Frühling bis Spätsommer gleichmäßig feucht halten (keine Staunässe, da Knollen schnell faulen) und nicht besprühen (Flecken auf weißen Blättern). Im Herbst zieht sie vollständig ein (Ruhephase): trocken halten, Knolle bei 13–16 °C ruhen lassen und im Frühjahr neu antreiben.",
+      en: "Keep soil evenly moist in spring/summer without waterlogging; avoid misting delicate white leaves. Withhold water almost completely during autumn/winter tuber dormancy (13–16 °C) until spring sprouting."
+    },
+    min_temp: 18,
+    max_temp: 27,
+    min_env_humid: 65,
+    min_soil_moist: 35,
+    max_soil_moist: 65,
+    min_light_lux: 1200,
+    max_light_lux: 5500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle in allen Pflanzenteilen und Knollen).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals in all plant parts and tubers)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Braun geränderte oder im Herbst vergilbte Blätter sauber bodennah abschneiden; Knolle im Topf nicht beschädigen.",
+      en: "Trim scorched or autumn-yellowed leaves cleanly at the base without disturbing the tuber."
+    },
+    propagation: {
+      de: "Teilung der Ruheknolle im Frühjahr (Teilstücke mit je mindestens einem Wachstumspunkt; vor dem Einpflanzen Schnittstellen 24 h antrocknen lassen).",
+      en: "Divide tubers in early spring with at least one growing eye per section; let cut surfaces callus for 24 h."
+    },
+    origin: { de: "Kulturform (Ursprung Tropisches Südamerika)", en: "Cultivar (Native to Tropical South America)" }
   },
 
   // ==========================================================================
@@ -1736,6 +2075,148 @@ export const houseplantsData: Houseplant[] = [
       en: "Produces numerous basal offsets (pups) easily separated when repotting."
     },
     origin: { de: "Südafrika (Ostkap)", en: "South Africa (Eastern Cape)" }
+  },
+  {
+    id: "houseplant_agave_desmettiana",
+    name: { de: "Glatte Agave (Agave desmettiana)", en: "Smooth Agave (Agave desmettiana)" },
+    scientificName: "Agave desmettiana",
+    synonyms: [
+      "Agave desmettiana",
+      "Glatte Agave",
+      "Smooth Agave",
+      "Dwarf Century Plant",
+      "Agave",
+      "Agave Variegata"
+    ],
+    category: "succulent",
+    watering_interval_days: 14,
+    fertilizer_interval_days: 45,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Sehr sonnig bis hell (Süd-/Westfenster oder sonniger Balkon im Sommer). Bunte Formen ('Variegata') vertragen im Hochsommer leichte Nachmittagsschattierung.",
+      en: "Full sun to very bright light (south/west window or sunny patio in summer); variegated forms appreciate light afternoon shade in peak heat."
+    },
+    watering_text: {
+      de: "Durchdringend gießen und Substrat danach komplett abtrocknen lassen. Durch dünnere, glatte Blätter etwas durstiger als Wüsten-Agaven; im Winter bei kühlerem Stand nur alle 4 Wochen minimal gießen.",
+      en: "Water thoroughly then let fast-draining cactus mix dry completely; water sparingly once a month in cool winter rest."
+    },
+    min_temp: 8,
+    max_temp: 32,
+    min_env_humid: 25,
+    min_soil_moist: 5,
+    max_soil_moist: 30,
+    min_light_lux: 3500,
+    max_light_lux: 30000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen und Hunde (Saponine und Oxalat-Kristalle im Pflanzensaft reizen Haut, Maul und Magen). Glatte Blattränder, aber spitzer Enddorn!",
+      en: "Toxic to cats and dogs (saponins and calcium oxalate crystals in irritating sap); spineless leaf edges, but sharp terminal spine."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Vertrocknete untere Blätter sauber am Stamm abschneiden; wegen reizendem Pflanzensaft Handschuhe tragen.",
+      en: "Trim dried lower leaves cleanly at base; wear gloves to avoid sap irritation."
+    },
+    propagation: {
+      de: "Bildet Kindel (Ableger) an der Basis und Bulbillen nach einer Blüte, die sich nach 2–3 Tagen Antrocknen in Kakteenerde einpflanzen lassen.",
+      en: "Separate basal pups, let callous 2-3 days, and pot in gritty cactus mix."
+    },
+    origin: { de: "Mexiko (Kulturform)", en: "Mexico (Cultivated)" }
+  },
+  {
+    id: "houseplant_agave_attenuata",
+    name: { de: "Schwanenhals-Agave (Agave attenuata)", en: "Fox Tail Agave (Agave attenuata)" },
+    scientificName: "Agave attenuata",
+    synonyms: [
+      "Agave attenuata",
+      "Schwanenhals-Agave",
+      "Schwanenhalsagave",
+      "Fox Tail Agave",
+      "Lion's Tail Agave",
+      "Stachellose Agave",
+      "Agave"
+    ],
+    category: "succulent",
+    watering_interval_days: 14,
+    fertilizer_interval_days: 45,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Sehr hell bis sonnig – im Zimmer am Süd-/Westfenster. Anders als harte Wüsten-Agaven bevorzugt sie im heißen Hochsommer leicht gefilterte Mittagssonne.",
+      en: "Bright light to full sun (south/west window); prefers light afternoon filtering during intense summer heat."
+    },
+    watering_text: {
+      de: "Substrat zwischen den Wassergaben gut abtrocknen lassen; Staunässe führt schnell zu Stammfäule. Im kühlen Winter (10–15 °C) fast trocken halten.",
+      en: "Allow cactus mix to dry thoroughly between waterings to prevent stem rot; keep mostly dry in cool winter."
+    },
+    min_temp: 8,
+    max_temp: 30,
+    min_env_humid: 30,
+    min_soil_moist: 5,
+    max_soil_moist: 30,
+    min_light_lux: 3000,
+    max_light_lux: 25000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Saft leicht giftig/reizend für Katzen, Hunde und Haut (Saponine & Calciumoxalate), ABER völlig ohne Stacheln und Enddorn – mechanisch sicherer als fast alle anderen Agaven.",
+      en: "Sap is mildly toxic/irritating to cats, dogs, and skin, though completely spineless and soft-tipped."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Alte, welke Unterblätter am Stamm entfernen (es entsteht mit den Jahren ein typischer kurzer Palmen-Stamm).",
+      en: "Remove yellowing lower leaves along the short developing trunk."
+    },
+    propagation: {
+      de: "Stammkindel abtrennen, Schnittstelle 3–4 Tage trocknen lassen und in mineralische Sukkulentenerde setzen.",
+      en: "Detach basal offsets, callous 3-4 days, and root in gritty succulent soil."
+    },
+    origin: { de: "Zentral-Mexiko (Jalisco)", en: "Central Mexico (Jalisco)" }
+  },
+  {
+    id: "houseplant_agave_victoriae_reginae",
+    name: { de: "Königin-Viktoria-Agave (Agave victoriae-reginae)", en: "Queen Victoria Agave (Agave victoriae-reginae)" },
+    scientificName: "Agave victoriae-reginae",
+    synonyms: [
+      "Agave victoriae-reginae",
+      "Königin-Viktoria-Agave",
+      "Koenigin-Viktoria-Agave",
+      "Queen Victoria Agave",
+      "Viktoria-Agave",
+      "Agave"
+    ],
+    category: "succulent",
+    watering_interval_days: 21,
+    fertilizer_interval_days: 60,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Vollsonnig – braucht so viel direkte Sonne wie möglich (Südfenster), damit die kompakte Kugelrosette mit den weißen Zeichnungen nicht vergeilt.",
+      en: "Full direct sun (brightest south window) to maintain the tight spherical rosette and crisp white leaf markings."
+    },
+    watering_text: {
+      de: "Extrem sparsam gießen: Erst wässern, wenn das sehr mineralische Substrat komplett durchgetrocknet ist. Im kühlen Winter (5–12 °C) praktisch trocken halten.",
+      en: "Very drought-tolerant: water deeply only when gritty mineral mix is completely dry; keep almost dry in cool winter."
+    },
+    min_temp: 5,
+    max_temp: 35,
+    min_env_humid: 20,
+    min_soil_moist: 5,
+    max_soil_moist: 20,
+    min_light_lux: 5000,
+    max_light_lux: 35000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen und Hunde durch reizenden Pflanzensaft (Saponine/Oxalate) UND extrem harte, scharfe Enddornen – außerhalb der Reichweite von Kindern und Tieren platzieren.",
+      en: "Toxic sap to cats and dogs plus very hard, needle-sharp terminal leaf spines; place well out of reach."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Wächst sehr langsam und kompakt; kein Rückschnitt außer Entfernen vollständig vertrockneter Altblätter.",
+      en: "Very slow, compact grower; remove only completely dried bottom leaves."
+    },
+    propagation: {
+      de: "Über seltene Basiskindel (vorsichtig mit festem Handschutz abtrennen) oder Aussaat.",
+      en: "From occasional basal pups (handled with thick gloves) or seeds."
+    },
+    origin: { de: "Nordost-Mexiko (Chihuahua-Wüste)", en: "Northeastern Mexico (Chihuahuan Desert)" }
   },
 
   // ==========================================================================
@@ -2243,6 +2724,56 @@ export const houseplantsData: Houseplant[] = [
       en: "Root vine cuttings with rootlets in damp moss or soil under high humidity."
     },
     origin: { de: "Ostasien (China, Japan, Vietnam)", en: "East Asia (China, Japan, Vietnam)" }
+  },
+  {
+    id: "houseplant_ficus_ginseng",
+    name: { de: "Ficus Ginseng (Bonsai-Feige)", en: "Ginseng Ficus Bonsai (Ficus microcarpa)" },
+    scientificName: "Ficus microcarpa 'Ginseng'",
+    synonyms: [
+      "Ficus Ginseng",
+      "Ficus microcarpa",
+      "Ficus microcarpa Ginseng",
+      "Ficus retusa",
+      "Lorbeerfeige",
+      "Bonsai",
+      "Ginseng Bonsai",
+      "Zimmerbonsai",
+      "Ficus"
+    ],
+    category: "ficus",
+    watering_interval_days: 6,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Sehr hell, indirektes Licht bis sanfte Morgen-/Abendsonne (Süd-/Westfenster mit Abstand oder direkt Ostfenster). Standortwechsel oder Lichtmangel quittiert er mit Blattabwurf.",
+      en: "Bright indirect light with gentle morning sun; dislikes low light, drafts, or frequent moving (causes leaf drop)."
+    },
+    watering_text: {
+      de: "Gleichmäßig leicht feucht halten: Gießen, sobald die obere 1–2 cm Schicht in der flachen Bonsaischale angetrocknet ist. Keine Staunässe im Übertopf (Wurzelfäule an der dicken Knolle!).",
+      en: "Keep evenly lightly moist; water once top 1-2 cm of shallow bonsai mix dries, draining all excess saucer water."
+    },
+    min_temp: 15,
+    max_temp: 26,
+    min_env_humid: 50,
+    min_soil_moist: 25,
+    max_soil_moist: 55,
+    min_light_lux: 2000,
+    max_light_lux: 10000,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen und Hunde laut ASPCA (weißer Milchsaft mit Ficin und Ficusin reizt Maul, Magen und Haut).",
+      en: "Toxic to cats and dogs per ASPCA (milky latex sap causes GI upset and skin irritation)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Sehr schnittverträglich: Lange Neutriebe während der Wachstumszeit regelmäßig auf 2–3 Blätter zurückschneiden, um eine dichte Bonsai-Krone zu halten.",
+      en: "Very pruning-tolerant: trim long shoots back to 2-3 leaves during active growth to keep a dense bonsai canopy."
+    },
+    propagation: {
+      de: "Abgeschnittene Zweigstecklinge bewurzeln leicht in feuchter Anzuchterde oder Wasser (bilden aber erst nach Jahren die typischen Speicherwurzeln).",
+      en: "Softwood cuttings root readily in damp soil or water."
+    },
+    origin: { de: "Tropisches Asien & Australien (Kulturform)", en: "Tropical Asia & Australia (Cultivar)" }
   },
 
   // ==========================================================================
@@ -2931,6 +3462,150 @@ export const houseplantsData: Houseplant[] = [
     origin: { de: "Kolumbien & Ecuador", en: "Colombia & Ecuador" }
   },
   {
+    id: "houseplant_anthurium_black_beauty",
+    name: { de: "Schwarze Flamingoblume 'Black Beauty'", en: "Black Flamingo Flower 'Black Beauty' (Anthurium)" },
+    scientificName: "Anthurium andraeanum 'Black Beauty'",
+    synonyms: [
+      "Black Beauty",
+      "Beauty Black",
+      "Anthurium Black Beauty",
+      "Anthurium Beauty Black",
+      "Anthurium andraeanum Beauty Black",
+      "Anthurium andraeanum Black Beauty",
+      "Black Love",
+      "Schwarze Flamingoblume",
+      "Flamingoblume",
+      "Anthurium"
+    ],
+    category: "flowering",
+    watering_interval_days: 6,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht – zu wenig Licht lässt die fast schwarzen Hochblätter verblassen, pralle Mittagssonne verbrennt das Laub.",
+      en: "Bright indirect light maintains deep dark spathes; low light dulls color and direct sun scorches leaves."
+    },
+    watering_text: {
+      de: "Gleichmäßig leicht feucht halten (oberste 2-4 cm des groben Substrats antrocknen lassen). Überschusswasser sofort abgießen (Wurzelfäulegefahr).",
+      en: "Keep evenly moist (dry top 2-4 cm of chunky bark/perlite mix); discard saucer water to prevent root rot."
+    },
+    min_temp: 16,
+    max_temp: 28,
+    min_env_humid: 60,
+    min_soil_moist: 25,
+    max_soil_moist: 60,
+    min_light_lux: 1800,
+    max_light_lux: 7500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Verwelkte oder vergrünte Blütenstände und alte Gelbblätter sauber bodennah abschneiden.",
+      en: "Cut faded flower stalks and yellowing outer leaves cleanly at the base."
+    },
+    propagation: {
+      de: "Teilung von Seitentrieben mit eigenen Wurzeln beim Umtopfen in grobes Substrat.",
+      en: "Divide rooted basal offshoots when repotting into airy mix."
+    },
+    origin: { de: "Kulturform (Ursprung Kolumbien & Ecuador)", en: "Cultivar (Native to Colombia & Ecuador)" }
+  },
+  {
+    id: "houseplant_anthurium_clarinervium",
+    name: { de: "Samt-Anthurie (Anthurium Clarinervium)", en: "Velvet Cardboard Anthurium (Anthurium clarinervium)" },
+    scientificName: "Anthurium clarinervium",
+    synonyms: [
+      "Anthurium clarinervium",
+      "Clarinervium",
+      "Samt-Anthurie",
+      "Herzblatt-Anthurium",
+      "Velvet Cardboard Anthurium",
+      "Anthurium"
+    ],
+    category: "flowering",
+    watering_interval_days: 6,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht ohne jede direkte Mittagssonne (schützt die dunkelgrünen Samtblätter mit silberweißen Blattadern).",
+      en: "Bright indirect light; protect velvety heart-shaped leaves with silver veins from direct sun."
+    },
+    watering_text: {
+      de: "Obere 2-3 cm des extrem groben Epiphyten-Substrats (Rinde, Perlit, Kohle) antrocknen lassen. Wurzeln brauchen viel Sauerstoff – niemals staunass halten!",
+      en: "Allow top 2-3 cm of very chunky airy mix (bark/perlite/charcoal) to dry; thick roots require high aeration."
+    },
+    min_temp: 18,
+    max_temp: 27,
+    min_env_humid: 65,
+    min_soil_moist: 30,
+    max_soil_moist: 60,
+    min_light_lux: 1500,
+    max_light_lux: 6500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (calcium oxalate crystals)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Alte Blätter erst schneiden, wenn sie komplett gelb sind; dicke Luftwurzeln am Stamm mit feuchtem Moos abdecken.",
+      en: "Trim outer leaves only once fully yellowed; wrap exposed aerial roots with damp moss."
+    },
+    propagation: {
+      de: "Stammteilung (Kopfsteckling mit Luftwurzeln) oder über Beeren-Samen.",
+      en: "Stem division (top cutting with aerial roots) or fresh seeds."
+    },
+    origin: { de: "Mexiko (Chiapas)", en: "Mexico (Chiapas)" }
+  },
+  {
+    id: "houseplant_anthurium_crystallinum",
+    name: { de: "Kristall-Anthurie (Anthurium Crystallinum)", en: "Crystal Anthurium (Anthurium crystallinum)" },
+    scientificName: "Anthurium crystallinum",
+    synonyms: [
+      "Anthurium crystallinum",
+      "Crystallinum",
+      "Kristall-Anthurie",
+      "Crystal Anthurium",
+      "Anthurium"
+    ],
+    category: "flowering",
+    watering_interval_days: 5,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Helles, gefiltertes Licht (Ostfenster oder Vitrine). Direkte Sonne lässt die funkelnden, samtigen Blätter verbrennen.",
+      en: "Bright filtered light (east window or cabinet); direct sunlight quickly burns velvety leaves."
+    },
+    watering_text: {
+      de: "Gleichmäßig leicht feucht halten in sehr luftigem Substrat (Rinde, Perlit, Moos) – empfindlich auf Austrocknen und Staunässe. Kalkarmes Wasser empfohlen.",
+      en: "Keep lightly moist in chunky aerated mix; sensitive to both drought and soggy roots. Soft water preferred."
+    },
+    min_temp: 18,
+    max_temp: 28,
+    min_env_humid: 70,
+    min_soil_moist: 35,
+    max_soil_moist: 65,
+    min_light_lux: 1500,
+    max_light_lux: 6500,
+    pet_toxic: true,
+    toxicity_notes: {
+      de: "Giftig für Katzen, Hunde und Pferde laut ASPCA (unlösliche Calciumoxalat-Kristalle).",
+      en: "Toxic to cats, dogs, and horses per ASPCA (insoluble calcium oxalate crystals)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Vertrocknete Blattspitzen durch trockene Luft vermeiden (Luftbefeuchter hilft); gelbe Blätter am Grund abschneiden.",
+      en: "Prevent crispy tips with > 65% humidity; remove fully yellowed outer leaves at base."
+    },
+    propagation: {
+      de: "Kopfstecklinge oder Rhizom-/Stammteilung beim Umtopfen nach kräftiger Bewurzelung in Sphagnum-Moos.",
+      en: "Root stem divisions or top cuttings with aerial roots in damp sphagnum moss."
+    },
+    origin: { de: "Kolumbien & Panama", en: "Colombia & Panama" }
+  },
+  {
     id: "houseplant_euphorbia_pulcherrima",
     name: { de: "Weihnachtsstern (Adventsstern)", en: "Poinsettia (Euphorbia pulcherrima)" },
     scientificName: "Euphorbia pulcherrima",
@@ -3160,6 +3835,54 @@ export const houseplantsData: Houseplant[] = [
       en: "Divide during repotting, keeping at least 3 mature pseudobulbs per division."
     },
     origin: { de: "Mittel- und Südamerika", en: "Central and South America" }
+  },
+  {
+    id: "houseplant_macodes_petola",
+    name: { de: "Juwelenorchidee (Macodes petola)", en: "Jewel Orchid (Macodes petola)" },
+    scientificName: "Macodes petola",
+    synonyms: [
+      "Juwelenorchidee",
+      "Macodes petola",
+      "Macodes",
+      "Jewel Orchid",
+      "Goldader-Orchidee",
+      "Erdorchidee",
+      "Orchidee"
+    ],
+    category: "foliage",
+    watering_interval_days: 5,
+    fertilizer_interval_days: 28,
+    sunlight: "partial_shade",
+    sunlight_text: {
+      de: "Halbschatten bis sanftes, indirektes Licht (Nord- oder schattiertes Ostfenster). Als Waldboden-Orchidee verträgt sie keine direkte Sonne – zu helles Licht bleicht die samtigen Blätter und Goldadern aus.",
+      en: "Low to medium indirect light (north or shaded east window). Never expose to direct sun, which bleaches or scorches the velvety gold-veined leaves."
+    },
+    watering_text: {
+      de: "Im Gegensatz zu Epiphyten-Orchideen wächst sie terrestrisch in feinem Moos-Rinden-Mix: Gleichmäßig leicht feucht halten, niemals komplett austrocknen oder im Wasser stehen lassen. Unbedingt weiches/gefiltertes Wasser verwenden.",
+      en: "Terrestrial orchid: keep airy moss-bark substrate evenly lightly moist without drying out completely or turning soggy. Use rainwater, distilled, or filtered water to avoid mineral buildup."
+    },
+    min_temp: 18,
+    max_temp: 27,
+    min_env_humid: 70,
+    min_soil_moist: 35,
+    max_soil_moist: 65,
+    min_light_lux: 600,
+    max_light_lux: 3000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 100% UNGIFTIG für Katzen, Hunde und Pferde laut ASPCA (wie andere Juwelenorchideen). Wegen der sehr empfindlichen Blätter dennoch geschützt aufstellen.",
+      en: "🐾 PET SAFE: Non-toxic to cats, dogs, and horses per ASPCA. Keep out of reach to protect the delicate, slow-growing foliage."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Unscheinbare Blütenstiele werden meist früh gekappt, damit alle Energie in die spektakulären Samtblätter fließt. Alte Blätter erst bei vollständigem Vergilben entfernen.",
+      en: "Pinch off inconspicuous flower spikes early to keep vigor in the foliage; trim yellow lower leaves cleanly."
+    },
+    propagation: {
+      de: "Stamm-/Rhizomstecklinge mit mindestens 1–2 Knoten in feuchtem Sphagnum-Moos im geschlossenen Gefäß oder Terrarium bei hoher Luftfeuchte bewurzeln.",
+      en: "Root stem/rhizome cuttings with 1–2 nodes in damp sphagnum moss inside a high-humidity prop box or terrarium."
+    },
+    origin: { de: "Südostasien (Malaysia, Indonesien, Philippinen, Neuguinea)", en: "Southeast Asia (Malaysia, Indonesia, Philippines, New Guinea)" }
   },
   {
     id: "houseplant_nephrolepis_exaltata",
@@ -3850,6 +4573,103 @@ export const houseplantsData: Houseplant[] = [
       en: "Semi-hardwood cuttings in summer."
     },
     origin: { de: "Mittelmeerraum", en: "Mediterranean" }
+  },
+  {
+    id: "houseplant_gynura_aurantiaca",
+    name: { de: "Samtpflanze (Purple Passion)", en: "Purple Passion Plant (Gynura aurantiaca)" },
+    scientificName: "Gynura aurantiaca",
+    synonyms: [
+      "Samtpflanze",
+      "Purple Passion",
+      "Purple Passion Plant",
+      "Gynura aurantiaca",
+      "Gynura",
+      "Samtblatt",
+      "Violettes Samtblatt"
+    ],
+    category: "foliage",
+    watering_interval_days: 5,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Sehr hell, indirektes Licht bis sanfte Morgensonne (Ost-/Westfenster). Bei zu wenig Licht verliert die Pflanze ihre intensiv lila Samtfärbung und vergeilt.",
+      en: "Bright indirect light with gentle morning sun keeps its vivid purple velvet hairs intense; fades to green in shade."
+    },
+    watering_text: {
+      de: "Gleichmäßig leicht feucht halten (oberste 2 cm antrocknen lassen). Unbedingt von unten oder direkt auf die Erde gießen — Wasser auf den samtigen Blättern führt zu Flecken und Fäulnis!",
+      en: "Keep evenly moist (top 2 cm dry). Water at soil level or bottom-water — never wet or mist the velvety leaves (causes rot/spots)."
+    },
+    min_temp: 16,
+    max_temp: 27,
+    min_env_humid: 50,
+    min_soil_moist: 30,
+    max_soil_moist: 60,
+    min_light_lux: 1800,
+    max_light_lux: 7500,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 100% UNGIFTIG für Katzen, Hunde und Pferde laut ASPCA! Ideal für Haustierhaushalte.",
+      en: "🐾 PET SAFE: Non-toxic to cats, dogs, and horses per ASPCA."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Regelmäßig Spitzen entspitzen für kompakten, buschigen Wuchs (sonst rankt sie lang). Stinkende orange Blütenknospen meist früh ausknipsen.",
+      en: "Pinch stem tips often to prevent leggy trailing; remove foul-smelling orange flower buds early."
+    },
+    propagation: {
+      de: "Kopfstecklinge bewurzeln extrem leicht innerhalb von 1–2 Wochen im Wasserglas oder feuchter Erde (regelmäßig neu ziehen, da Mutterpflanzen nach 2 Jahren verkahlen).",
+      en: "Stem cuttings root effortlessly in water or damp soil within 1-2 weeks."
+    },
+    origin: { de: "Indonesien (Java & Sulawesi)", en: "Indonesia (Java & Sulawesi)" }
+  },
+  {
+    id: "houseplant_acer_palmatum",
+    name: { de: "Japanischer Fächerahorn (Bonsai / Kübel)", en: "Japanese Maple (Acer palmatum)" },
+    scientificName: "Acer palmatum",
+    synonyms: [
+      "Japanischer Fächerahorn",
+      "Japanischer Faecherahorn",
+      "Fächerahorn",
+      "Faecherahorn",
+      "Acer palmatum",
+      "Japanese Maple",
+      "Ahorn Bonsai",
+      "Bonsai"
+    ],
+    category: "foliage",
+    watering_interval_days: 3,
+    fertilizer_interval_days: 14,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Outdoor-/Balkon- & Bonsai-Gehölz (KEINE reine Zimmerpflanze!). Hell mit Morgensonne, im Sommer vor heißer Mittagssonne und starkem Wind schützen (sonst verbrennen die feinen Blattränder).",
+      en: "Outdoor patio/bonsai tree (NOT suited for heated indoor living rooms year-round). Morning sun with afternoon shade prevents leaf scorch."
+    },
+    watering_text: {
+      de: "Im Sommer besonders in flachen Bonsaischalen täglich kontrollieren und gleichmäßig feucht halten — niemals austrocknen lassen! Im Winter nach Laubfall deutlich trockener halten und Wurzelballen vor starkem Frost schützen.",
+      en: "Keep evenly moist in active growth (check daily in summer in shallow bonsai pots). Reduce watering during winter dormancy while protecting roots from hard freezes."
+    },
+    min_temp: -5,
+    max_temp: 28,
+    min_env_humid: 50,
+    min_soil_moist: 35,
+    max_soil_moist: 70,
+    min_light_lux: 3000,
+    max_light_lux: 22000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 UNGIFTIG für Katzen, Hunde und Pferde laut ASPCA (im Gegensatz zu Rot-Ahorn/Acer rubrum gilt Acer palmatum als unbedenklich).",
+      en: "🐾 PET SAFE: Non-toxic to cats, dogs, and horses per ASPCA (unlike Acer rubrum)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Strukturschnitt im Spätherbst nach Laubfall oder frühen Frühjahr (vor Saftdruck); grüne Triebe im Sommer leicht pinzieren. Braucht zwingend eine kalte Winterruhe draußen/kaltes Gewächshaus.",
+      en: "Structural pruning in late autumn/winter dormancy; pinch soft shoots in summer. Requires cold outdoor dormancy."
+    },
+    propagation: {
+      de: "Kaltstratifizierte Aussaat, Veredelung von Sorten oder Abmoosen im Frühjahr.",
+      en: "Cold-stratified seed, grafting for cultivars, or spring air-layering."
+    },
+    origin: { de: "Japan, Korea & Ostchina", en: "Japan, Korea & Eastern China" }
   }
 ];
 
@@ -3951,6 +4771,10 @@ export const houseplantSynonyms: Record<string, string> = {
   "kletterfeige": "houseplant_ficus_pumila",
   "zwergfeige": "houseplant_ficus_pumila",
   "ficus pumila": "houseplant_ficus_pumila",
+  "ficus ginseng": "houseplant_ficus_ginseng",
+  "ginseng": "houseplant_ficus_ginseng",
+  "ficus microcarpa": "houseplant_ficus_ginseng",
+  "bonsai": "houseplant_ficus_ginseng",
 
   // Palmen
   "kentiapalme": "houseplant_howea_forsteriana",
@@ -3970,6 +4794,8 @@ export const houseplantSynonyms: Record<string, string> = {
   "drachenschuppen-alokasie": "houseplant_alocasia_dragon_scale",
   "black velvet": "houseplant_alocasia_black_velvet",
   "frydek": "houseplant_alocasia_frydek",
+  "frydek variegata": "houseplant_alocasia_frydek_variegata",
+  "alocasia frydek variegata": "houseplant_alocasia_frydek_variegata",
   "pfeilblatt": "houseplant_alocasia_amazonica",
   "zebra alokasie": "houseplant_alocasia_zebrina",
   "philodendron": "houseplant_philodendron_hederaceum",
@@ -3977,6 +4803,11 @@ export const houseplantSynonyms: Record<string, string> = {
   "prince of orange": "houseplant_philodendron_prince_of_orange",
   "gloriosum": "houseplant_philodendron_gloriosum",
   "philodendron gloriosum": "houseplant_philodendron_gloriosum",
+  "lickety split": "houseplant_philodendron_lickety_split",
+  "xanadu": "houseplant_philodendron_xanadu",
+  "imperial red": "houseplant_philodendron_imperial_red",
+  "micans": "houseplant_philodendron_micans",
+  "philodendron micans": "houseplant_philodendron_micans",
   "birkin": "houseplant_philodendron_birkin",
   "syngonium": "houseplant_syngonium_podophyllum",
   "purpurtute": "houseplant_syngonium_podophyllum",
@@ -4008,9 +4839,26 @@ export const houseplantSynonyms: Record<string, string> = {
   "frauenschuh": "houseplant_paphiopedilum",
   "paphiopedilum": "houseplant_paphiopedilum",
   "oncidium": "houseplant_oncidium",
+  "juwelenorchidee": "houseplant_macodes_petola",
+  "macodes petola": "houseplant_macodes_petola",
+  "macodes": "houseplant_macodes_petola",
+  "jewel orchid": "houseplant_macodes_petola",
+  "buntwurz": "houseplant_caladium_bicolor_red",
+  "kaladie": "houseplant_caladium_bicolor_red",
+  "caladium": "houseplant_caladium_bicolor_red",
+  "caladium bicolor": "houseplant_caladium_bicolor_red",
+  "red flash": "houseplant_caladium_bicolor_red",
+  "florida sweetheart": "houseplant_caladium_bicolor_red",
+  "caladium candidum": "houseplant_caladium_candidum",
+  "weisse buntwurz": "houseplant_caladium_candidum",
+  "weiße buntwurz": "houseplant_caladium_candidum",
   "flamingoblume": "houseplant_anthurium_andraeanum",
   "anthurium": "houseplant_anthurium_andraeanum",
   "anthurie": "houseplant_anthurium_andraeanum",
+  "black beauty": "houseplant_anthurium_black_beauty",
+  "beauty black": "houseplant_anthurium_black_beauty",
+  "clarinervium": "houseplant_anthurium_clarinervium",
+  "crystallinum": "houseplant_anthurium_crystallinum",
   "weihnachtsstern": "houseplant_euphorbia_pulcherrima",
   "adventsstern": "houseplant_euphorbia_pulcherrima",
   "poinsettia": "houseplant_euphorbia_pulcherrima",
@@ -4069,7 +4917,25 @@ export const houseplantSynonyms: Record<string, string> = {
   "zebrawarze": "houseplant_haworthiopsis_attenuata",
   "rhipsalis": "houseplant_rhipsalis",
   "korallenkaktus": "houseplant_rhipsalis",
-  "binsenkaktus": "houseplant_rhipsalis"
+  "binsenkaktus": "houseplant_rhipsalis",
+  "agave": "houseplant_agave_desmettiana",
+  "agave desmettiana": "houseplant_agave_desmettiana",
+  "glatte agave": "houseplant_agave_desmettiana",
+  "agave attenuata": "houseplant_agave_attenuata",
+  "schwanenhals-agave": "houseplant_agave_attenuata",
+  "agave victoriae-reginae": "houseplant_agave_victoriae_reginae",
+  "königin-viktoria-agave": "houseplant_agave_victoriae_reginae",
+  "koenigin-viktoria-agave": "houseplant_agave_victoriae_reginae",
+  "samtpflanze": "houseplant_gynura_aurantiaca",
+  "purple passion": "houseplant_gynura_aurantiaca",
+  "gynura": "houseplant_gynura_aurantiaca",
+  "gynura aurantiaca": "houseplant_gynura_aurantiaca",
+  "fächerahorn": "houseplant_acer_palmatum",
+  "faecherahorn": "houseplant_acer_palmatum",
+  "japanischer fächerahorn": "houseplant_acer_palmatum",
+  "japanischer faecherahorn": "houseplant_acer_palmatum",
+  "acer palmatum": "houseplant_acer_palmatum",
+  "japanese maple": "houseplant_acer_palmatum"
 };
 
 // ============================================================================

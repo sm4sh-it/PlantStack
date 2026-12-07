@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
+import Link from "next/link";
 import PlantCard from "@/components/PlantCard";
 import PlantRow from "@/components/PlantRow";
 import PlantForm from "@/components/PlantForm";
 import PlantDetailsModal from "@/components/PlantDetailsModal";
 import ConfirmModal from "@/components/ConfirmModal";
-import { Plus, Search, X, Droplets, LayoutGrid, List, Clock, Map as MapIcon, ArrowDownAZ, ArrowDownZA } from "lucide-react";
+import { Plus, Search, X, Droplets, LayoutGrid, List, Clock, Map as MapIcon, ArrowDownAZ, ArrowDownZA, Sprout, Ghost } from "lucide-react";
 import { Plant, Location } from "@prisma/client";
 import { t } from "@/lib/i18n";
 
@@ -18,9 +19,10 @@ const isIndoorPlant = (p: PlantWithLocation) =>
 const isOutdoorPlant = (p: PlantWithLocation) =>
   p.placement === "Draußen" || p.placement === "Balkon" || p.locationType === "OUTDOOR";
 
-function getRandomPlantQuote(plantCount: number, lang: string): string {
+function getRandomPlantQuote(plantCount: number, lang: string, hasPlantHistory: boolean = false): string {
   const quotesDe = {
     empty: ["Hier ist es noch ganz schön kahl. Zeit für etwas Grün!", "Warte auf den ersten Sprössling..."],
+    returningEmpty: ["Auf der Fensterbank ist wieder Platz.", "Alle Töpfe sind gerade frei."],
     one: ["Juhu, du hast deine erste Pflanze hinzugefügt!", "Aller Anfang ist grün."],
     two: ["Ein Pflanzenpaar, wie schön!", "Zwei Pflanzen sind besser als eine."],
     few: ["Der Dschungel wächst und gedeiht!", "So langsam brauchst du eine Machete."],
@@ -30,6 +32,7 @@ function getRandomPlantQuote(plantCount: number, lang: string): string {
   };
   const quotesEn = {
     empty: ["It's a bit bare here. Time for some green!", "Waiting for the first sprout..."],
+    returningEmpty: ["There is open space on the windowsill again.", "All pots are currently vacant."],
     one: ["Yay, you added your first plant!", "Every jungle starts with a single leaf."],
     two: ["A plant pair, how lovely!", "Two plants are better than one."],
     few: ["The jungle is growing and thriving!", "You're going to need a machete soon."],
@@ -41,7 +44,7 @@ function getRandomPlantQuote(plantCount: number, lang: string): string {
   const q = lang === 'de' ? quotesDe : quotesEn;
   const getRandom = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
 
-  if (plantCount === 0) return getRandom(q.empty);
+  if (plantCount === 0) return getRandom(hasPlantHistory ? q.returningEmpty : q.empty);
   if (plantCount === 1) return getRandom(q.one);
   if (plantCount === 2) return getRandom(q.two);
   if (plantCount <= 10) return getRandom(q.few);
@@ -89,6 +92,8 @@ export default function Dashboard() {
   const [lang, setLang] = useState("en");
   const [gridCols, setGridCols] = useState(4);
   const [customTitle, setCustomTitle] = useState("");
+  const [hasPlantHistory, setHasPlantHistory] = useState(false);
+  const [archivedCount, setArchivedCount] = useState(0);
 
   const fetchData = async () => {
     setLoading(true);
@@ -109,6 +114,12 @@ export default function Dashboard() {
         if (cData.language) setLang(cData.language);
         if (cData.gridColumns) setGridCols(cData.gridColumns);
         if (cData.dashboardTitle) setCustomTitle(cData.dashboardTitle);
+        if (typeof cData.hasPlantHistory === "boolean") {
+          setHasPlantHistory(cData.hasPlantHistory);
+        }
+        if (typeof cData.archivedCount === "number") {
+          setArchivedCount(cData.archivedCount);
+        }
       }
     } catch (e) {
       console.error(e);
@@ -422,7 +433,7 @@ export default function Dashboard() {
           {customTitle || t("myJungle", lang)}
         </h1>
         <p className="text-xs sm:text-sm text-text-muted">
-          {getRandomPlantQuote(plants.length, lang)}
+          {getRandomPlantQuote(plants.length, lang, hasPlantHistory)}
         </p>
       </div>
 
@@ -752,22 +763,82 @@ export default function Dashboard() {
             ))}
           </div>
         )
-      ) : (
-        <div className="text-center py-20 bg-surface rounded-2xl border border-border-hairline card-elevation">
-          <div 
-            onClick={() => { setEditingPlant(null); setShowForm(true); }}
-            className="w-16 h-16 bg-brand-subtle text-brand rounded-2xl flex items-center justify-center mx-auto mb-4 cursor-pointer hover:scale-105 transition-all shadow-xs"
+      ) : hasPlantHistory ? (
+        <div className="text-center py-14 sm:py-20 px-6 bg-surface rounded-2xl border border-border-hairline card-elevation">
+          <div
+            aria-hidden="true"
+            className="w-16 h-16 bg-brand-subtle text-brand rounded-2xl flex items-center justify-center mx-auto mb-4"
           >
-            <Plus size={32} />
+            <Sprout size={30} />
           </div>
-          <h3 className="text-xl font-bold text-foreground mb-1.5">{t('noPlantsYet', lang)}</h3>
-          <p className="text-sm text-text-muted mb-6 max-w-sm mx-auto">{t('startBuildingJungle', lang)}</p>
-          <button 
+          <h3 className="text-xl font-bold text-foreground mb-2">{t('noActivePlants', lang)}</h3>
+          <p className="text-sm sm:text-[15px] text-text-secondary mb-6 max-w-md mx-auto leading-relaxed">
+            {t('returningEmptyDesc', lang)}
+          </p>
+          <button
+            type="button"
             onClick={() => { setEditingPlant(null); setShowForm(true); }}
-            className="bg-brand hover:bg-brand-hover text-white font-bold px-6 py-2.5 rounded-lg shadow-xs active:scale-95 transition-all text-sm cursor-pointer"
+            className="bg-brand hover:bg-brand-hover text-text-onBrand font-bold px-6 min-h-[44px] rounded-lg shadow-xs active:scale-[0.99] transition-all text-sm cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            {t('addFirstPlant', lang)}
+            <Plus size={18} aria-hidden="true" />
+            <span>{t('addNewPlant', lang)}</span>
           </button>
+          {archivedCount > 0 && (
+            <div className="mt-5">
+              <Link
+                href="/archive"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold text-text-secondary hover:text-foreground hover:bg-surface-subtle transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                <Ghost size={16} aria-hidden="true" />
+                <span>
+                  {(archivedCount === 1
+                    ? t('checkArchiveSingle', lang)
+                    : t('checkArchivePlural', lang)
+                  ).replace('{n}', archivedCount.toString())}
+                </span>
+              </Link>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="text-center py-14 sm:py-20 px-6 bg-surface rounded-2xl border border-border-hairline card-elevation">
+          <div
+            aria-hidden="true"
+            className="w-16 h-16 bg-brand-subtle text-brand rounded-2xl flex items-center justify-center mx-auto mb-4"
+          >
+            <Sprout size={30} />
+          </div>
+          <h3 className="text-xl font-bold text-foreground mb-2">{t('noPlantsYet', lang)}</h3>
+          <p className="text-sm sm:text-[15px] text-text-secondary mb-6 max-w-md mx-auto leading-relaxed">
+            {t('startBuildingJungle', lang)}
+          </p>
+          <button
+            type="button"
+            onClick={() => { setEditingPlant(null); setShowForm(true); }}
+            className="bg-brand hover:bg-brand-hover text-text-onBrand font-bold px-6 min-h-[44px] rounded-lg shadow-xs active:scale-[0.99] transition-all text-sm cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <Plus size={18} aria-hidden="true" />
+            <span>{t('addFirstPlant', lang)}</span>
+          </button>
+          <div className="mt-8 pt-6 border-t border-border-hairline max-w-lg mx-auto">
+            <p className="text-sm text-text-secondary leading-relaxed">
+              {t('firstTimeSetupHint', lang)}{" "}
+              <Link
+                href="/settings"
+                className="font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-sm"
+              >
+                {t('settings', lang)}
+              </Link>{" "}
+              {t('firstTimeHelpConnector', lang)}{" "}
+              <Link
+                href="/help"
+                className="font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-sm"
+              >
+                {t('helpLinkLabel', lang)}
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       )}
 

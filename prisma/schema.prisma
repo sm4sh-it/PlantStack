@@ -34,6 +34,7 @@ model AppConfig {
   winterDormancyFactor          Int?
   winterDormancyScope           String    @default("winter")
   winterDormancyPauseFertilizer Boolean   @default(true)
+  hasEverCreatedPlant           Boolean   @default(false)
 
   updatedAt                     DateTime  @updatedAt
 }

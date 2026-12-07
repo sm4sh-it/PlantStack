@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
-import { getPlantDetails } from "@/lib/openplantbook";
+import { getPlantDetails, enrichOpenPlantbookDetail } from "@/lib/openplantbook";
 import { cropsData } from "@/lib/crops";
 import { getHouseplantById } from "@/lib/houseplants";
 import { getClientIp, checkRateLimit } from "@/lib/rateLimit";
@@ -97,8 +97,7 @@ export async function GET(req: NextRequest) {
     }
 
     const data = await getPlantDetails(pid);
-    data.origin = data.origin || data.Origin || "";
-    return NextResponse.json(data);
+    return NextResponse.json(enrichOpenPlantbookDetail(data, lang));
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to fetch details from Open Plantbook" }, { status: 500 });

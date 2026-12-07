@@ -12,9 +12,18 @@ export async function GET() {
   if (!config) {
     config = await prisma.appConfig.create({ data: { id: 1 } });
   }
+  const [activeCount, archivedCount] = await Promise.all([
+    prisma.plant.count({ where: { isArchived: false } }),
+    prisma.plant.count({ where: { isArchived: true } }),
+  ]);
+  const hasPlantHistory = Boolean(
+    config.hasEverCreatedPlant || activeCount > 0 || archivedCount > 0
+  );
   const resolved = resolveSeasonalConfig(config);
   return NextResponse.json({
     ...config,
+    archivedCount,
+    hasPlantHistory,
     winterDormancyFactor: resolved.factor,
     winterDormancyScope: resolved.scope,
     winterDormancyPauseFertilizer: resolved.pauseFertilizer,
