@@ -4670,6 +4670,252 @@ export const houseplantsData: Houseplant[] = [
       en: "Cold-stratified seed, grafting for cultivars, or spring air-layering."
     },
     origin: { de: "Japan, Korea & Ostchina", en: "Japan, Korea & Eastern China" }
+  },
+
+  // ==========================================================================
+  // 9. FLEISCHFRESSENDE PFLANZEN (Karnivoren / Carnivorous Plants)
+  // ==========================================================================
+  {
+    id: "houseplant_pinguicula",
+    name: { de: "Mexikanisches Fettkraut (Pinguicula)", en: "Mexican Butterwort (Pinguicula)" },
+    scientificName: "Pinguicula moranensis",
+    synonyms: [
+      "Fettkraut",
+      "Mexikanisches Fettkraut",
+      "Pinguicula",
+      "Pinguicula moranensis",
+      "Pinguicula Weser",
+      "Butterwort",
+      "Fleischfressende Pflanze",
+      "Trauermückenfänger"
+    ],
+    category: "foliage",
+    watering_interval_days: 4,
+    fertilizer_interval_days: 0,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Hell, indirektes Licht bis sanfte Morgen-/Abendsonne (Ost-/Westfenster). Zu wenig Licht lässt die rosa Färbung verblassen, pralle Mittagshitze verbrennt die Rosette.",
+      en: "Bright indirect light with gentle morning sun; harsh midday sun scorches leaves while shade fades coloration."
+    },
+    watering_text: {
+      de: "Ausschließlich Regenwasser oder destilliertes Wasser nutzen und NIEMALS düngen! Im Sommer Substrat gleichmäßig leicht feucht halten (kein tiefer Dauersumpf); im Winter bei sukkulenter Ruhe-Rosette deutlich trockener gießen. Ideal gegen Trauermücken.",
+      en: "Use rainwater or distilled water only and NEVER fertilize soil! Keep damp in summer (avoid deep standing water); reduce sharply during winter succulent phase. Great for catching fungus gnats."
+    },
+    min_temp: 14,
+    max_temp: 28,
+    min_env_humid: 45,
+    min_soil_moist: 30,
+    max_soil_moist: 60,
+    min_light_lux: 1500,
+    max_light_lux: 8000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 UNGIFTIG für Katzen und Hunde (klebende Fangblätter wirken rein mechanisch ohne Giftstoffe).",
+      en: "🐾 PET SAFE: Non-toxic to cats and dogs (mucilage traps are harmless)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Kein Schnitt nötig; nur braune Außenblätter vorsichtig mit Pinzette entfernen. Substrat muss nährstoffarm sein (Torf/Sphagnum/Perlit/Sand).",
+      en: "No pruning needed; tweezers-remove spent brown lower leaves. Grow strictly in nutrient-poor carnivorous mix."
+    },
+    propagation: {
+      de: "Nicht-karnivore Winter-Sukkulentenblätter vorsichtig nahe an der Basis abziehen und auf feuchtes Sphagnum-Moos legen (Blattstecklinge).",
+      en: "Pull non-carnivorous winter succulent leaves cleanly from the base and lay on damp sphagnum moss."
+    },
+    origin: { de: "Mexiko (Bergregionen)", en: "Mexico (Highlands)" }
+  },
+  {
+    id: "houseplant_drosera_capensis",
+    name: { de: "Kap-Sonnentau (Drosera capensis)", en: "Cape Sundew (Drosera capensis)" },
+    scientificName: "Drosera capensis",
+    synonyms: [
+      "Kap-Sonnentau",
+      "Sonnentau",
+      "Drosera capensis",
+      "Drosera",
+      "Cape Sundew",
+      "Sundew",
+      "Fleischfressende Pflanze",
+      "Trauermückenfänger"
+    ],
+    category: "foliage",
+    watering_interval_days: 2,
+    fertilizer_interval_days: 0,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Sehr hell bis vollsonnig (mind. 4–6 h direkte Sonne am Süd-/Westfenster oder starke Pflanzenlampe) — nur mit viel Licht bildet er reichlich glitzernde Klebetropfen gegen Trauermücken.",
+      en: "Bright direct sun (4-6+ hours or strong grow light) is needed to produce abundant sticky dew droplets."
+    },
+    watering_text: {
+      de: "Anstaubewässerung ausschließlich mit Regen- oder destilliertem Wasser: Topf ständig 1–2 cm tief im Wasseruntersetzer stehen lassen! NIEMALS Leitungswasser oder Dünger verwenden. Keine Winterruhe nötig.",
+      en: "Tray method strictly with rainwater or distilled water: keep pot sitting in 1-2 cm of water year-round. NEVER use tap water or fertilizer; no dormancy required."
+    },
+    min_temp: 14,
+    max_temp: 30,
+    min_env_humid: 50,
+    min_soil_moist: 60,
+    max_soil_moist: 90,
+    min_light_lux: 4000,
+    max_light_lux: 28000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 UNGIFTIG für Katzen und Hunde (klebriger Fangschleim ist chemisch unbedenklich, kann aber am Fell kleben).",
+      en: "🐾 PET SAFE: Non-toxic to cats and dogs (sticky mucilage is harmless)."
+    },
+    difficulty: "easy",
+    pruning: {
+      de: "Alte schwarz gewordene Blätter sauber abschneiden; reine Weißtorf-Perlit-/Quarzsand-Mischung ohne Vordüngung nutzen.",
+      en: "Snip off old blackened leaves cleanly; use unfertilized peat/perlite or silica sand mix."
+    },
+    propagation: {
+      de: "Bildet oft zahlreiche Jungpflanzen an der Basis (Teilung), wächst leicht aus eigenen Samen oder aus Blatt-/Wurzelstücken auf feuchtem Torf.",
+      en: "Produces self-sown seedlings, basal offsets, and roots easily from leaf or root cuttings on wet peat."
+    },
+    origin: { de: "Südafrika (Kapregion)", en: "South Africa (Cape Region)" }
+  },
+  {
+    id: "houseplant_nepenthes",
+    name: { de: "Kannenpflanze (Nepenthes)", en: "Tropical Pitcher Plant (Nepenthes)" },
+    scientificName: "Nepenthes x ventrata",
+    synonyms: [
+      "Kannenpflanze",
+      "Nepenthes",
+      "Nepenthes ventrata",
+      "Nepenthes alata",
+      "Tropical Pitcher Plant",
+      "Pitcher Plant",
+      "Beutel-Pflanze",
+      "Fleischfressende Pflanze"
+    ],
+    category: "foliage",
+    watering_interval_days: 4,
+    fertilizer_interval_days: 0,
+    sunlight: "bright_indirect",
+    sunlight_text: {
+      de: "Sehr hell, indirektes Licht mit milder Morgen-/Abendsonne (Ostfenster). Bei zu wenig Licht bleiben die Blattranken leer und bilden keine Kannen; pralle Mittagssonne verbrennt die Blätter.",
+      en: "Bright indirect light with gentle morning sun; low light prevents pitcher formation, harsh midday sun scorches foliage."
+    },
+    watering_text: {
+      de: "KEIN Anstau im Untersetzer! Als tropischer Aufsitzer Substrat von oben mit Regen- oder destilliertem Wasser gleichmäßig feucht halten und Überschuss abgießen. Hohe Luftfeuchte (≥ 60 %) wichtig für neue Kannen. Nicht über die Erde düngen!",
+      en: "Do NOT leave in standing water! Water overhead with rainwater/distilled water so airy sphagnum-bark media stays damp without soaking; high humidity (≥ 60%) drives pitcher growth. Never fertilize soil."
+    },
+    min_temp: 16,
+    max_temp: 30,
+    min_env_humid: 60,
+    min_soil_moist: 35,
+    max_soil_moist: 65,
+    min_light_lux: 1800,
+    max_light_lux: 9000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 UNGIFTIG für Katzen und Hunde (Verdauungsflüssigkeit in den Kannen ist für Haustiere nicht systemisch giftig).",
+      en: "🐾 PET SAFE: Non-toxic to cats and dogs (mild pitcher enzyme fluid is not systemically toxic)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Vertrocknete Kannen abschneiden (solange die Kanne noch halb grün ist, arbeitet sie weiter). Lange Klettertriebe lassen sich im Frühjahr einkürzen.",
+      en: "Trim pitchers only after they brown completely; long vining stems can be topped in spring."
+    },
+    propagation: {
+      de: "Basale Seitentriebe (Basals) abtrennen oder Kopfstecklinge in feuchtem Sphagnum-Moos bei hoher Luftfeuchte bewurzeln.",
+      en: "Root basal offshoots or stem cuttings in damp long-fiber sphagnum under high humidity."
+    },
+    origin: { de: "Südostasien / Philippinen (Hybride)", en: "Southeast Asia / Philippines (Hybrid)" }
+  },
+  {
+    id: "houseplant_sarracenia",
+    name: { de: "Schlauchpflanze (Sarracenia)", en: "North American Pitcher Plant (Sarracenia)" },
+    scientificName: "Sarracenia",
+    synonyms: [
+      "Schlauchpflanze",
+      "Sarracenia",
+      "Sarracenia purpurea",
+      "Trompetenblatt",
+      "Trumpet Pitcher",
+      "Pitcher Plant",
+      "Fleischfressende Pflanze"
+    ],
+    category: "foliage",
+    watering_interval_days: 2,
+    fertilizer_interval_days: 0,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Maximale Vollsonne (draußen auf Balkon/Terrasse oder direkt am Südfenster) — ohne volle Sonne bleiben die Fangschläuche grün, schlaff und färben sich nicht aus.",
+      en: "Maximum full direct sun (outdoors or brightest south window) — needed for sturdy, vividly colored pitchers."
+    },
+    watering_text: {
+      de: "In der Wachstumszeit (Frühling–Herbst) dauerhaft im 1–2 cm tiefen Anstau mit Regen-/destilliertem Wasser halten; NIEMALS Leitungswasser oder Dünger! Braucht zwingend eine kalte Winterruhe (2–10 °C, z. B. Kalthaus/geschützter Balkon; dann nur leicht feucht halten).",
+      en: "Keep in a 1-2 cm tray of rainwater or distilled water spring through autumn (NEVER tap water or fertilizer). Obligatory cold winter dormancy (2-10 °C) kept only lightly damp."
+    },
+    min_temp: 0,
+    max_temp: 34,
+    min_env_humid: 40,
+    min_soil_moist: 60,
+    max_soil_moist: 90,
+    min_light_lux: 5000,
+    max_light_lux: 35000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 UNGIFTIG für Katzen, Hunde und Pferde (wie andere nordamerikanische Schlauchpflanzen laut ASPCA).",
+      en: "🐾 PET SAFE: Non-toxic to cats, dogs, and horses."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Vertrocknete braune Schläuche im späten Winter/Vorfrühling bodennah zurückschneiden, bevor neue Triebe erscheinen.",
+      en: "Trim browned old pitchers cleanly down near the rhizome in late winter before spring growth starts."
+    },
+    propagation: {
+      de: "Teilung der kräftigen Rhizome beim Umtopfen im späten Winter/Frühjahr in ungedüngten Weißtorf/Perlit.",
+      en: "Divide mature rhizomes during late-winter repotting into unfertilized peat/perlite mix."
+    },
+    origin: { de: "Nordamerika (Moorgebiete)", en: "North America (Bogs & Wetlands)" }
+  },
+  {
+    id: "houseplant_dionaea_muscipula",
+    name: { de: "Venusfliegenfalle (Dionaea muscipula)", en: "Venus Flytrap (Dionaea muscipula)" },
+    scientificName: "Dionaea muscipula",
+    synonyms: [
+      "Venusfliegenfalle",
+      "Dionaea muscipula",
+      "Dionaea",
+      "Venus Flytrap",
+      "Fliegenfalle",
+      "Fleischfressende Pflanze"
+    ],
+    category: "foliage",
+    watering_interval_days: 2,
+    fertilizer_interval_days: 0,
+    sunlight: "full_sun",
+    sunlight_text: {
+      de: "Vollsonnig (mind. 6 Stunden direkte Sonne, ideal draußen oder sehr helles Südfenster). Im dunklen Wohnzimmer verkümmert sie rasch und verliert die rote Fallen-Innenseite.",
+      en: "Full direct sun (6+ hours daily, best outdoors or very bright south window) for strong traps and red interior color."
+    },
+    watering_text: {
+      de: "Von Frühling bis Herbst im 1–2 cm tiefen Anstau ausschließlich mit Regen-/destilliertem Wasser! NIEMALS Leitungswasser, NIEMALS Dünger, und Fallen nicht zum Spaß auslösen (kostet Energie). Zwingende Winterruhe (3–4 Monate bei 2–10 °C, dann Anstau beenden und nur leicht feucht halten).",
+      en: "Tray method in 1-2 cm of rainwater/distilled water during spring–autumn. NEVER use tap water, NEVER fertilize, and avoid triggering traps unnecessarily. Obligatory cold winter dormancy (2-10 °C) kept only slightly damp."
+    },
+    min_temp: 2,
+    max_temp: 34,
+    min_env_humid: 45,
+    min_soil_moist: 60,
+    max_soil_moist: 90,
+    min_light_lux: 5000,
+    max_light_lux: 35000,
+    pet_toxic: false,
+    toxicity_notes: {
+      de: "🐾 100% UNGIFTIG für Katzen, Hunde und Pferde laut ASPCA! (Schließt nur mechanisch bei Berührung, völlig ungefährlich für Tiere.)",
+      en: "🐾 PET SAFE: Non-toxic to cats, dogs, and horses per ASPCA (mechanical traps pose no harm)."
+    },
+    difficulty: "medium",
+    pruning: {
+      de: "Schwarz gewordene Fallen/Blätter sauber abschneiden; bei kleineren Pflanzen Blütenstiel oft früh kappen, damit alle Kraft in den Fallen bleibt.",
+      en: "Snip off blackened traps cleanly; many growers pinch early flower stalks on young plants to preserve vigor."
+    },
+    propagation: {
+      de: "Teilung der Zwiebel-Rhizome im späten Winter/Frühjahr in ungedüngtes Torf-Perlit-Substrat.",
+      en: "Divide rhizome clusters during late-winter repotting in unfertilized peat/perlite mix."
+    },
+    origin: { de: "USA (North & South Carolina)", en: "USA (North & South Carolina)" }
   }
 ];
 
@@ -4935,7 +5181,28 @@ export const houseplantSynonyms: Record<string, string> = {
   "japanischer fächerahorn": "houseplant_acer_palmatum",
   "japanischer faecherahorn": "houseplant_acer_palmatum",
   "acer palmatum": "houseplant_acer_palmatum",
-  "japanese maple": "houseplant_acer_palmatum"
+  "japanese maple": "houseplant_acer_palmatum",
+  "fettkraut": "houseplant_pinguicula",
+  "pinguicula": "houseplant_pinguicula",
+  "butterwort": "houseplant_pinguicula",
+  "sonnentau": "houseplant_drosera_capensis",
+  "kap-sonnentau": "houseplant_drosera_capensis",
+  "drosera": "houseplant_drosera_capensis",
+  "drosera capensis": "houseplant_drosera_capensis",
+  "sundew": "houseplant_drosera_capensis",
+  "kannenpflanze": "houseplant_nepenthes",
+  "nepenthes": "houseplant_nepenthes",
+  "pitcher plant": "houseplant_nepenthes",
+  "schlauchpflanze": "houseplant_sarracenia",
+  "sarracenia": "houseplant_sarracenia",
+  "venusfliegenfalle": "houseplant_dionaea_muscipula",
+  "dionaea": "houseplant_dionaea_muscipula",
+  "dionaea muscipula": "houseplant_dionaea_muscipula",
+  "venus flytrap": "houseplant_dionaea_muscipula",
+  "fleischfressende pflanze": "houseplant_pinguicula",
+  "fleischfressende pflanzen": "houseplant_pinguicula",
+  "trauermücken": "houseplant_pinguicula",
+  "trauermuecken": "houseplant_pinguicula"
 };
 
 // ============================================================================

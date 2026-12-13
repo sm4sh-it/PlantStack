@@ -215,7 +215,12 @@ export default function PlantForm({ initialData, lang, onSave, onCancel }: Plant
         origin: details.origin || details.Origin || prev.origin,
         plantType: plantInfo.pid && plantInfo.pid.startsWith("crop_") ? "Nutzpflanze" : "Zierpflanze",
         waterInterval: waterDays,
-        fertilizerInterval: details.fertilizer_interval_days ? details.fertilizer_interval_days : prev.fertilizerInterval,
+        fertilizerInterval:
+          details.fertilizer_interval_days === null || details.fertilizer_interval_days === 0
+            ? ""
+            : details.fertilizer_interval_days
+              ? details.fertilizer_interval_days
+              : prev.fertilizerInterval,
         pruningInfo: details.pruning_month
           ? Array.isArray(details.pruning_month)
             ? details.pruning_month.join(", ")

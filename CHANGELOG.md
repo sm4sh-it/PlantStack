@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.9.8] - 2026-12-13
+### Security
+- **Node.js `22.24.0` Container Runtime (`Dockerfile`)**: Updated the SHA256-pinned `node:22-alpine` base image to Node.js `v22.24.0` (including December 2026 HTTP/2, TLS, OpenSSL `3.5.10`, `llhttp`, and `Undici` security fixes).
+- **Zero-CVE Dependency & Override Updates (`package.json`, `package-lock.json`)**: Updated security overrides (`cross-spawn` `7.1.2`, `postcss-selector-parser` `6.1.6`, `minimatch` `11.0.13`, `glob` `14.0.9`) and compatible packages (`react`/`react-dom` `19.3.1`, `sharp` `0.35.6`, `recharts` `3.11.3`, `lucide-react` `1.91.0`), resolving all production and dev `npm audit` findings (`0` vulnerabilities).
+
+### Added
+- **5 Carnivorous Houseplants (`lib/houseplants.ts`)**: Added *Mexican Butterwort (Pinguicula)*, *Cape Sundew (Drosera capensis)*, *Tropical Pitcher Plant (Nepenthes)*, *North American Pitcher Plant (Sarracenia)*, and *Venus Flytrap (Dionaea muscipula)* with 21 bilingual synonyms (108 houseplants / 187 built-in offline catalog species total).
+
+### Fixed & Changed
+- **Zero-Fertilizer Species Handling (`app/api/openplantbook/detail/route.ts`, `components/PlantForm.tsx`)**: Preserved `fertilizer_interval_days: 0` as `null` / empty input instead of falling back to 14 days so carnivorous plants do not trigger unintended fertilizing reminders.
+- **README Showcase Gallery & Repo Hygiene (`README.md`, `docs/screenshots/`, `.gitignore`, `.dockerignore`)**: Refreshed the README preview gallery with current Light/Dark, room-grouped, list-view, chart, settings, and Home Assistant screenshots while excluding screenshots and internal design drafts from Docker builds and Git.
+
 ## [3.9.7] - 2026-12-07
 ### Added
 - **Returning-User Empty State & Persistent Plant History (`prisma/schema.prisma`, `app/api/plants/route.ts`, `app/api/settings/route.ts`, `app/api/backup/import/route.ts`, `app/page.tsx`, `lib/i18n.ts`)**: Added `AppConfig.hasEverCreatedPlant` plus `archivedCount` and `hasPlantHistory` detection in `GET /api/settings`, distinguishing true first-time setups (with a calm hint to Settings and Help) from empty dashboards after archiving or deleting plants (including a direct link to `/archive` when archived plants exist).

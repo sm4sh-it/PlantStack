@@ -65,3 +65,20 @@ webseite/
 website/
 webseite-avada/
 Webseite-avada/
+
+# Internal design / agent working docs & unlinked showcase screenshots
+/.impeccable/
+/DESIGN.md
+/PRODUCT.md
+/docs/screenshots/showcase/*
+!/docs/screenshots/showcase/en/
+/docs/screenshots/showcase/en/*
+!/docs/screenshots/showcase/en/add-plant-modal.png
+!/docs/screenshots/showcase/en/dashboard-compact-list.png
+!/docs/screenshots/showcase/en/dashboard-light.png
+!/docs/screenshots/showcase/en/dashboard-rooms.png
+!/docs/screenshots/showcase/en/help-home-assistant.png
+!/docs/screenshots/showcase/en/mobile-pwa-light.png
+!/docs/screenshots/showcase/en/settings-light.png
+!/docs/screenshots/showcase/en/settings.png
+!/docs/screenshots/showcase/en/statistics-charts.png

@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
           max_temp: hp.max_temp,
           min_env_humid: hp.min_env_humid,
           watering_interval_days: hp.watering_interval_days,
-          fertilizer_interval_days: hp.fertilizer_interval_days || 14,
+          fertilizer_interval_days: hp.fertilizer_interval_days === 0 ? null : (hp.fertilizer_interval_days ?? 14),
           sunlight: hp.sunlight,
           sunlight_text: hp.sunlight_text[lang] || hp.sunlight_text.de,
           watering_text: hp.watering_text[lang] || hp.watering_text.de,

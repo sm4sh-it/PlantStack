@@ -28,32 +28,69 @@
 
 ## 📸 Screenshots & Showcase
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-preview.png" alt="PlantStack Dashboard Preview" width="100%" />
-</p>
+<sub>Click any screenshot to view it full-size.</sub>
 
-<details open>
-  <summary><strong>🖼️ Click to expand preview gallery</strong></summary>
+<table align="center" width="100%">
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <strong>Dashboard (Dark)</strong><br>
+      <img src="docs/screenshots/dashboard-preview.png" alt="PlantStack Dashboard Dark" width="100%" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Dashboard (Light)</strong><br>
+      <img src="docs/screenshots/showcase/en/dashboard-light.png" alt="PlantStack Dashboard Light" width="100%" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Grouped by Rooms</strong><br>
+      <img src="docs/screenshots/showcase/en/dashboard-rooms.png" alt="Dashboard Grouped by Rooms" width="100%" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Compact List View</strong><br>
+      <img src="docs/screenshots/showcase/en/dashboard-compact-list.png" alt="Compact List View" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <strong>Botanical Studio</strong><br>
+      <img src="docs/screenshots/plant-details.png" alt="Plant Details Modal" width="100%" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Care History &amp; Diary</strong><br>
+      <img src="docs/screenshots/photo-diary.png" alt="Growth Diary & Care History" width="100%" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Badges &amp; Milestones</strong><br>
+      <img src="docs/screenshots/statistics.png" alt="Statistics & Badges" width="175" />
+    </td>
+    <td width="25%" align="center" valign="top">
+      <strong>Mobile PWA (Dark &amp; Light)</strong><br>
+      <img src="docs/screenshots/mobile-pwa.png" alt="Mobile PWA Dark" width="66" />
+      <img src="docs/screenshots/showcase/en/mobile-pwa-light.png" alt="Mobile PWA Light" width="66" />
+    </td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>🖼️ More views (Add Plant, Vitality Charts, Settings &amp; Help Guide)</strong></summary>
   <br>
   <table align="center" width="100%">
     <tr>
-      <td width="50%" align="center">
-        <strong>🌿 Botanical Studio & Care Modal</strong><br><br>
-        <img src="docs/screenshots/plant-details.png" alt="Plant Details Modal" width="100%" />
+      <td width="25%" align="center" valign="top">
+        <strong>Add Plant &amp; Catalog</strong><br>
+        <img src="docs/screenshots/showcase/en/add-plant-modal.png" alt="Add Plant Modal" width="100%" />
       </td>
-      <td width="50%" align="center">
-        <strong>📱 Mobile PWA & Ergonomic Dock</strong><br><br>
-        <img src="docs/screenshots/mobile-pwa.png" alt="Mobile PWA Dock" width="100%" />
+      <td width="25%" align="center" valign="top">
+        <strong>Vitality Charts</strong><br>
+        <img src="docs/screenshots/showcase/en/statistics-charts.png" alt="Vitality Charts & Radar" width="140" />
       </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <strong>📈 Vitality Curves & Gamification</strong><br><br>
-        <img src="docs/screenshots/statistics.png" alt="Statistics & Badges" width="100%" />
+      <td width="25%" align="center" valign="top">
+        <strong>Settings &amp; Backups</strong><br>
+        <img src="docs/screenshots/showcase/en/settings.png" alt="Settings Dark" width="68" />
+        <img src="docs/screenshots/showcase/en/settings-light.png" alt="Settings Light" width="68" />
       </td>
-      <td width="50%" align="center">
-        <strong>📷 Growth Diary & Care History</strong><br><br>
-        <img src="docs/screenshots/photo-diary.png" alt="Growth Diary & Care History" width="100%" />
+      <td width="25%" align="center" valign="top">
+        <strong>Help &amp; Home Assistant</strong><br>
+        <img src="docs/screenshots/showcase/en/help-home-assistant.png" alt="Help & Home Assistant Guide" width="185" />
       </td>
     </tr>
   </table>
