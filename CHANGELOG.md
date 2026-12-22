@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.9.9] - 2026-12-22
+### Security
+- **Next.js `15.5.31` Security Release (`package.json`, `package-lock.json`)**: Upgraded `next` from `15.5.29` to `15.5.31` (December 2026 LTS security patch addressing middleware duplicate-query-parameter authorization bypass, streaming Route Handler `HEAD` DoS, App Router cross-origin prefetch XSS, Server Action redirect credential exposure, and Image Optimization DoS vectors).
+- **Alpine Base-Image Refresh & Dependency Patches (`Dockerfile`, `package-lock.json`)**: Updated the pinned `node:22.24.0-alpine` SHA256 digest to the latest Alpine rebuild (`sha256:83d923b3...`) and applied compatible patch/minor updates (`eslint-config-next` `15.5.31`, `lucide-react` `1.95.0`, `@types/react` `19.3.4`, `minimatch` `11.0.22`), maintaining `0` production and dev `npm audit` vulnerabilities.
+
 ## [3.9.8] - 2026-12-13
 ### Security
 - **Node.js `22.24.0` Container Runtime (`Dockerfile`)**: Updated the SHA256-pinned `node:22-alpine` base image to Node.js `v22.24.0` (including December 2026 HTTP/2, TLS, OpenSSL `3.5.10`, `llhttp`, and `Undici` security fixes).
