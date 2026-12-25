@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.10] - 2026-12-25
+### Fixed
+- **Consistent Calendar-Day Due Logic & Status API (`lib/plantCare.ts`, `app/api/plants/status/route.ts`, `app/page.tsx`, `scripts/check-plant-care.mjs`)**: Unified due-date evaluation across Dashboard filters, batch watering, plant cards, and `GET /api/plants/status` on calendar-day boundaries (`isWaterDue`, `isPlantDue`, `getMinDaysLeft`), marked `/api/plants/status` as `force-dynamic`, sorted overdue responses most-overdue-first, and fixed optional care routines with `null` timestamps so they are no longer treated as permanently overdue.
+
+### Changed
+- **Dependency & Type Maintenance (`package.json`, `package-lock.json`)**: Updated `lucide-react` (`1.95.0` → `1.96.0`), `minimatch` (`11.0.22` → `11.0.23`), `@types/adm-zip` (`^0.6.0`), and `@types/node` (`^22`, aligned with the Node.js `22.24.0` container runtime) while keeping `0` `npm audit` vulnerabilities.
+
 ## [3.9.9] - 2026-12-22
 ### Security
 - **Next.js `15.5.31` Security Release (`package.json`, `package-lock.json`)**: Upgraded `next` from `15.5.29` to `15.5.31` (December 2026 LTS security patch addressing middleware duplicate-query-parameter authorization bypass, streaming Route Handler `HEAD` DoS, App Router cross-origin prefetch XSS, Server Action redirect credential exposure, and Image Optimization DoS vectors).

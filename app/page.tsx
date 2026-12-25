@@ -10,6 +10,7 @@ import ConfirmModal from "@/components/ConfirmModal";
 import { Plus, Search, X, Droplets, LayoutGrid, List, Clock, Map as MapIcon, ArrowDownAZ, ArrowDownZA, Sprout, Ghost } from "lucide-react";
 import { Plant, Location } from "@prisma/client";
 import { t } from "@/lib/i18n";
+import { getMinDaysLeft, isPlantDue, isWaterDue } from "@/lib/plantCare";
 
 type PlantWithLocation = Plant & { location?: Location };
 
@@ -249,11 +250,7 @@ export default function Dashboard() {
   };
 
   const handleBatchWater = () => {
-    const dueWaterPlants = plants.filter(p => {
-      const now = new Date();
-      const addD = (d: Date, i: number) => { const r = new Date(d); r.setDate(r.getDate() + i); return r; };
-      return addD(new Date(p.lastWatered), p.waterInterval) <= now;
-    });
+    const dueWaterPlants = plants.filter((p) => isWaterDue(p));
 
     if (dueWaterPlants.length === 0) return;
     const confirmMsg = (t('waterAllDueConfirm', lang) || "Mark all {n} due plants as watered?")
@@ -314,23 +311,8 @@ export default function Dashboard() {
     });
   };
 
-  // Helper to check if any care is due
-  const isPlantDue = (p: PlantWithLocation) => {
-    const now = new Date();
-    const addD = (d: Date, i: number) => { const r = new Date(d); r.setDate(r.getDate() + i); return r; };
-    const wDue = addD(new Date(p.lastWatered), p.waterInterval) <= now;
-    const fDue = p.fertilizerInterval ? addD(new Date(p.lastFertilized || 0), p.fertilizerInterval) <= now : false;
-    const bDue = p.bugInterval ? addD(new Date(p.lastBug || 0), p.bugInterval) <= now : false;
-    const fuDue = p.fungusInterval ? addD(new Date(p.lastFungus || 0), p.fungusInterval) <= now : false;
-    return wDue || fDue || bDue || fuDue;
-  };
-
-  const dueCount = useMemo(() => plants.filter(isPlantDue).length, [plants]);
-  const dueWaterCount = useMemo(() => {
-    const now = new Date();
-    const addD = (d: Date, i: number) => { const r = new Date(d); r.setDate(r.getDate() + i); return r; };
-    return plants.filter(p => addD(new Date(p.lastWatered), p.waterInterval) <= now).length;
-  }, [plants]);
+  const dueCount = useMemo(() => plants.filter((p) => isPlantDue(p)).length, [plants]);
+  const dueWaterCount = useMemo(() => plants.filter((p) => isWaterDue(p)).length, [plants]);
 
   const hasIndoorAndOutdoor = useMemo(
     () => plants.some(isIndoorPlant) && plants.some(isOutdoorPlant),
@@ -356,7 +338,7 @@ export default function Dashboard() {
     let list = plants;
 
     if (filterMode === "due") {
-      list = list.filter(isPlantDue);
+      list = list.filter((p) => isPlantDue(p));
     } else if (filterMode === "indoor") {
       list = list.filter(isIndoorPlant);
     } else if (filterMode === "outdoor") {
@@ -377,17 +359,11 @@ export default function Dashboard() {
   }, [plants, filterMode, searchQuery]);
 
   const sortedPlants = useMemo(() => {
-    const getScore = (p: PlantWithLocation) => {
-      const now = new Date();
-      const addD = (d: Date, i: number) => { const r = new Date(d); r.setDate(r.getDate() + i); return r; };
-      const wDue = addD(new Date(p.lastWatered), p.waterInterval).getTime() - now.getTime();
-      const fDue = p.fertilizerInterval ? addD(new Date(p.lastFertilized || 0), p.fertilizerInterval).getTime() - now.getTime() : 999999999999;
-      const bDue = p.bugInterval ? addD(new Date(p.lastBug || 0), p.bugInterval).getTime() - now.getTime() : 999999999999;
-      const fuDue = p.fungusInterval ? addD(new Date(p.lastFungus || 0), p.fungusInterval).getTime() - now.getTime() : 999999999999;
-      return Math.min(wDue, fDue, bDue, fuDue);
-    };
+    const now = new Date();
 
-    if (sortMode === "interval") return [...filteredPlants].sort((a, b) => getScore(a) - getScore(b));
+    if (sortMode === "interval") {
+      return [...filteredPlants].sort((a, b) => getMinDaysLeft(a, now) - getMinDaysLeft(b, now));
+    }
     if (sortMode === "alphabetical") {
       return [...filteredPlants].sort((a, b) =>
         alphaDir === "asc"
@@ -396,7 +372,7 @@ export default function Dashboard() {
       );
     }
 
-    return [...filteredPlants].sort((a, b) => getScore(a) - getScore(b));
+    return [...filteredPlants].sort((a, b) => getMinDaysLeft(a, now) - getMinDaysLeft(b, now));
   }, [filteredPlants, sortMode, alphaDir, lang]);
 
   const locationGroups = useMemo(() => {
